@@ -86,5 +86,5 @@ void handleAnnounce(struct tracker *t, int client_fd, struct sockaddr_in client_
     }
 
     addPeer(&t->peers, p);
-    write(client_fd, "Announce " GREEN "OK\n" RESET, strlen("Announce " GREEN "OK\n" RESET));
+    write(client_fd, "ok\n", 3);
 }
