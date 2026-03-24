@@ -1,0 +1,51 @@
+[2026-03-24 17:24:29] [32m[tracker][0m ===== startup begin =====
+[2026-03-24 17:24:29] [32m[tracker][0m argv parsed verbose=[33m1[0m ip=[33m0.0.0.0[0m port=[33m12345[0m threads=[33m10[0m
+[2026-03-24 17:24:29] [32m[tracker][0m signals installed [33mSIGINT/SIGTERM[0m
+[2026-03-24 17:24:29] [32m[tracker][0m socket created [33mlisten_fd=4[0m
+[2026-03-24 17:24:29] [32m[tracker][0m setsockopt [33mSO_REUSEADDR[0m ok [33mlisten_fd=4[0m
+[2026-03-24 17:24:29] [32m[tracker][0m inet_pton ok [33mip=0.0.0.0[0m
+[2026-03-24 17:24:29] [32m[tracker][0m bind ok [33mip=0.0.0.0[0m [33mport=12345[0m
+[2026-03-24 17:24:29] [32m[tracker][0m listen ok [33mfd=4[0m backlog=32
+[2026-03-24 17:24:29] [32m[tracker][0m listening on[33m0.0.0.0:12345[0m with [33m10[0m threads
+[2026-03-24 17:24:29] [32m[thpool][0m created pool [33mn_threads=10[0m [33mpool=0x103476860[0m
+[2026-03-24 17:24:29] [32m[tracker][0m thread pool created [33mpool=0x103476860[0m [33mthread=10[0m
+[2026-03-24 17:24:49] [32m[tracker][0m signal received [33msig=2[0m -> stopping main loop
+[2026-03-24 17:24:49] [tracker] main loop stopped g_stop=1 n_fds=1
+[2026-03-24 17:24:49] [32m[tracker][0m destroying thread pool [33mpool=0x103476860[0m
+[2026-03-24 17:24:49] [32m[thpool][0m thpool_destroy begin [33mpool=0x103476860[0m
+[2026-03-24 17:24:49] [32m[thpool][0m thpool_destroy complete
+[2026-03-24 17:24:49] [32m[tracker][0m closing listen [33mfd=4[0m
+[2026-03-24 17:24:49] [tracker] ===== shutdown complete =====
+[2026-03-24 17:25:31] [32m[tracker][0m ===== startup begin =====
+[2026-03-24 17:25:31] [32m[tracker][0m argv parsed verbose=[33m1[0m ip=[33m127.0.0.1[0m port=[33m1234[0m threads=[33m10[0m
+[2026-03-24 17:25:31] [32m[tracker][0m signals installed [33mSIGINT/SIGTERM[0m
+[2026-03-24 17:25:31] [32m[tracker][0m socket created [33mlisten_fd=4[0m
+[2026-03-24 17:25:31] [32m[tracker][0m setsockopt [33mSO_REUSEADDR[0m ok [33mlisten_fd=4[0m
+[2026-03-24 17:25:31] [32m[tracker][0m inet_pton ok [33mip=127.0.0.1[0m
+[2026-03-24 17:25:31] [32m[tracker][0m bind ok [33mip=127.0.0.1[0m [33mport=1234[0m
+[2026-03-24 17:25:31] [32m[tracker][0m listen ok [33mfd=4[0m backlog=32
+[2026-03-24 17:25:31] [32m[tracker][0m listening on[33m127.0.0.1:1234[0m with [33m10[0m threads
+[2026-03-24 17:25:31] [32m[thpool][0m created pool [33mn_threads=10[0m [33mpool=0x10063e760[0m
+[2026-03-24 17:25:31] [32m[tracker][0m thread pool created [33mpool=0x10063e760[0m [33mthread=10[0m
+[2026-03-24 17:25:40] [32m[tracker] accept success[0m [33mpeer=127.0.0.1:57287[0m [33mfd=5[0m
+[2026-03-24 17:25:40] [32m[tracker][0m request begin [33mpeer=127.0.0.1:57287[0m [33mreply_fd=6[0m [33mraw='announce listen 2222 seed [file_a.dat 2097152 1024 8905e92afeb80fc7722ec89eb0bf0966] leech []'[0m
+[2026-03-24 17:25:40] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [file_a.dat 2097152 1024 8905e92afeb80fc7722ec89eb0bf0966] leech []'[0m
+[2026-03-24 17:25:40] [32m[protocole][0m handleAnnounce begin [33mfd=6[0m
+[2026-03-24 17:25:40] [32m[protocole][0m handleAnnounce [33mlistenPort=2222[0m [33mfd=6[0m
+[2026-03-24 17:25:40] [32m[protocole][0m handleAnnounce parsed seed section [33mcount=1[0m [33mfd=6[0m
+[2026-03-24 17:25:40] [32m[protocole][0m handleAnnounce parsed leech section [33mcount=0[0m [33mfd=6[0m
+[2026-03-24 17:25:40] [32m[peers][0m addPeer [33mfd=6[0m [33mport=2222[0m
+[2026-03-24 17:25:40] [32m[protocole][0m handleAnnounce ok peer registered [33mfd=6[0m [33mport=2222[0m
+[2026-03-24 17:25:40] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-03-24 17:25:52] [32m[tracker][0m close_slot begin [33mslot=1[0m [33mpeer=127.0.0.1:57287[0m [33mfd=5[0m [33mn_fds=2[0m
+[2026-03-24 17:25:52] [32m[tracker][0m free_pending_queue_locked [33mfd=5[0m [33mdropped=0[0m
+[2026-03-24 17:25:52] [32m[tracker][0m close_slot closed [33mfd=5[0m
+[2026-03-24 17:25:52] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=0[0m [33mdo_free=1[0m
+[2026-03-24 17:25:52] [32m[tracker][0m close_slot end [33mnew_n_fds=1[0m
+[2026-03-24 17:25:57] [32m[tracker][0m signal received [33msig=2[0m -> stopping main loop
+[2026-03-24 17:25:57] [tracker] main loop stopped g_stop=1 n_fds=1
+[2026-03-24 17:25:57] [32m[tracker][0m destroying thread pool [33mpool=0x10063e760[0m
+[2026-03-24 17:25:57] [32m[thpool][0m thpool_destroy begin [33mpool=0x10063e760[0m
+[2026-03-24 17:25:57] [32m[thpool][0m thpool_destroy complete
+[2026-03-24 17:25:57] [32m[tracker][0m closing listen [33mfd=4[0m
+[2026-03-24 17:25:57] [tracker] ===== shutdown complete =====
