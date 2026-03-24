@@ -1,6 +1,7 @@
 package tracker;
 
 import files.FileInfo;
+import logger.Logger;
 
 import java.io.*;
 import java.net.Socket;
@@ -11,6 +12,7 @@ public class TrackerClient {
     private Socket         socket;
     private BufferedReader reader;
     private PrintWriter    writer;
+    
 
     private final String host;
     private final int    port;
@@ -24,15 +26,16 @@ public class TrackerClient {
         socket = new Socket(host, port);
         reader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
         writer = new PrintWriter(new OutputStreamWriter(socket.getOutputStream()), true);
-        System.out.println("[Tracker] Connecté à " + host + ":" + port);
+        Logger.log("[Tracker] Connecté à " + host + ":" + port);
     }
 
     public void announce(int listenPort,
                          List<FileInfo> seedFiles,
-                         List<String>   leechHashes) throws IOException {
+                         List<String>   leechHashes, boolean isFirst) throws IOException {
 
         StringBuilder sb = new StringBuilder();
-        sb.append("announce listen ").append(listenPort);
+        if (isFirst) sb.append("announce listen ").append(listenPort);
+        else sb.append("update listen ").append(listenPort);
 
         sb.append(" seed [");
         for (int i = 0; i < seedFiles.size(); i++) {
@@ -54,7 +57,7 @@ public class TrackerClient {
         if (!"ok".equals(response.trim()))
             throw new IOException("Announce refusé : " + response);
 
-        System.out.println("[Tracker] Announce accepté.");
+        Logger.log("[Tracker] Announce accepté.");
     }
 
 
@@ -62,14 +65,14 @@ public class TrackerClient {
         try { if (socket != null) socket.close(); } catch (IOException ignored) {}
     }
 
-    private void send(String msg) {
-        System.out.println("[Tracker] → " + msg);
+    public void send(String msg) {
+        Logger.log("[Tracker] → " + msg);
         writer.println(msg);
     }
 
     private String readLine() throws IOException {
         String line = reader.readLine();
-        System.out.println("[Tracker] ← " + line);
+        Logger.log("[Tracker] ← " + line);
         return line;
     }
 }
