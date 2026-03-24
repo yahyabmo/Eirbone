@@ -4,5 +4,6 @@
 void logInit(const char *path);
 void logClose(void);
 void logMsg(const char *fmt, ...);  /* toujours écrit dans le fichier */
+void logSetVerbose(int enabled);
 
 #endif

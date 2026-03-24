@@ -1,35 +1,84 @@
 #include "log.h"
-#include <stdio.h>
+#include <pthread.h>
 #include <stdarg.h>
+#include <stdio.h>
 #include <time.h>
 
 static FILE *logfile = NULL;
+static int log_verbose = 0;
+static pthread_mutex_t log_mutex = PTHREAD_MUTEX_INITIALIZER;
+
+static void timestamp(FILE *f) {
+    time_t t = time(NULL);
+    struct tm tmv;
+
+    localtime_r(&t, &tmv);
+
+    fprintf(f, "[%04d-%02d-%02d %02d:%02d:%02d] ",
+            tmv.tm_year + 1900,
+            tmv.tm_mon + 1,
+            tmv.tm_mday,
+            tmv.tm_hour,
+            tmv.tm_min,
+            tmv.tm_sec);
+}
 
 void logInit(const char *path) {
+    pthread_mutex_lock(&log_mutex);
+
+    if (logfile) {
+        fclose(logfile);
+        logfile = NULL;
+    }
+
     logfile = fopen(path, "a");
-    if (!logfile)
+    if (!logfile) {
         fprintf(stderr, "[log] cannot open '%s'\n", path);
+    }
+
+    pthread_mutex_unlock(&log_mutex);
 }
 
 void logClose(void) {
-    if (logfile) { fclose(logfile); logfile = NULL; }
+    pthread_mutex_lock(&log_mutex);
+
+    if (logfile) {
+        fclose(logfile);
+        logfile = NULL;
+    }
+
+    pthread_mutex_unlock(&log_mutex);
 }
 
-static void timestamp(void) {
-    time_t     t  = time(NULL);
-    struct tm *tm = localtime(&t);
-    fprintf(logfile, "[%04d-%02d-%02d %02d:%02d:%02d] ",
-            tm->tm_year + 1900, tm->tm_mon + 1, tm->tm_mday,
-            tm->tm_hour, tm->tm_min, tm->tm_sec);
+void logSetVerbose(int enabled) {
+    pthread_mutex_lock(&log_mutex);
+    log_verbose = enabled ? 1 : 0;
+    pthread_mutex_unlock(&log_mutex);
 }
 
-/* écrit dans le fichier log — sans couleurs ANSI */
 void logMsg(const char *fmt, ...) {
-    if (!logfile) return;
-    timestamp();
-    va_list args;
-    va_start(args, fmt);
-    vfprintf(logfile, fmt, args);
-    va_end(args);
-    fflush(logfile);
+    pthread_mutex_lock(&log_mutex);
+
+    va_list args_file;
+    va_list args_stderr;
+
+    va_start(args_file, fmt);
+    va_copy(args_stderr, args_file);
+
+    if (logfile) {
+        timestamp(logfile);
+        vfprintf(logfile, fmt, args_file);
+        fflush(logfile);
+    }
+
+    if (log_verbose) {
+        timestamp(stderr);
+        vfprintf(stderr, fmt, args_stderr);
+        fflush(stderr);
+    }
+
+    va_end(args_stderr);
+    va_end(args_file);
+
+    pthread_mutex_unlock(&log_mutex);
 }

@@ -4,6 +4,7 @@
 #include "peers.h"
 #include <netinet/in.h>
 
+extern pthread_mutex_t g_peers_mutex;
 
 struct tracker{
   int sockfd;

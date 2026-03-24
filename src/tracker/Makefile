@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -g -DDEBUG -Wall -Wextra
+CFLAGS = -g -Wall -Wextra -Werror -pthread
 
 EXECUTABLE = peer_test tracker
 
@@ -8,7 +8,9 @@ EXECUTABLE = peer_test tracker
 
 all: tracker peer_test
 
-tracker: tracker.o peers.o protocole.o log.o config.o
+tracker: tracker.o peers.o protocole.o log.o config.o thpool.o 
+	$(CC) $(CFLAGS) $^ -o $@
+
 peer_test: peer_test.o
 
 clean:

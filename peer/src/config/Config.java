@@ -1,7 +1,5 @@
 package config;
 
-import logger.Logger;
-
 import java.io.*;
 import java.util.Properties;
 
@@ -19,14 +17,13 @@ public class Config {
 
     public void load(String path) throws IOException {
         File f = new File(path);
-        if (!f.exists()) { Logger.log("[Config] Pas de config.ini, valeurs par défaut."); return; }
+        if (!f.exists()) { System.out.println("[Config] Pas de config.ini, valeurs par défaut."); return; }
         try (InputStream in = new FileInputStream(f)) { props.load(in); }
     }
 
     public String getTrackerAddress() { return props.getProperty("tracker-address", "127.0.0.1"); }
     public int    getTrackerPort()    { return parseInt("tracker-port", 1234); }
     public int    getListenPort()     { return parseInt("listen-port",  2222);  }
-    public int    getUpdateInterval() { return parseInt("UpdateInterval",  5);  }
 
     private int parseInt(String key, int def) {
         try { return Integer.parseInt(props.getProperty(key, String.valueOf(def)).trim()); }

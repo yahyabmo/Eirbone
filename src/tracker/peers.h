@@ -21,7 +21,6 @@ extern int verbose;
 #define LOG(fmt, ...) \
     do { \
         logMsg(fmt, ##__VA_ARGS__); \
-        if (verbose) fprintf(stderr, fmt, ##__VA_ARGS__); \
     } while(0)
 /* Defintion of structures */
 
@@ -47,6 +46,7 @@ struct leechFiles{
   struct leechFiles *next;
 };
 
+// describe the peer not in a network unlike peer_state
 struct peers{
   int acceptfd;                  
   // stock ip and port of the peer
