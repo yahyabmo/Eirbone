@@ -7,6 +7,9 @@ import java.net.*;
 import java.nio.*;
 import java.nio.channels.*;
 import java.util.*;
+import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 
 public class PeerManager implements Runnable {
@@ -16,12 +19,17 @@ public class PeerManager implements Runnable {
     private volatile boolean    running = false;
 
     private final int listenPort;
+    private int threadPoolSize;
+    private ExecutorService threadPool;
+    private final ConcurrentLinkedQueue<Runnable> pendingChanges =new ConcurrentLinkedQueue<>();
 
-    public PeerManager(int listenPort) {
+    public PeerManager(int listenPort, int threadPoolSize) {
+        this.threadPoolSize= threadPoolSize;
         this.listenPort = listenPort;
     }
 
     public void start() throws IOException {
+        threadPool = Executors.newFixedThreadPool(threadPoolSize);
         selector      = Selector.open();
         serverChannel = ServerSocketChannel.open();
 
@@ -42,6 +50,10 @@ public class PeerManager implements Runnable {
     public void run() {
         while (running) {
             try {
+                Runnable change;
+                while ((change=pendingChanges.poll())!=null){
+                    change.run();
+                }
                 selector.select();
 
                 Iterator<SelectionKey> keys = selector.selectedKeys().iterator();
@@ -51,7 +63,6 @@ public class PeerManager implements Runnable {
                     keys.remove();
 
                     if (!key.isValid()) continue;
-
                     if (key.isAcceptable()) {
                         handleAccept();
                     } else if (key.isConnectable()) {
@@ -107,9 +118,9 @@ public class PeerManager implements Runnable {
         Logger.log("[PeerManager] Reçu de "
                 + channel.getRemoteAddress() + " : " + message);
 
-        // if (message.startsWith("interested")) handleInterested(...)
-        // if (message.startsWith("have"))       handleHave(...)
-        // if (message.startsWith("getpieces"))  handleGetPieces(...)
+        if (message.startsWith("interested")) threadPool.submit(()->handleInterested(message));
+        if (message.startsWith("have"))       threadPool.submit(()->handleHave(message));
+        if (message.startsWith("getpieces"))  threadPool.submit(()->handleGetPieces(message));
     }
 
 
@@ -123,6 +134,9 @@ public class PeerManager implements Runnable {
         Logger.log("[PeerManager] Connexion vers " + ip + ":" + port + " initiée...");
     }
 
+    private void handleInterested(String message ){}
+    private void handleHave(String message){}
+    private void handleGetPieces(String message){}
     public void stop() {
         running = false;
         try {

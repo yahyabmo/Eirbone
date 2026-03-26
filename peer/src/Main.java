@@ -46,7 +46,7 @@ public class Main {
             }
         }, 0, Config.get().getUpdateInterval(), TimeUnit.SECONDS);
         Logger.log("Tapez 'quit' pour quitter.");
-        PeerManager peers = new PeerManager(Config.get().getListenPort());
+        PeerManager peers = new PeerManager(Config.get().getListenPort(), Config.get().getThreadPoolSize());
         peers.start();
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         String line;

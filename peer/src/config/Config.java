@@ -26,7 +26,8 @@ public class Config {
     public String getTrackerAddress() { return props.getProperty("tracker-address", "127.0.0.1"); }
     public int    getTrackerPort()    { return parseInt("tracker-port", 1234); }
     public int    getListenPort()     { return parseInt("listen-port",  2222);  }
-    public int    getUpdateInterval() { return parseInt("UpdateInterval",  5);  }
+    public int    getUpdateInterval() { return parseInt("update-interval",  5);  }
+    public int    getThreadPoolSize() { return parseInt("thread-pool-size", 10);}
 
     private int parseInt(String key, int def) {
         try { return Integer.parseInt(props.getProperty(key, String.valueOf(def)).trim()); }
