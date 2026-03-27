@@ -14,6 +14,13 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.security.NoSuchAlgorithmException;
 
+import java.nio.file.Path;
+import java.nio.file.Paths;
+
+
+import files.FileManager;
+
+
 public class Main {
 
     public static void main(String[] args) throws Exception {
@@ -21,6 +28,14 @@ public class Main {
 
         String configPath = args.length > 0 ? args[0] : "config.ini";
         Config.get().load(configPath);
+
+        Path sharedDir = Paths.get("shared");
+        Path downloadsDir = Paths.get("downloads");
+
+        FileManager fileManager = new FileManager(sharedDir, downloadsDir);
+        fileManager.scanAll();
+
+
         String TrackerAddress= Config.get().getTrackerAddress();
         int TrackerPort= Config.get().getTrackerPort();
 
@@ -30,8 +45,8 @@ public class Main {
         tracker.connect();
 
         // Fichiers seed — à remplacer plus tard par une lecture du dossier partagé
-        List<FileInfo> seedFiles   = new ArrayList<>();
-        List<String>   leechHashes = new ArrayList<>();
+        List<FileInfo> seedFiles   = fileManager.getSeedFiles();
+        List<String>   leechHashes = fileManager.getLeechKeys();
 
         //seedFiles.add(new FileInfo("file_a.dat", 2097152, 1024, "8905e92afeb80fc7722ec89eb0bf0966"));
         tracker.announce(TrackerPort, seedFiles, leechHashes, true);
@@ -39,11 +54,17 @@ public class Main {
         ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
         scheduler.scheduleAtFixedRate(() -> {
             try {
-                tracker.announce(TrackerPort, seedFiles, leechHashes, false);    // update tracker
+                // Récupération à jour des fichiers partagés et des téléchargements
+                List<FileInfo> currentSeeds = fileManager.getSeedFiles();
+                List<String> currentLeeches = fileManager.getLeechKeys();
+                tracker.announce(Config.get().getListenPort(), currentSeeds, currentLeeches, false);
             } catch (IOException e) {
-                if (!e.getMessage().equals("ok")) System.err.println("[Scheduler] Erreur update tracker : " + e.getMessage());
+                if (!e.getMessage().equals("ok")) 
+                    System.err.println("[Scheduler] Erreur update tracker : " + e.getMessage());
             }
         }, 0, Config.get().getUpdateInterval(), TimeUnit.SECONDS);
+
+
         Logger.log("Tapez 'quit' pour quitter.");
         PeerManager peers = new PeerManager(Config.get().getListenPort(), Config.get().getThreadPoolSize());
         peers.start();

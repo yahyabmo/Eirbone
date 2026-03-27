@@ -172,7 +172,12 @@ public class FileManager {
     public Path getDownloadsDir() { return downloadsDir; }
 
 
-
+    public List<String> getLeechKeys() {
+        return files.values().stream()
+            .filter(f -> f.getState() == FileState.LEECH)
+            .map(FileInfo::getKey)
+            .collect(java.util.stream.Collectors.toList());
+    }
 
 
     private FileInfo getFileOrThrow(String key) {
@@ -182,4 +187,7 @@ public class FileManager {
         }
         return fi;
     }
+
+
+
 }
