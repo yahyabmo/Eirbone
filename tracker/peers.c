@@ -32,12 +32,14 @@ void removePeer(struct peers **peers, struct peers *peer) {
     peer->next->prev = peer->prev;
 
   /* libérer les fichiers seed */
+  int seed_count = 0;
   struct seedFiles *s = peer->seedFiles;
-  while (s) { struct seedFiles *n = s->next; free(s); s = n; }
+  while (s) { struct seedFiles *n = s->next; free(s); s = n; seed_count++; }
 
   /* libérer les fichiers leech */
+  int leech_count = 0;
   struct leechFiles *l = peer->leechFiles;
-  while (l) { struct leechFiles *n = l->next; free(l); l = n; }
+  while (l) { struct leechFiles *n = l->next; free(l); l = n; leech_count++; }
 
 #ifdef DEBUG
   LOG(GREEN "[peers]" RESET " removePeer freed " YELLOW "seed_count=%d" RESET " " YELLOW "leech_count=%d" RESET "\n",
