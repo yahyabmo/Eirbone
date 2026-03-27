@@ -77,8 +77,21 @@ public class Main {
                 String[] parts = line.split(" ");
                 peers.connectToPeer(parts[1], Integer.parseInt(parts[2]));
             }
-            if (line.startsWith("announce") || line.startsWith("update") || line.startsWith("look")) {
+            if (line.startsWith("announce") || line.startsWith("update")) {
                 tracker.send(line);
+            }
+            if (line.startsWith("look")) {
+                try {
+                    // Extraire les critères : on supprime "look" et éventuellement les crochets
+                    String criteria = line.substring(4).trim();
+                    if (criteria.startsWith("[") && criteria.endsWith("]")) {
+                        criteria = criteria.substring(1, criteria.length() - 1);
+                    }
+                    String response = tracker.look(criteria);
+                    System.out.println(response);
+                } catch (IOException e) {
+                    System.err.println("[Main] Erreur look : " + e.getMessage());
+                }
             }
             if (line.equals("quit")) break;
         }

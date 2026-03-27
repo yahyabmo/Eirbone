@@ -61,6 +61,18 @@ public class TrackerClient {
         Logger.log("[Tracker] Announce accepté.");
     }
 
+    public String look(String criteria) throws IOException {
+    // Construire le message avec les critères entre crochets
+    String msg = "look [" + criteria + "]";
+    send(msg);
+    
+    // Lire la réponse du tracker
+    String response = readLine();
+    if (!response.startsWith("list")) {
+        throw new IOException("Réponse inattendue : " + response);
+    }
+    return response;
+}
 
     public void close() {
         try { if (socket != null) socket.close(); } catch (IOException ignored) {}
