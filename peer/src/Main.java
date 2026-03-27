@@ -61,7 +61,7 @@ public class Main {
             }
             if (line.equals("quit")) break;
         }
-
+        scheduler.shutdown();
         tracker.close();
         peers.stop();
     }
