@@ -324,6 +324,6 @@ public class FileInfo {
             filename, key, length, bufferMap.cardinality(), getTotalPieces(), state);
     }
     public String toToken(){
-            return filename + " " + length + " 1024 " + key;
+        return filename + " " + length + " " + PIECE_SIZE + " " + key; 
     }
 }
