@@ -1,12 +1,13 @@
 SRC := $(shell find src -name "*.java")
 OUT := out
+CP := lib/*:$(OUT)
 
 compile:
 	mkdir -p $(OUT)
-	javac -d $(OUT) $(SRC)
+	javac -cp "lib/*" -d $(OUT) $(SRC)
 
 run: compile
-	java -cp $(OUT) Main
+	java -cp $(CP) Main
 
 clean:
 	rm -rf $(OUT)
