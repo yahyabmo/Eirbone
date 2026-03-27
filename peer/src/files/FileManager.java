@@ -165,7 +165,7 @@ public class FileManager {
     public List<FileInfo> getSeedFiles() {
         return files.values().stream()
                 .filter(f -> f.getState() == FileState.SEED)
-                .toList();
+                .collect(java.util.stream.Collectors.toList());
     }
 
     public Path getSharedDir()    { return sharedDir; }
