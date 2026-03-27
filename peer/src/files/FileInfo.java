@@ -121,7 +121,7 @@ public class FileInfo {
     /**
      * Calcule le MD5 d'un fichier.
      */
-    public static String computeMd5(Path path) throws IOException, NoSuchAlgorithmException {
+    public static String computeMd5(Path path) throws IOException, NoSuchAlgorithmException  {
         MessageDigest md = MessageDigest.getInstance("MD5");
         try (InputStream in = new BufferedInputStream(Files.newInputStream(path))) {
             byte[] buf = new byte[8192];
@@ -322,5 +322,8 @@ public class FileInfo {
         return String.format(
             "FileInfo{name='%s', key='%s', length=%d, pieces=%d/%d, state=%s}",
             filename, key, length, bufferMap.cardinality(), getTotalPieces(), state);
+    }
+    public String toToken(){
+            return filename + " " + length + " 1024 " + key;
     }
 }

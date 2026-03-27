@@ -106,7 +106,7 @@ public class FileManager {
      * Sauvegarde une pièce reçue (délègue à FileInfo.storePiece).
      * Si le téléchargement est complet, le fichier est déplacé dans shared/.
      */
-    public void savePiece(String key, int index, byte[] data) throws IOException {
+    public void savePiece(String key, int index, byte[] data) throws IOException,NoSuchAlgorithmException {
         FileInfo fi = getFileOrThrow(key);
         fi.storePiece(index, data);
 
@@ -127,7 +127,7 @@ public class FileManager {
      * Déplace un fichier terminé du dossier downloads/ vers shared/.
      * Met à jour le registre et les métadonnées.
      */
-    private void moveToShared(String key) throws IOException {
+    private void moveToShared(String key) throws IOException,NoSuchAlgorithmException {
         FileInfo fi = getFileOrThrow(key);
         if (!fi.isComplete()) {
             throw new IllegalStateException("Fichier incomplet : " + key);

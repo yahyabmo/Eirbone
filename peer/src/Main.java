@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+import java.security.NoSuchAlgorithmException;
 
 public class Main {
 
@@ -32,10 +33,8 @@ public class Main {
         List<FileInfo> seedFiles   = new ArrayList<>();
         List<String>   leechHashes = new ArrayList<>();
 
-        seedFiles.add(new FileInfo("file_a.dat", 2097152, 1024, "8905e92afeb80fc7722ec89eb0bf0966"));
-
+        //seedFiles.add(new FileInfo("file_a.dat", 2097152, 1024, "8905e92afeb80fc7722ec89eb0bf0966"));
         tracker.announce(TrackerPort, seedFiles, leechHashes, true);
-
 
         ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
         scheduler.scheduleAtFixedRate(() -> {

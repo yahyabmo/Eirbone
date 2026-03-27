@@ -6,6 +6,7 @@ import logger.Logger;
 import java.io.*;
 import java.net.Socket;
 import java.util.List;
+import java.security.NoSuchAlgorithmException;
 
 public class TrackerClient {
 
