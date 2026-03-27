@@ -323,4 +323,9 @@ public class FileInfo {
             "FileInfo{name='%s', key='%s', length=%d, pieces=%d/%d, state=%s}",
             filename, key, length, bufferMap.cardinality(), getTotalPieces(), state);
     }
+    @Override
+    public string toToken(){
+        return filename + " " + length + " " + PIECE_SIZE + " " + key; 
+    }
+
 }
