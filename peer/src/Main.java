@@ -1,4 +1,5 @@
 import config.Config;
+import files.DownloadManager;
 import files.FileInfo;
 import tracker.TrackerClient;
 import peer.PeerManager;
@@ -34,7 +35,7 @@ public class Main {
 
         FileManager fileManager = new FileManager(sharedDir, downloadsDir);
         fileManager.scanAll();
-
+        DownloadManager downloadManager = new DownloadManager(fileManager);
 
         String TrackerAddress= Config.get().getTrackerAddress();
         int TrackerPort= Config.get().getTrackerPort();
@@ -66,7 +67,7 @@ public class Main {
 
 
         Logger.log("Tapez 'quit' pour quitter.");
-        PeerManager peers = new PeerManager(Config.get().getListenPort(), Config.get().getThreadPoolSize());
+        PeerManager peers = new PeerManager(Config.get().getListenPort(), Config.get().getThreadPoolSize(), downloadManager);
         peers.start();
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         String line;
@@ -94,6 +95,9 @@ public class Main {
                 }
             }
             if (line.equals("quit")) break;
+            else{
+                peers.sendToAll(line);
+            }
         }
         scheduler.shutdown();
         tracker.close();

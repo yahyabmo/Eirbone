@@ -4,6 +4,7 @@ import logger.Logger;
 
 import java.io.*;
 import java.util.Properties;
+//import java.nio.file.*;
 
 public class Config {
 
@@ -28,6 +29,7 @@ public class Config {
     public int    getListenPort()     { return parseInt("listen-port",  2222);  }
     public int    getUpdateInterval() { return parseInt("update-interval",  5);  }
     public int    getThreadPoolSize() { return parseInt("thread-pool-size", 10);}
+    //public Path   getSharedDirPath()  {}
 
     private int parseInt(String key, int def) {
         try { return Integer.parseInt(props.getProperty(key, String.valueOf(def)).trim()); }

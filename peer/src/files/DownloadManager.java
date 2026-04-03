@@ -10,7 +10,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public class DownloadManager {
 
-    private final FileManager fileManager;
+    public final FileManager fileManager;
     // Pièces en vol (demandées mais pas encore reçues) par fichier
     private final Map<String, Set<Integer>> inFlight = new ConcurrentHashMap<>();
 
