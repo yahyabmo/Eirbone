@@ -231,20 +231,18 @@ public class PeerManager implements Runnable {
         String hash = message.split(" ")[1];
         FileInfo file = downloadManager.fileManager.getFile(hash);
         if (file ==null) return;
-        scheduleWrite(key,("have " + hash + " " + file.getBufferMap().toString() + "\n").getBytes(StandardCharsets.UTF_8));
+        String bm64 = file.encodeBufferMapBase64();
+        scheduleWrite(key,("have " + hash + " " + bm64 + "\n").getBytes(StandardCharsets.UTF_8));
     }
     private void handleHave(String message, SelectionKey key){
         PeerSession session= (PeerSession) key.attachment();
         String[] parts = message.split(" ");
         String hash= parts[1];
-        String buffermapString= parts[2];
-        BitSet bitSet = new BitSet(buffermapString.length());
+        String buffermapString64= parts[2];
+        FileInfo fi = downloadManager.fileManager.getFile(hash);
+        if (fi == null) return;
 
-        for (int i = 0; i < buffermapString.length(); i++) {
-            if (buffermapString.charAt(i) == '1') {
-                bitSet.set(i);
-            }
-        }
+        BitSet bitSet = FileInfo.decodeBufferMapBase64(buffermapString64, fi.getTotalPieces());
         session.peerBufferMaps.put(hash, bitSet);
     }
     private void handleGetPieces(String message, SelectionKey key){
@@ -307,7 +305,6 @@ public class PeerManager implements Runnable {
             key.interestOps(SelectionKey.OP_WRITE);
 
         });
-        Logger.log("DEbug schedule write fait");
         selector.wakeup();
 
     }

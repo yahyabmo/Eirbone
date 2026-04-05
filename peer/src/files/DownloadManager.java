@@ -1,6 +1,5 @@
 package files;
 
-import java.io.IOException;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -12,7 +11,7 @@ public class DownloadManager {
 
     public final FileManager fileManager;
     // Pièces en vol (demandées mais pas encore reçues) par fichier
-    private final Map<String, Set<Integer>> inFlight = new ConcurrentHashMap<>();
+    private final Map<String, Set<Integer>> inFlight = new ConcurrentHashMap<>(); // pour gerer multi-threading
 
     public DownloadManager(FileManager fileManager) {
         this.fileManager = fileManager;
