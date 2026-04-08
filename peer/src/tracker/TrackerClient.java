@@ -5,7 +5,10 @@ import logger.Logger;
 
 import java.io.*;
 import java.net.Socket;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.nio.file.Path;
 
 public class TrackerClient {
 
@@ -80,23 +83,42 @@ public class TrackerClient {
         Logger.log("[Tracker] Update accepté.");
     }
 
-    public String look(String criteria) throws IOException {
-        String msg = "look [" + criteria + "]";
-        send(msg);
-        String response = readLine();
-        if (!response.startsWith("list")) {
-            throw new IOException("Réponse inattendue : " + response);
-        }
-        return response;
-    }
+    // TrackerClient — retourner des listes parsées directement
 
-    public String getfile(String key) throws IOException {
-        send("getfile " + key);
-        String response = readLine();
-        if (!response.startsWith("peers"))
-            throw new IOException("Réponse inattendue : " + response);
-        return response;
+public List<FileInfo> look(String criteria, Path downloadsDir) throws IOException {
+    send("look [" + criteria + "]");
+    String response = readLine();
+    if (!response.startsWith("list"))
+        throw new IOException("Réponse inattendue : " + response);
+
+    List<FileInfo> results = new ArrayList<>();
+    int start = response.indexOf('[');
+    int end   = response.lastIndexOf(']');
+    if (start == -1 || end == -1) return results;
+
+    String[] tokens = response.substring(start + 1, end).trim().split("\\s+");
+    for (int i = 0; i + 3 < tokens.length; i += 4) {
+        results.add(FileInfo.forDownload(tokens[i], tokens[i+3], Long.parseLong(tokens[i+1]), downloadsDir));
     }
+    return results;
+}
+
+public List<String> getFile(String key) throws IOException {
+    send("getfile " + key);
+    String response = readLine();
+    if (!response.startsWith("peers"))
+        throw new IOException("Réponse inattendue : " + response);
+
+    List<String> peers = new ArrayList<>();
+    int start = response.indexOf('[');
+    int end   = response.lastIndexOf(']');
+    if (start == -1 || end == -1) return peers;
+
+    String content = response.substring(start + 1, end).trim();
+    if (!content.isEmpty())
+        peers.addAll(Arrays.asList(content.split("\\s+")));
+    return peers;
+}
 
     public void close() {
         try {

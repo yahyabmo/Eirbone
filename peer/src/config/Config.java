@@ -3,6 +3,8 @@ package config;
 import logger.Logger;
 
 import java.io.*;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Properties;
 //import java.nio.file.*;
 
@@ -29,7 +31,8 @@ public class Config {
     public int    getListenPort()     { return parseInt("listen-port",  2222);  }
     public int    getUpdateInterval() { return parseInt("update-interval",  5);  }
     public int    getThreadPoolSize() { return parseInt("thread-pool-size", 10);}
-    //public Path   getSharedDirPath()  {}
+    public Path   getSharedDirPath()  { return Paths.get(props.getProperty("shared-dir", "shared"));}
+    public Path   getDownloadsDirPath() { return Paths.get(props.getProperty("downloads-dir", "downloads"));}
 
     private int parseInt(String key, int def) {
         try { return Integer.parseInt(props.getProperty(key, String.valueOf(def)).trim()); }

@@ -25,7 +25,7 @@ public class PeerManager implements Runnable {
     private ExecutorService threadPool;
     private final ConcurrentLinkedQueue<Runnable> pendingChanges =new ConcurrentLinkedQueue<>();
     private final Map<SocketChannel, SelectionKey> peers = new HashMap<>();
-
+    private final Map<String, SelectionKey> peersByAddr = new HashMap<>();
     private DownloadManager downloadManager;
 
     public PeerManager(int listenPort, int threadPoolSize, DownloadManager downloadmanager) {
@@ -86,6 +86,18 @@ public class PeerManager implements Runnable {
             }
         }
     }
+
+    public void connectToPeer(String ip, int port) throws IOException {
+        SocketChannel channel = SocketChannel.open();
+        channel.configureBlocking(false);
+
+        channel.register(selector, SelectionKey.OP_CONNECT);
+        channel.connect(new InetSocketAddress(ip, port));
+        selector.wakeup();
+        Logger.log("[PeerManager] Connexion vers " + ip + ":" + port + " initiée..."); 
+    }
+
+    //Handlers for selector
 
     private void handleAccept() throws IOException {
         SocketChannel client = serverChannel.accept();
@@ -194,38 +206,7 @@ public class PeerManager implements Runnable {
             threadPool.submit(() -> handleGetPieces(message, key));
     }
 
-    private void preparePayload(PeerSession session, String message) {
-
-        session.currentHeader = message;
-
-        int open = message.indexOf('[');
-        int close = message.indexOf(']');
-
-        String meta = message.substring(open + 1, close).trim();
-        String[] tokens = meta.split(" ");
-
-        int totalSize = 0;
-
-        for (int i = 1; i < tokens.length; i += 2) {
-            totalSize += Integer.parseInt(tokens[i]);
-        }
-
-        session.expectedPayloadSize = totalSize;
-        session.payloadBuffer = ByteBuffer.allocate(totalSize);
-
-        session.state = PeerSession.State.READING_PAYLOAD;
-    }
-
-
-    public void connectToPeer(String ip, int port) throws IOException {
-        SocketChannel channel = SocketChannel.open();
-        channel.configureBlocking(false);
-
-        channel.register(selector, SelectionKey.OP_CONNECT);
-        channel.connect(new InetSocketAddress(ip, port));
-        selector.wakeup();
-        Logger.log("[PeerManager] Connexion vers " + ip + ":" + port + " initiée...");
-    }
+    // handle incoming messages from connected peers
 
     private void handleInterested(String message , SelectionKey key){
         String hash = message.split(" ")[1];
@@ -243,7 +224,15 @@ public class PeerManager implements Runnable {
         if (fi == null) return;
 
         BitSet bitSet = FileInfo.decodeBufferMapBase64(buffermapString64, fi.getTotalPieces());
+        List<Integer> pieces= downloadManager.choosePieces(hash, bitSet);
+        String getpieces= "getpieces "+ hash+ " "+ "[";
+        for (int i : pieces){
+            getpieces+= i+" ";
+        }
+        getpieces+="]"+ "\n";
+        scheduleWrite(key, getpieces.getBytes(StandardCharsets.UTF_8));
         session.peerBufferMaps.put(hash, bitSet);
+        Logger.log("Bitest is "+bitSet);
     }
     private void handleGetPieces(String message, SelectionKey key){
         int open = message.indexOf('[');
@@ -293,6 +282,30 @@ public class PeerManager implements Runnable {
             offset += length;
         }
     }
+
+    private void preparePayload(PeerSession session, String message) {
+
+        session.currentHeader = message;
+
+        int open = message.indexOf('[');
+        int close = message.indexOf(']');
+
+        String meta = message.substring(open + 1, close).trim();
+        String[] tokens = meta.split(" ");
+
+        int totalSize = 0;
+
+        for (int i = 1; i < tokens.length; i += 2) {
+            totalSize += Integer.parseInt(tokens[i]);
+        }
+
+        session.expectedPayloadSize = totalSize;
+        session.payloadBuffer = ByteBuffer.allocate(totalSize);
+
+        session.state = PeerSession.State.READING_PAYLOAD;
+    }
+
+    ////Send commands to peers
 
     private void scheduleWrite(SelectionKey key, byte[] data) {
 
@@ -346,6 +359,17 @@ public class PeerManager implements Runnable {
 
         selector.wakeup();
     }
+    public void send(String message, String addr) {
+        SelectionKey key= peersByAddr.get(addr);
+        byte[] data = (message + "\n").getBytes(StandardCharsets.UTF_8);
+        scheduleWrite(key, data);
+    }
+
+    public void sendInterested(String hash, String addr){
+        String cmd= "interested "+ hash;
+        send(cmd, addr);
+    }
+
 
     public void stop() {
         running = false;
