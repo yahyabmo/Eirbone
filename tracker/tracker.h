@@ -3,6 +3,7 @@
 
 #include "peers.h"
 #include <netinet/in.h>
+#include <pthread.h>
 
 extern pthread_mutex_t g_peers_mutex;
 

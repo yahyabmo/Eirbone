@@ -16,52 +16,48 @@
 
 extern int verbose;
 
-
 /* LOG : affiche en terminal si verbose ET écrit dans le fichier */
 #define LOG(fmt, ...) \
     do { \
         logMsg(fmt, ##__VA_ARGS__); \
-    } while(0)
-/* Defintion of structures */
+    } while (0)
 
-enum fileType{SEED,LEECH};
+enum fileType { SEED, LEECH };
 
-// meta donne des exercices
-struct fileExist{
-  char key[MD5];
-  char fileName[MAX_FILE_CHAR_NUM];
-  unsigned int length;
-  unsigned int pieceSize;
+struct fileExist {
+    char key[MD5];
+    char fileName[MAX_FILE_CHAR_NUM];
+    unsigned int length;
+    unsigned int pieceSize;
 };
 
-struct seedFiles{
-  struct fileExist meta;
-  struct seedFiles *prev;
-  struct seedFiles *next;
+struct seedFiles {
+    struct fileExist meta;
+    struct seedFiles *prev;
+    struct seedFiles *next;
 };
 
-struct leechFiles{
-  char key[MD5];
-  struct leechFiles *prev;
-  struct leechFiles *next;
+struct leechFiles {
+    char key[MD5];
+    struct leechFiles *prev;
+    struct leechFiles *next;
 };
 
-// describe the peer not in a network unlike peer_state
-struct peers{
-  int acceptfd;                  
-  // stock ip and port of the peer
-  struct sockaddr_in addr;
-  int listenPort;
-  
-  // seed and leech files
-  struct seedFiles *seedFiles;
-  struct leechFiles *leechFiles;
+/* peer metier enregistre chez le tracker */
+struct peers {
+    struct sockaddr_in addr;   /* IP du peer */
+    int listenPort;            /* port d'écoute du peer */
 
-  /* if next==NULL qnd prev==NULL => one peer */
-  struct peers *next;     /* next==NULL => the last  connected peer */
-  struct peers *prev;     /* prev==NULL => the first connected peer */
+    struct seedFiles *seedFiles;
+    struct leechFiles *leechFiles;
+
+    struct peers *next;
+    struct peers *prev;
 };
+
 void addPeer(struct peers **peers, struct peers *peer);
 void removePeer(struct peers **peers, struct peers *peer);
+
+struct peers *findPeerByAddrPort(struct peers *head, struct in_addr addr, int listenPort);
 
 #endif
