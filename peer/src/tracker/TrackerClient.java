@@ -5,18 +5,19 @@ import logger.Logger;
 
 import java.io.*;
 import java.net.Socket;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
-import java.security.NoSuchAlgorithmException;
+import java.nio.file.Path;
 
 public class TrackerClient {
 
-    private Socket         socket;
+    private Socket socket;
     private BufferedReader reader;
-    private PrintWriter    writer;
-    
+    private PrintWriter writer;
 
     private final String host;
-    private final int    port;
+    private final int port;
 
     public TrackerClient(String host, int port) {
         this.host = host;
@@ -32,11 +33,10 @@ public class TrackerClient {
 
     public void announce(int listenPort,
                          List<FileInfo> seedFiles,
-                         List<String>   leechHashes, boolean isFirst) throws IOException {
+                         List<String> leechHashes) throws IOException {
 
         StringBuilder sb = new StringBuilder();
-        if (isFirst) sb.append("announce listen ").append(listenPort);
-        else sb.append("update listen ").append(listenPort);
+        sb.append("announce listen ").append(listenPort);
 
         sb.append(" seed [");
         for (int i = 0; i < seedFiles.size(); i++) {
@@ -61,21 +61,70 @@ public class TrackerClient {
         Logger.log("[Tracker] Announce accepté.");
     }
 
-    public String look(String criteria) throws IOException {
-    // Construire le message avec les critères entre crochets
-    String msg = "look [" + criteria + "]";
-    send(msg);
-    
-    // Lire la réponse du tracker
-    String response = readLine();
-    if (!response.startsWith("list")) {
-        throw new IOException("Réponse inattendue : " + response);
+    public void update(List<FileInfo> seedFiles, List<String> leechHashes)
+            throws IOException {
+        StringBuilder sb = new StringBuilder();
+        sb.append("update seed [");
+        for (int i = 0; i < seedFiles.size(); i++) {
+            if (i > 0) sb.append(" ");
+            sb.append(seedFiles.get(i).toToken());
+        }
+        sb.append("]");
+        sb.append(" leech [");
+        for (int i = 0; i < leechHashes.size(); i++) {
+            if (i > 0) sb.append(" ");
+            sb.append(leechHashes.get(i));
+        }
+        sb.append("]");
+        send(sb.toString());
+        String response = readLine();
+        if (!"ok".equals(response.trim()))
+            throw new IOException("Update refusé : " + response);
+        Logger.log("[Tracker] Update accepté.");
     }
-    return response;
+
+    // TrackerClient — retourner des listes parsées directement
+
+public List<FileInfo> look(String criteria, Path downloadsDir) throws IOException {
+    send("look [" + criteria + "]");
+    String response = readLine();
+    if (!response.startsWith("list"))
+        throw new IOException("Réponse inattendue : " + response);
+
+    List<FileInfo> results = new ArrayList<>();
+    int start = response.indexOf('[');
+    int end   = response.lastIndexOf(']');
+    if (start == -1 || end == -1) return results;
+
+    String[] tokens = response.substring(start + 1, end).trim().split("\\s+");
+    for (int i = 0; i + 3 < tokens.length; i += 4) {
+        results.add(FileInfo.forDownload(tokens[i], tokens[i+3], Long.parseLong(tokens[i+1]), downloadsDir));
+    }
+    return results;
+}
+
+public List<String> getFile(String key) throws IOException {
+    send("getfile " + key);
+    String response = readLine();
+    if (!response.startsWith("peers"))
+        throw new IOException("Réponse inattendue : " + response);
+
+    List<String> peers = new ArrayList<>();
+    int start = response.indexOf('[');
+    int end   = response.lastIndexOf(']');
+    if (start == -1 || end == -1) return peers;
+
+    String content = response.substring(start + 1, end).trim();
+    if (!content.isEmpty())
+        peers.addAll(Arrays.asList(content.split("\\s+")));
+    return peers;
 }
 
     public void close() {
-        try { if (socket != null) socket.close(); } catch (IOException ignored) {}
+        try {
+            if (socket != null) socket.close();
+        } catch (IOException ignored) {
+        }
     }
 
     public void send(String msg) {
