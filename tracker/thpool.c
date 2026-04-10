@@ -1,7 +1,8 @@
 #include "thpool.h"
+#include "peers.h"
+
 #include <pthread.h>
 #include <stdlib.h>
-#include "peers.h"
 
 typedef struct thpool_task {
   void (*func)(void *);
@@ -10,12 +11,16 @@ typedef struct thpool_task {
 } thpool_task_t;
 
 struct thpool {
+
+  // pool thread
   pthread_t *threads;
   int n_threads;
 
+  // chaine tasks ou requete
   thpool_task_t *head;
   thpool_task_t *tail;
 
+  // queued pour nombre task, et working pour thread, stop indique
   size_t queued;
   size_t working;
   int stop;
@@ -25,34 +30,45 @@ struct thpool {
   pthread_cond_t all_done;
 };
 
-static void queue_push_locked(thpool_t *pool, thpool_task_t *t) {
-  t->next = NULL;
+static void queue_push_locked(thpool_t *pool, thpool_task_t *task) {
+  task->next = NULL;
 
-  if (pool->tail) {
-    pool->tail->next = t;
+  if (pool->tail != NULL) {
+    pool->tail->next = task;
   } else {
-    pool->head = t;
+    // premier fois donc vide
+    pool->head = task;
   }
 
-  pool->tail = t;
+  pool->tail = task;
   pool->queued++;
+
 #ifdef DEBUG
   LOG(GREEN "[thpool]" RESET " queue_push_locked " YELLOW "queued=%zu" RESET "\n", pool->queued);
-#endif    
+#endif
 }
 
 static thpool_task_t *queue_pop_locked(thpool_t *pool) {
-  thpool_task_t *t = pool->head;
-  if (!t) return NULL;
+  thpool_task_t *task = pool->head;
 
-  pool->head = t->next;
-  if (!pool->head) pool->tail = NULL;
+  if (task == NULL) {
+    return NULL;
+  }
+
+  pool->head = task->next;
+  if (pool->head == NULL) {
+    pool->tail = NULL;
+  }
+
   pool->queued--;
+
 #ifdef DEBUG
   LOG(GREEN "[thpool]" RESET " queue_pop_locked " YELLOW "queued=%zu" RESET "\n", pool->queued);
 #endif
-  return t;
+
+  return task;
 }
+
 
 static void *thread_loop(void *arg) {
   thpool_t *pool = (thpool_t *)arg;
@@ -61,12 +77,16 @@ static void *thread_loop(void *arg) {
 #ifdef DEBUG
     LOG(GREEN "[thpool]" RESET " thread waiting for work\n");
 #endif
+
     pthread_mutex_lock(&pool->mutex);
 
+    // rien a faire
     while (!pool->stop && pool->queued == 0) {
+      // attend signal de pool->not_empty et libere
       pthread_cond_wait(&pool->not_empty, &pool->mutex);
     }
 
+    // pool est marque comme arrete
     if (pool->stop && pool->queued == 0) {
 #ifdef DEBUG
       LOG(GREEN "[thpool]" RESET " thread_loop stop signal received, exiting\n");
@@ -75,24 +95,31 @@ static void *thread_loop(void *arg) {
       break;
     }
 
-    thpool_task_t *t = queue_pop_locked(pool);
+    // on recupere requet
+    thpool_task_t *task = queue_pop_locked(pool);
     pool->working++;
+
 #ifdef DEBUG
     LOG(GREEN "[thpool]" RESET " thread picked up task " YELLOW "working=%zu" RESET "\n", pool->working);
 #endif
+
     pthread_mutex_unlock(&pool->mutex);
 
-    if (t) {
-      t->func(t->arg);
-      free(t);
+    // execute task
+    if (task != NULL) {
+      task->func(task->arg);
+      free(task);
     }
 
     pthread_mutex_lock(&pool->mutex);
 
     pool->working--;
+
 #ifdef DEBUG
     LOG(GREEN "[thpool]" RESET " thread task done " YELLOW "working=%zu" RESET " " YELLOW "queued=%zu" RESET "\n", pool->working, pool->queued);
 #endif
+
+    
     if (pool->stop && pool->queued == 0 && pool->working == 0) {
       pthread_cond_broadcast(&pool->all_done);
     }
@@ -104,11 +131,13 @@ static void *thread_loop(void *arg) {
 }
 
 thpool_t *thpool_create(int n_threads) {
-  if (n_threads <= 0) return NULL;
+  if (n_threads <= 0) {
+    return NULL;
+  }
 
-  thpool_t *pool = calloc(1, sizeof(*pool));
-  if (!pool) {
-    LOG(RED "[thpool]" RESET " thpool_create calloc failed\n");
+  thpool_t *pool = malloc(sizeof(*pool));
+  if (pool == NULL) {
+    LOG(RED "[thpool]" RESET " thpool_create malloc failed\n");
     return NULL;
   }
 
@@ -119,6 +148,7 @@ thpool_t *thpool_create(int n_threads) {
   pool->working = 0;
   pool->stop = 0;
 
+  // initialise les mutex
   if (pthread_mutex_init(&pool->mutex, NULL) != 0 ||
       pthread_cond_init(&pool->not_empty, NULL) != 0 ||
       pthread_cond_init(&pool->all_done, NULL) != 0) {
@@ -128,7 +158,7 @@ thpool_t *thpool_create(int n_threads) {
   }
 
   pool->threads = malloc((size_t)n_threads * sizeof(pthread_t));
-  if (!pool->threads) {
+  if (pool->threads == NULL) {
     LOG(RED "[thpool]" RESET " thpool_create threads malloc failed\n");
     pthread_mutex_destroy(&pool->mutex);
     pthread_cond_destroy(&pool->not_empty);
@@ -137,9 +167,12 @@ thpool_t *thpool_create(int n_threads) {
     return NULL;
   }
 
+  // creation des threads pthread_create
   for (int i = 0; i < n_threads; i++) {
     if (pthread_create(&pool->threads[i], NULL, thread_loop, pool) != 0) {
+      // cas erreur on free les autres
       LOG(RED "[thpool]" RESET " thpool_create pthread_create failed " YELLOW "thread=%d" RESET "\n", i);
+
       pthread_mutex_lock(&pool->mutex);
       pool->stop = 1;
       pthread_cond_broadcast(&pool->not_empty);
@@ -156,49 +189,59 @@ thpool_t *thpool_create(int n_threads) {
       free(pool);
       return NULL;
     }
-#ifdef DEBUG
-    LOG(GREEN "[thpool]" RESET " thpool_create spawned thread " YELLOW "%d" RESET "\n", i);
-#endif
+
   }
+
   LOG(GREEN "[thpool]" RESET " created pool " YELLOW "n_threads=%d" RESET " " YELLOW "pool=%p" RESET "\n", n_threads, (void *)pool);
 
   return pool;
 }
 
+// on cree une task, thpool_task_t et on le submit au pool
 int thpool_submit(thpool_t *pool, void (*func)(void *), void *arg) {
-  if (!pool || !func) return -1;
+  if (pool == NULL || func == NULL) {
+    return -1;
+  }
 
-  thpool_task_t *t = malloc(sizeof(*t));
-  if (!t) {
+  
+  thpool_task_t *task = malloc(sizeof(*task));
+  if (task == NULL) {
     LOG(RED "[thpool]" RESET " thpool_submit malloc task failed\n");
     return -1;
   }
 
-  t->func = func;
-  t->arg = arg;
-  t->next = NULL;
+  task->func = func;
+  task->arg = arg;
+  task->next = NULL;
 
   pthread_mutex_lock(&pool->mutex);
 
   if (pool->stop) {
     LOG(RED "[thpool]" RESET " thpool_submit rejected pool is stopping\n");
     pthread_mutex_unlock(&pool->mutex);
-    free(t);
+    free(task);
     return -1;
   }
 
-  queue_push_locked(pool, t);
+  queue_push_locked(pool, task);
   pthread_cond_signal(&pool->not_empty);
+
 #ifdef DEBUG
   LOG(GREEN "[thpool]" RESET " thpool_submit task enqueued " YELLOW "queued=%zu" RESET "\n", pool->queued);
 #endif
+
   pthread_mutex_unlock(&pool->mutex);
   return 0;
 }
 
+// destroy the pool :(
 void thpool_destroy(thpool_t *pool) {
-  if (!pool) return;
+  if (pool == NULL) {
+    return;
+  }
+
   LOG(GREEN "[thpool]" RESET " thpool_destroy begin " YELLOW "pool=%p" RESET "\n", (void *)pool);
+
   pthread_mutex_lock(&pool->mutex);
   pool->stop = 1;
   pthread_cond_broadcast(&pool->not_empty);
@@ -212,18 +255,21 @@ void thpool_destroy(thpool_t *pool) {
 
   pthread_mutex_unlock(&pool->mutex);
 
+  // joins les threads
   for (int i = 0; i < pool->n_threads; i++) {
     pthread_join(pool->threads[i], NULL);
+
 #ifdef DEBUG
     LOG(GREEN "[thpool]" RESET " thpool_destroy joined thread " YELLOW "%d" RESET "\n", i);
 #endif
   }
 
-  thpool_task_t *t = pool->head;
-  while (t) {
-    thpool_task_t *next = t->next;
-    free(t);
-    t = next;
+  // les task non traiter
+  thpool_task_t *task = pool->head;
+  while (task != NULL) {
+    thpool_task_t *next = task->next;
+    free(task);
+    task = next;
   }
 
   free(pool->threads);
@@ -231,5 +277,6 @@ void thpool_destroy(thpool_t *pool) {
   pthread_cond_destroy(&pool->not_empty);
   pthread_cond_destroy(&pool->all_done);
   free(pool);
+
   LOG(GREEN "[thpool]" RESET " thpool_destroy complete\n");
 }
