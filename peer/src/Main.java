@@ -66,15 +66,24 @@ public class Main {
         while ((line = br.readLine()) != null) {
             line = line.trim();
             String cmd = line.split(" ")[0];
-            switch (cmd) {
-                case "download"   -> handler.handleDownload(line);
-                case "look"       -> handler.handleLook(line);
-                case "getfile"    -> handler.handleGetFile(line);
-                case "connect"    -> handler.handleConnect(line);
-                case "interested" -> handler.handleinterested(line);
-                case "getpieces"  ->handler.handlegetpieces(line);
-                case "quit"       -> { tracker.close(); peers.stop(); System.exit(0); }
-                default           -> Logger.log("[Main] Commande inconnue : " + cmd);
+            if (cmd.equals("download")) {
+                handler.handleDownload(line);
+            } else if (cmd.equals("look")) {
+                handler.handleLook(line);
+            } else if (cmd.equals("getfile")) {
+                handler.handleGetFile(line);
+            } else if (cmd.equals("connect")) {
+                handler.handleConnect(line);
+            } else if (cmd.equals("interested")) {
+                handler.handleinterested(line);
+            } else if (cmd.equals("getpieces")) {
+                handler.handlegetpieces(line);
+            } else if (cmd.equals("quit")) {
+                tracker.close();
+                peers.stop();
+                System.exit(0);
+            } else {
+                Logger.log("[Main] Commande inconnue : " + cmd);
             }
         }
         //scheduler.shutdown();
