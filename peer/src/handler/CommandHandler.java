@@ -2,10 +2,8 @@ package handler;
 
 import java.util.List;
 import java.io.IOException;
-import java.nio.channels.SelectionKey;
 import java.nio.file.Path;
 
-import config.Config;
 import files.*;
 import tracker.TrackerClient;
 import peer.PeerManager;
@@ -17,15 +15,16 @@ public class CommandHandler {
     private FileManager    fileManager;
     private DownloadManager downloadManager;
     private Path downloadsDir;
-    public CommandHandler(TrackerClient tracker, PeerManager peer, FileManager fileManager, DownloadManager downloadManager){
+    public CommandHandler(TrackerClient tracker, PeerManager peer, FileManager fileManager, DownloadManager downloadManager, Path downloadsDir){
         this.tracker=tracker;
         this.peers=peer;
         this.fileManager=fileManager;
         this.downloadManager=downloadManager;
+        this.downloadsDir=downloadsDir;
     }
 
-    public void handleDownload(String filename) throws Exception {
-    // 1. Cherche le fichier sur le réseau
+    public void handleDownload(String line) throws Exception {
+        String filename = line.substring(8).trim();
         List<FileInfo> results = tracker.look("filename=" + filename, downloadsDir);
         if (results.isEmpty()) { Logger.log("Fichier introuvable."); return; }
 
@@ -40,7 +39,7 @@ public class CommandHandler {
 
         for (String addr : peerAddrs) {
             String[] ap = addr.split(":");
-            peers.connectToPeer(ap[0], Integer.parseInt(ap[1]));
+            if (Integer.parseInt(ap[1])!=peers.listenPort) peers.connectToPeer(ap[0], Integer.parseInt(ap[1]));
         }
         Thread.sleep(200);
         for (String addr : peerAddrs) {
@@ -76,7 +75,7 @@ public class CommandHandler {
             List<String> peerAddrs = tracker.getFile(key);
             for (String addr : peerAddrs) {
                 String[] ap = addr.split(":");
-                if (ap.length == 2) {
+                if (ap.length == 2 && Integer.parseInt(ap[1])!=peers.listenPort) {
                     peers.connectToPeer(ap[0], Integer.parseInt(ap[1]));
                     Logger.log("[CommandHandler] Connexion à " + addr);
                 }

@@ -15,7 +15,6 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 import files.FileManager;
 
@@ -45,7 +44,7 @@ public class Main {
 
         tracker.announce(Config.get().getListenPort(), seedFiles, leechHashes);
 
-        ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
+        /* ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
         scheduler.scheduleAtFixedRate(() -> {
             try {
                 List<FileInfo> currentSeeds = fileManager.getSeedFiles();
@@ -54,12 +53,12 @@ public class Main {
             } catch (IOException e) {
                 Logger.log("[Scheduler] Erreur update tracker : " + e.getMessage());
             }
-        }, 0, Config.get().getUpdateInterval(), TimeUnit.SECONDS);
+        }, 0, Config.get().getUpdateInterval(), TimeUnit.SECONDS); */
 
         Logger.log("Tapez 'quit' pour quitter.");
         PeerManager peers = new PeerManager(Config.get().getListenPort(), Config.get().getThreadPoolSize(), downloadManager);
         peers.start();
-        CommandHandler handler = new CommandHandler(tracker, peers, fileManager, downloadManager);
+        CommandHandler handler = new CommandHandler(tracker, peers, fileManager, downloadManager, downloadsDir);
 
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         String line;
@@ -68,15 +67,17 @@ public class Main {
             line = line.trim();
             String cmd = line.split(" ")[0];
             switch (cmd) {
-                case "download" -> handler.handleDownload(line);
-                case "look"     -> handler.handleLook(line);
-                case "getfile"  -> handler.handleGetFile(line);
-                case "connect"  -> handler.handleConnect(line);
-                case "quit"     -> { tracker.close(); peers.stop(); System.exit(0); }
-                default         -> Logger.log("[Main] Commande inconnue : " + cmd);
+                case "download"   -> handler.handleDownload(line);
+                case "look"       -> handler.handleLook(line);
+                case "getfile"    -> handler.handleGetFile(line);
+                case "connect"    -> handler.handleConnect(line);
+                case "interested" -> handler.handleinterested(line);
+                case "getpieces"  ->handler.handlegetpieces(line);
+                case "quit"       -> { tracker.close(); peers.stop(); System.exit(0); }
+                default           -> Logger.log("[Main] Commande inconnue : " + cmd);
             }
         }
-        scheduler.shutdown();
+        //scheduler.shutdown();
         tracker.close();
         peers.stop();
     }

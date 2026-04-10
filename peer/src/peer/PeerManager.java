@@ -20,7 +20,7 @@ public class PeerManager implements Runnable {
     private ServerSocketChannel serverChannel;
     private volatile boolean    running = false;
 
-    private final int listenPort;
+    public final int listenPort;
     private int threadPoolSize;
     private ExecutorService threadPool;
     private final ConcurrentLinkedQueue<Runnable> pendingChanges =new ConcurrentLinkedQueue<>();
@@ -108,6 +108,7 @@ public class PeerManager implements Runnable {
         SelectionKey key = client.register(selector, SelectionKey.OP_READ);
         key.attach(new PeerSession());
         peers.put(client, key);
+        peersByAddr.put(client.getRemoteAddress().toString().substring(1).trim(), key);
 
         Logger.log("[PeerManager] Connexion entrante : "
                 + client.getRemoteAddress());
@@ -120,6 +121,7 @@ public class PeerManager implements Runnable {
         if (channel.finishConnect()) {
             key.interestOps(SelectionKey.OP_READ);
             peers.put(channel, key);
+            peersByAddr.put(channel.getRemoteAddress().toString().substring(1).trim(), key);
             Logger.log("[PeerManager] Connexion établie vers "
                     + channel.getRemoteAddress());
         }
@@ -309,6 +311,10 @@ public class PeerManager implements Runnable {
 
     private void scheduleWrite(SelectionKey key, byte[] data) {
 
+        if (key==null){
+            Logger.log("key null\n");
+            return;
+        }
         pendingChanges.add(() -> {
 
             PeerSession session = (PeerSession) key.attachment();

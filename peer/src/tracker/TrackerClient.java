@@ -96,7 +96,7 @@ public List<FileInfo> look(String criteria, Path downloadsDir) throws IOExceptio
     int end   = response.lastIndexOf(']');
     if (start == -1 || end == -1) return results;
 
-    String[] tokens = response.substring(start + 1, end).trim().split("\\s+");
+    String[] tokens = response.substring(start + 1, end).trim().split(" ");
     for (int i = 0; i + 3 < tokens.length; i += 4) {
         results.add(FileInfo.forDownload(tokens[i], tokens[i+3], Long.parseLong(tokens[i+1]), downloadsDir));
     }
