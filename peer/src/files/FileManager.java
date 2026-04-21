@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.stream.Collectors;
 
 /**
  * Gestionnaire central des fichiers gérés par le pair (seed et leech).
@@ -165,7 +166,7 @@ public class FileManager {
     public List<FileInfo> getSeedFiles() {
         return files.values().stream()
                 .filter(f -> f.getState() == FileState.SEED)
-                .collect(java.util.stream.Collectors.toList());
+                .collect(Collectors.toList());
     }
 
     public Path getSharedDir()    { return sharedDir; }
@@ -176,7 +177,7 @@ public class FileManager {
         return files.values().stream()
             .filter(f -> f.getState() == FileState.LEECH)
             .map(FileInfo::getKey)
-            .collect(java.util.stream.Collectors.toList());
+            .collect(Collectors.toList());
     }
 
 
