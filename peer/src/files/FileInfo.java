@@ -20,6 +20,7 @@ public class FileInfo {
     private final long   length;       // taille totale en octets
     private       FileState state;     // SEED ou LEECH
     private final BitSet bufferMap;    // 1 bit par pièce : 1 = présente, 0 = absente
+    private final Object bufferMapLock = new Object();
 
     
     // constructeur 
@@ -231,8 +232,9 @@ public class FileInfo {
         int realLen = realPieceLength(index);
         Files.write(piecePath(index), java.util.Arrays.copyOf(data, realLen),
                     StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
-
-        bufferMap.set(index);
+        synchronized (bufferMapLock) {
+            bufferMap.set(index);
+        }
         saveMeta();
 
         if (isComplete()) {
@@ -246,7 +248,9 @@ public class FileInfo {
      * check si toutes les pièces sont présentes.
      */
     public boolean isComplete() {
-        return bufferMap.cardinality() == getTotalPieces();
+        synchronized (bufferMapLock) {
+            return bufferMap.cardinality() == getTotalPieces();
+        }
     }
 
     /**
@@ -325,5 +329,12 @@ public class FileInfo {
     }
     public String toToken(){
         return filename + " " + length + " " + PIECE_SIZE + " " + key; 
+    }
+
+    // Dans FileInfo.java
+    public int getOwnedPieceCount() {
+        synchronized (bufferMapLock) {
+            return bufferMap.cardinality(); // BitSet.cardinality() = nombre de bits à 1
+        }
     }
 }

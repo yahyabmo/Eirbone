@@ -44,16 +44,16 @@ public class Main {
 
         tracker.announce(Config.get().getListenPort(), seedFiles, leechHashes);
 
-        /* ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
+        ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
         scheduler.scheduleAtFixedRate(() -> {
             try {
                 List<FileInfo> currentSeeds = fileManager.getSeedFiles();
                 List<String> currentLeeches = fileManager.getLeechKeys();
-                tracker.update(currentSeeds, currentLeeches);
+                tracker.announce(Config.get().getListenPort(),currentSeeds, currentLeeches);
             } catch (IOException e) {
                 Logger.log("[Scheduler] Erreur update tracker : " + e.getMessage());
             }
-        }, 0, Config.get().getUpdateInterval(), TimeUnit.SECONDS); */
+        }, 0, Config.get().getUpdateInterval(), TimeUnit.SECONDS);
 
         Logger.log("Tapez 'quit' pour quitter.");
         PeerManager peers = new PeerManager(Config.get().getListenPort(), Config.get().getThreadPoolSize(), downloadManager);
@@ -78,6 +78,8 @@ public class Main {
                 handler.handleinterested(line);
             } else if (cmd.equals("getpieces")) {
                 handler.handlegetpieces(line);
+            }else if (cmd.equals("update")){
+                handler.handleUpdate(line);
             } else if (cmd.equals("quit")) {
                 tracker.close();
                 peers.stop();

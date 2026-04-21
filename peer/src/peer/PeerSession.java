@@ -1,10 +1,12 @@
 package peer;
 
 import java.nio.ByteBuffer;
-import java.util.Map;
 import java.util.concurrent.ConcurrentLinkedQueue;
-class PeerSession {
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.*;
 
+class PeerSession {
     StringBuilder accumulator = new StringBuilder();
 
     enum State { READING_HEADER, READING_PAYLOAD }
@@ -12,9 +14,18 @@ class PeerSession {
 
     ByteBuffer payloadBuffer = null;
     int expectedPayloadSize = 0;
-
     String currentHeader = null;
-    public final Map<String, java.util.BitSet> peerBufferMaps =new java.util.concurrent.ConcurrentHashMap<>();
 
+    public final Map<String, BitSet> peerBufferMaps = new ConcurrentHashMap<>();
     ConcurrentLinkedQueue<ByteBuffer> pendingWrites = new ConcurrentLinkedQueue<>();
+
+    public int maxPipeline = 4;
+    public final AtomicInteger currentRequests = new AtomicInteger(0);
+
+    public final Map<String, Set<Integer>> inFlightPieces = new ConcurrentHashMap<>();
+
+    public Set<Integer> getInFlight(String hash) {
+        return inFlightPieces.computeIfAbsent(hash,
+            k -> Collections.newSetFromMap(new ConcurrentHashMap<>()));
+    }
 }
