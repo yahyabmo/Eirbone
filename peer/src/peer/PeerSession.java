@@ -15,6 +15,7 @@ class PeerSession {
     ByteBuffer payloadBuffer = null;
     int expectedPayloadSize = 0;
     String currentHeader = null;
+    String pendingFileKey;
 
     public final Map<String, BitSet> peerBufferMaps = new ConcurrentHashMap<>();
     ConcurrentLinkedQueue<ByteBuffer> pendingWrites = new ConcurrentLinkedQueue<>();

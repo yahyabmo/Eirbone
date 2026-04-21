@@ -72,8 +72,6 @@ public class Main {
                 handler.handleLook(line);
             } else if (cmd.equals("getfile")) {
                 handler.handleGetFile(line);
-            } else if (cmd.equals("connect")) {
-                handler.handleConnect(line);
             } else if (cmd.equals("interested")) {
                 handler.handleinterested(line);
             } else if (cmd.equals("getpieces")) {

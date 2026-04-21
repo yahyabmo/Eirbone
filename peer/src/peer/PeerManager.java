@@ -88,28 +88,19 @@ public class PeerManager implements Runnable {
         }
     }
 
-    public void connectToPeer(String ip, int port) throws IOException {
+    public void connectToPeer(String ip, int port, String fileKey) throws IOException {
         SocketChannel channel = SocketChannel.open();
         channel.configureBlocking(false);
 
-        channel.register(selector, SelectionKey.OP_CONNECT);
+        SelectionKey key = channel.register(selector, SelectionKey.OP_CONNECT);
+        PeerSession session = new PeerSession();
+        session.pendingFileKey = fileKey;
+        key.attach(session);
         channel.connect(new InetSocketAddress(ip, port));
         selector.wakeup();
         Logger.log("[PeerManager] Connexion vers " + ip + ":" + port + " initiée..."); 
     }
-    public void connectToMultiplePeers(List<String> peerAddrs) {
-        for (String addr : peerAddrs) {
-            String[] ap = addr.split(":");
-            if (ap.length == 2) {
-                if (isConnected(addr)|| ap[1].equals(String.valueOf(listenPort))) continue;
-                try {
-                    connectToPeer(ap[0], Integer.parseInt(ap[1]));
-                } catch (IOException e) {
-                    Logger.log("[PeerManager] Erreur connexion à " + addr + " : " + e.getMessage());
-                }
-             }
-        }
-    }
+
     public boolean isConnected(String addr) {
         SelectionKey key = peersByAddr.get(addr);
         return key != null && key.isValid();
@@ -134,7 +125,11 @@ public class PeerManager implements Runnable {
 
     private void handleConnect(SelectionKey key) throws IOException {
         SocketChannel channel = (SocketChannel) key.channel();
-        key.attach(new PeerSession());
+        PeerSession session = (PeerSession) key.attachment();
+        if (session == null) {
+            session = new PeerSession();
+            key.attach(session);
+        }    
 
         if (channel.finishConnect()) {
             key.interestOps(SelectionKey.OP_READ);
@@ -142,6 +137,12 @@ public class PeerManager implements Runnable {
             peersByAddr.put(channel.getRemoteAddress().toString().substring(1).trim(), key);
             Logger.log("[PeerManager] Connexion établie vers "
                     + channel.getRemoteAddress());
+
+            if (session != null && session.pendingFileKey != null) {
+                String msg = "interested " + session.pendingFileKey + "\n";
+                scheduleWrite(key, msg.getBytes(StandardCharsets.UTF_8));
+                session.pendingFileKey = null; // ne plus envoyer
+            }
         }
     }
 

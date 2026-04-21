@@ -13,6 +13,7 @@ import files.*;
 import tracker.TrackerClient;
 import peer.PeerManager;
 import logger.Logger;
+import config.Config;
 
 public class CommandHandler {
     private TrackerClient  tracker;
@@ -68,7 +69,6 @@ public class CommandHandler {
             try { trackerPeers = tracker.getFile(hash); }
             catch (Exception e) { Logger.log("[Supervision] Erreur tracker : " + e.getMessage()); }
 
-            peers.connectToMultiplePeers(trackerPeers);
 
             for (String addr : trackerPeers) {
                 if (!peers.isConnected(addr)) continue;
@@ -145,7 +145,7 @@ public class CommandHandler {
             for (String addr : peerAddrs) {
                 String[] ap = addr.split(":");
                 if (ap.length == 2 && Integer.parseInt(ap[1])!=peers.listenPort) {
-                    peers.connectToPeer(ap[0], Integer.parseInt(ap[1]));
+                    peers.connectToPeer(ap[0], Integer.parseInt(ap[1]), key);
                     Logger.log("[CommandHandler] Connexion à " + addr);
                 }
             }
@@ -166,14 +166,7 @@ public class CommandHandler {
         peers.sendToAll(line);
     }
 
-    public void handleConnect(String line) throws Exception {
-        String[] parts = line.split(" ");
-        if (parts.length >= 3) {
-            peers.connectToPeer(parts[1], Integer.parseInt(parts[2]));
-        } else {
-            Logger.log("[Main] Usage: connect <ip> <port>");
-        }
-    }
+
     public void handleUpdate(String line) throws Exception {
         List<FileInfo> currentSeeds = fileManager.getSeedFiles();
         List<String> currentLeeches = fileManager.getLeechKeys();

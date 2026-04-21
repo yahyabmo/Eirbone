@@ -934,3 +934,91 @@
 [2026-04-21 11:41:01] [32m[tracker][0m close_slot closed [33mfd=6[0m
 [2026-04-21 11:41:01] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=0[0m [33mdo_free=1[0m
 [2026-04-21 11:41:01] [32m[tracker][0m close_slot end [33mnew_n_fds=1[0m
+[2026-04-21 12:26:01] [32m[tracker][0m ===== startup begin =====
+[2026-04-21 12:26:01] [32m[tracker][0m argv parsed verbose=[33m0[0m ip=[33m127.0.0.1[0m port=[33m1234[0m threads=[33m10[0m
+[2026-04-21 12:26:01] [32m[tracker][0m signals installed [33mSIGINT/SIGTERM[0m
+[2026-04-21 12:26:01] [32m[tracker][0m socket created [33mlisten_fd=4[0m
+[2026-04-21 12:26:01] [32m[tracker][0m setsockopt [33mSO_REUSEADDR[0m ok [33mlisten_fd=4[0m
+[2026-04-21 12:26:01] [32m[tracker][0m inet_pton ok [33mip=127.0.0.1[0m
+[2026-04-21 12:26:01] [32m[tracker][0m bind ok [33mip=127.0.0.1[0m [33mport=1234[0m
+[2026-04-21 12:26:01] [32m[tracker][0m listen ok [33mfd=4[0m backlog=32
+[2026-04-21 12:26:01] [32m[tracker][0m listening on[33m127.0.0.1:1234[0m with [33m10[0m threads
+[2026-04-21 12:26:01] [32m[thpool][0m created pool [33mn_threads=10[0m [33mpool=0x2da9c7d0[0m
+[2026-04-21 12:26:01] [32m[tracker][0m thread pool created [33mpool=0x2da9c7d0[0m [33mthread=10[0m
+[2026-04-21 12:26:03] [32m[tracker][0m signal received [33msig=2[0m -> stopping main loop
+[2026-04-21 12:26:03] [tracker] main loop stopped g_stop=1 n_fds=1
+[2026-04-21 12:26:03] [32m[tracker][0m destroying thread pool [33mpool=0x2da9c7d0[0m
+[2026-04-21 12:26:03] [32m[thpool][0m thpool_destroy begin [33mpool=0x2da9c7d0[0m
+[2026-04-21 12:26:03] [32m[thpool][0m thpool_destroy complete
+[2026-04-21 12:26:03] [32m[tracker][0m closing listen [33mfd=4[0m
+[2026-04-21 12:26:03] [tracker] ===== shutdown complete =====
+[2026-04-21 12:26:05] [32m[tracker][0m ===== startup begin =====
+[2026-04-21 12:26:05] [32m[tracker][0m argv parsed verbose=[33m1[0m ip=[33m127.0.0.1[0m port=[33m1234[0m threads=[33m10[0m
+[2026-04-21 12:26:05] [32m[tracker][0m signals installed [33mSIGINT/SIGTERM[0m
+[2026-04-21 12:26:05] [32m[tracker][0m socket created [33mlisten_fd=4[0m
+[2026-04-21 12:26:05] [32m[tracker][0m setsockopt [33mSO_REUSEADDR[0m ok [33mlisten_fd=4[0m
+[2026-04-21 12:26:05] [32m[tracker][0m inet_pton ok [33mip=127.0.0.1[0m
+[2026-04-21 12:26:05] [32m[tracker][0m bind ok [33mip=127.0.0.1[0m [33mport=1234[0m
+[2026-04-21 12:26:05] [32m[tracker][0m listen ok [33mfd=4[0m backlog=32
+[2026-04-21 12:26:05] [32m[tracker][0m listening on[33m127.0.0.1:1234[0m with [33m10[0m threads
+[2026-04-21 12:26:05] [32m[thpool][0m created pool [33mn_threads=10[0m [33mpool=0x1285d7d0[0m
+[2026-04-21 12:26:05] [32m[tracker][0m thread pool created [33mpool=0x1285d7d0[0m [33mthread=10[0m
+[2026-04-21 12:35:03] [32m[tracker] accept success[0m [33mpeer=127.0.0.1:52138[0m [33mfd=5[0m
+[2026-04-21 12:35:03] [32m[tracker][0m request begin [33mpeer=127.0.0.1:52138[0m [33mreply_fd=6[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508] leech []'[0m
+[2026-04-21 12:35:03] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508] leech []'[0m
+[2026-04-21 12:35:03] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-21 12:35:03] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-21 12:35:03] [32m[tracker][0m request begin [33mpeer=127.0.0.1:52138[0m [33mreply_fd=6[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508] leech []'[0m
+[2026-04-21 12:35:03] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508] leech []'[0m
+[2026-04-21 12:35:03] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-21 12:35:03] [32m[peers][0m removePeer done
+[2026-04-21 12:35:03] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-21 12:35:03] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-21 12:35:18] [32m[tracker] accept success[0m [33mpeer=127.0.0.1:35324[0m [33mfd=6[0m
+[2026-04-21 12:35:18] [32m[tracker][0m request begin [33mpeer=127.0.0.1:35324[0m [33mreply_fd=7[0m [33mraw='announce listen 3333 seed [] leech []'[0m
+[2026-04-21 12:35:18] [32m[tracker][0m dispatch [33mcommand='announce listen 3333 seed [] leech []'[0m
+[2026-04-21 12:35:18] [32m[peers][0m addPeer [33mpeer=127.0.0.1:3333[0m
+[2026-04-21 12:35:18] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-21 12:35:18] [32m[tracker][0m request begin [33mpeer=127.0.0.1:35324[0m [33mreply_fd=7[0m [33mraw='announce listen 3333 seed [] leech []'[0m
+[2026-04-21 12:35:18] [32m[tracker][0m dispatch [33mcommand='announce listen 3333 seed [] leech []'[0m
+[2026-04-21 12:35:18] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:3333[0m
+[2026-04-21 12:35:18] [32m[peers][0m removePeer done
+[2026-04-21 12:35:18] [32m[peers][0m addPeer [33mpeer=127.0.0.1:3333[0m
+[2026-04-21 12:35:18] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-21 12:35:40] [32m[tracker][0m request begin [33mpeer=127.0.0.1:52138[0m [33mreply_fd=7[0m [33mraw='look [filename=test.txt]'[0m
+[2026-04-21 12:35:40] [32m[tracker][0m dispatch [33mcommand='look [filename=test.txt]'[0m
+[2026-04-21 12:35:40] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-21 12:36:03] [32m[tracker][0m request begin [33mpeer=127.0.0.1:52138[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-21 12:36:03] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-21 12:36:03] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-21 12:36:43] [32m[tracker][0m request begin [33mpeer=127.0.0.1:52138[0m [33mreply_fd=7[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508] leech []'[0m
+[2026-04-21 12:36:43] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508] leech []'[0m
+[2026-04-21 12:36:43] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-21 12:36:43] [32m[peers][0m removePeer done
+[2026-04-21 12:36:43] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-21 12:36:43] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-21 12:37:56] [32m[tracker][0m request begin [33mpeer=127.0.0.1:35324[0m [33mreply_fd=7[0m [33mraw='look [filename=test.txt]'[0m
+[2026-04-21 12:37:56] [32m[tracker][0m dispatch [33mcommand='look [filename=test.txt]'[0m
+[2026-04-21 12:37:56] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-21 12:38:10] [32m[tracker][0m request begin [33mpeer=127.0.0.1:35324[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-21 12:38:10] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-21 12:38:10] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-21 12:38:23] [32m[tracker][0m request begin [33mpeer=127.0.0.1:52138[0m [33mreply_fd=7[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508] leech []'[0m
+[2026-04-21 12:38:23] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508] leech []'[0m
+[2026-04-21 12:38:23] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-21 12:38:23] [32m[peers][0m removePeer done
+[2026-04-21 12:38:23] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-21 12:38:23] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-21 12:40:01] [32m[tracker][0m close_slot begin [33mslot=1[0m [33mpeer=127.0.0.1:52138[0m [33mfd=5[0m [33mn_fds=3[0m
+[2026-04-21 12:40:01] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-21 12:40:01] [32m[peers][0m removePeer done
+[2026-04-21 12:40:01] [32m[tracker][0m close_slot closed [33mfd=5[0m
+[2026-04-21 12:40:01] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=0[0m [33mdo_free=1[0m
+[2026-04-21 12:40:01] [32m[tracker][0m close_slot move last [33mslot=2[0m into [33mslot=1[0m
+[2026-04-21 12:40:01] [32m[tracker][0m close_slot end [33mnew_n_fds=2[0m
+[2026-04-21 12:40:03] [32m[tracker][0m close_slot begin [33mslot=1[0m [33mpeer=127.0.0.1:35324[0m [33mfd=6[0m [33mn_fds=2[0m
+[2026-04-21 12:40:03] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:3333[0m
+[2026-04-21 12:40:03] [32m[peers][0m removePeer done
+[2026-04-21 12:40:03] [32m[tracker][0m close_slot closed [33mfd=6[0m
+[2026-04-21 12:40:03] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=0[0m [33mdo_free=1[0m
+[2026-04-21 12:40:03] [32m[tracker][0m close_slot end [33mnew_n_fds=1[0m
