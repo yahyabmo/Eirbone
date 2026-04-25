@@ -4,6 +4,8 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.stream.Collectors;
+
 import logger.Logger;
 
 /**
@@ -34,27 +36,7 @@ public class DownloadManager {
      * @param key clé du fichier
      * @param remoteBufferMap bufferMap du pair (BitSet)
      * @return liste des indices de pièces à demander (peut être vide)
-     
-    public List<Integer> choosePieces(String key, BitSet remoteBufferMap) {
-        FileInfo fi = fileManager.getFile(key);
-        if (fi == null) return Collections.emptyList();
-
-        Set<Integer> flying = inFlight.getOrDefault(key, Collections.emptySet());
-        BitSet local = fi.getBufferMap();
-        int total = fi.getTotalPieces();
-        List<Integer> chosen = new ArrayList<>();
-
-        for (int i = 0; i < total; i++) {
-            if (remoteBufferMap.get(i) && !local.get(i) && !flying.contains(i)) {
-                chosen.add(i);
-            }
-        }
-
-        // Marquer ces pièces comme en vol
-        flying.addAll(chosen);
-        return chosen;
-    }*/
-   /** choosePieces exclut les pièces déjà réservées ou possédées */
+     * choosePieces exclut les pièces déjà réservées ou possédées */
 
     public List<Integer> choosePieces(String hash, BitSet peerHas, int maxCount) {
         FileInfo fi = fileManager.getFile(hash);
@@ -158,8 +140,16 @@ public class DownloadManager {
         return s == null ? Collections.emptySet() : Collections.unmodifiableSet(s);
     }
 
-    // Dans DownloadManager.java
     public Set<Integer> getReservedPieces(String hash) {
         return inFlight.getOrDefault(hash, Collections.emptySet());
+    }
+
+    public Set<String> getActiveHashes() {
+        return inFlight.keySet().stream()
+            .filter(hash -> {
+                FileInfo fi = fileManager.getFile(hash);
+                return fi != null && !fi.isComplete();
+            })
+            .collect(Collectors.toSet());
     }
 }

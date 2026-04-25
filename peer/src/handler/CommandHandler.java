@@ -1,11 +1,13 @@
 package handler;
 
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.stream.Collectors;
 import java.io.IOException;
 import java.nio.file.Path;
 
@@ -46,35 +48,47 @@ public class CommandHandler {
 
         downloadPool.submit(() -> supervisionLoop(hash, found));
     }
+    
     private void supervisionLoop(String hash, FileInfo fi) {
         final int   POLL_INTERVAL_MS  = 5000;
         final long  MIN_TIMEOUT_MS    = 30_000;
         final long  MAX_TIMEOUT_MS    = 300_000;
-        final long  ASSUMED_SPEED_BPS = 50 * 1024; // 50 KB/s
+        final long  ASSUMED_SPEED_BPS = 50 * 1024;
         final float SAFETY_FACTOR     = 3.0f;
 
-        long totalBytes      = fi.getLength();
-        long baseTimeout     = (long)((totalBytes / (float) ASSUMED_SPEED_BPS) * 1000 * SAFETY_FACTOR);
+        long totalBytes       = fi.getLength();
+        long baseTimeout      = (long)((totalBytes / (float) ASSUMED_SPEED_BPS) * 1000 * SAFETY_FACTOR);
         long effectiveTimeout = Math.max(MIN_TIMEOUT_MS, Math.min(baseTimeout, MAX_TIMEOUT_MS));
-
-        Logger.log("[Supervision] Timeout idle fixé à " + effectiveTimeout/1000 + "s"
-            + " pour " + fi.getFilename() + " (" + totalBytes/1024 + " KB)");
 
         long lastProgressTime = System.currentTimeMillis();
         int  lastOwnedCount   = fileManager.getFile(hash).getOwnedPieceCount();
+        Set<String> exhaustedPeers = new HashSet<>();
 
         while (!fileManager.getFile(hash).isComplete()) {
+
+            Set<String> activeHashes = downloadManager.getActiveHashes();
+            Set<String> newlyEvicted = peers.disconnectExhaustedPeers(hash, activeHashes);
+            exhaustedPeers.addAll(newlyEvicted);
+            if (!newlyEvicted.isEmpty())
+                Logger.log("[Supervision] " + newlyEvicted.size() + " peer(s) évincé(s) : " + newlyEvicted);
 
             List<String> trackerPeers = Collections.emptyList();
             try { trackerPeers = tracker.getFile(hash); }
             catch (Exception e) { Logger.log("[Supervision] Erreur tracker : " + e.getMessage()); }
 
+            List<String> candidates = trackerPeers.stream()
+                .filter(addr -> !exhaustedPeers.contains(addr))
+                .collect(Collectors.toList());
 
-            for (String addr : trackerPeers) {
+            peers.connectToMultiplePeers(candidates);
+
+            for (String addr : candidates) {
                 if (!peers.isConnected(addr)) continue;
                 peers.sendInterested(hash, addr);
+                Logger.log("[Supervision] Envoi interested à " + addr);
             }
 
+            // 5. Progression
             int  owned    = fileManager.getFile(hash).getOwnedPieceCount();
             int  reserved = downloadManager.getReservedPieces(hash).size();
             int  total    = fi.getTotalPieces();
@@ -86,24 +100,17 @@ public class CommandHandler {
                 lastOwnedCount   = owned;
                 Logger.log("[Supervision] Progression : " + owned + "/" + total
                     + " pièces (" + (owned * 100 / total) + "%)");
-
             } else if (reserved > 0) {
                 lastProgressTime = now;
                 Logger.log("[Supervision] Transit actif : " + reserved
                     + " pièces en vol, " + owned + "/" + total);
-
             } else {
                 Logger.log("[Supervision] Idle depuis " + idleMs/1000 + "s"
                     + " / timeout=" + effectiveTimeout/1000 + "s"
                     + " owned=" + owned + "/" + total);
-
                 if (idleMs >= effectiveTimeout) {
-                    Logger.log("[Supervision] Timeout atteint, abandon du téléchargement");
+                    Logger.log("[Supervision] Timeout atteint, abandon");
                     break;
-                }
-                else {
-                    try{ tracker.getFile(hash); }
-                    catch(Exception e){ Logger.log("[Supervision] Erreur tracker : " + e.getMessage()); }
                 }
             }
 
@@ -116,6 +123,7 @@ public class CommandHandler {
             downloadManager.checkCompletion(hash);
         }
     }
+
     public void handleLook(String line) throws Exception {
         try {
             String criteria = line.substring(4).trim();
@@ -142,13 +150,7 @@ public class CommandHandler {
             }
 
             List<String> peerAddrs = tracker.getFile(key);
-            for (String addr : peerAddrs) {
-                String[] ap = addr.split(":");
-                if (ap.length == 2 && Integer.parseInt(ap[1])!=peers.listenPort) {
-                    peers.connectToPeer(ap[0], Integer.parseInt(ap[1]), key);
-                    Logger.log("[CommandHandler] Connexion à " + addr);
-                }
-            }
+            peers.connectToMultiplePeers(peerAddrs);
         } catch (Exception e) {
             Logger.log("[CommandHandler] Erreur getfile : " + e.getMessage());
         }
@@ -170,6 +172,6 @@ public class CommandHandler {
     public void handleUpdate(String line) throws Exception {
         List<FileInfo> currentSeeds = fileManager.getSeedFiles();
         List<String> currentLeeches = fileManager.getLeechKeys();
-        tracker.announce(Config.get().getListenPort(),currentSeeds, currentLeeches);
+        tracker.announce(1234,currentSeeds, currentLeeches);
     }
 }
