@@ -49,6 +49,7 @@ public class CommandHandler {
         downloadPool.submit(() -> supervisionLoop(hash, found));
     }
     
+
     private void supervisionLoop(String hash, FileInfo fi) {
         final int   POLL_INTERVAL_MS  = 5000;
         final long  MIN_TIMEOUT_MS    = 30_000;
@@ -76,19 +77,34 @@ public class CommandHandler {
             try { trackerPeers = tracker.getFile(hash); }
             catch (Exception e) { Logger.log("[Supervision] Erreur tracker : " + e.getMessage()); }
 
-            List<String> candidates = trackerPeers.stream()
-                .filter(addr -> !exhaustedPeers.contains(addr))
-                .collect(Collectors.toList());
 
-            peers.connectToMultiplePeers(candidates);
+            // ★★★ AJOUT : se connecter aux pairs avant d'envoyer interested ★★★
+            for (String addr : trackerPeers) {
+                String[] ap = addr.split(":");
+                if (ap.length == 2) {
+                    int peerPort = Integer.parseInt(ap[1]);
+                    // Ne pas se connecter à soi-même
+                    if (peerPort != peers.listenPort && !peers.isConnected(addr)) {
+                        try {
+                            peers.connectToPeer(ap[0], peerPort);
+                            Logger.log("[Supervision] Connexion vers " + addr);
+                        } catch (IOException e) {
+                            Logger.log("[Supervision] Échec connexion " + addr + " : " + e.getMessage());
+                        }
+                    }
+                }
+            }
 
-            for (String addr : candidates) {
-                if (!peers.isConnected(addr)) continue;
+            // Maintenant on peut envoyer interested à tous les pairs connectés
+            for (String addr : trackerPeers) {
+                if (!peers.isConnected(addr)) continue; // peut échouer si connexion pas encore terminée
                 peers.sendInterested(hash, addr);
                 Logger.log("[Supervision] Envoi interested à " + addr);
             }
 
+
             // 5. Progression
+            // --- reste de la boucle inchangé ---
             int  owned    = fileManager.getFile(hash).getOwnedPieceCount();
             int  reserved = downloadManager.getReservedPieces(hash).size();
             int  total    = fi.getTotalPieces();
@@ -123,6 +139,10 @@ public class CommandHandler {
             downloadManager.checkCompletion(hash);
         }
     }
+
+
+
+
 
     public void handleLook(String line) throws Exception {
         try {

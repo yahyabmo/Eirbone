@@ -1022,3 +1022,821 @@
 [2026-04-21 12:40:03] [32m[tracker][0m close_slot closed [33mfd=6[0m
 [2026-04-21 12:40:03] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=0[0m [33mdo_free=1[0m
 [2026-04-21 12:40:03] [32m[tracker][0m close_slot end [33mnew_n_fds=1[0m
+[2026-04-23 16:56:57] [32m[tracker][0m ===== startup begin =====
+[2026-04-23 16:56:57] [32m[tracker][0m argv parsed verbose=[33m1[0m ip=[33m127.0.0.1[0m port=[33m1234[0m threads=[33m10[0m
+[2026-04-23 16:56:57] [32m[tracker][0m signals installed [33mSIGINT/SIGTERM[0m
+[2026-04-23 16:56:57] [32m[tracker][0m socket created [33mlisten_fd=4[0m
+[2026-04-23 16:56:57] [32m[tracker][0m setsockopt [33mSO_REUSEADDR[0m ok [33mlisten_fd=4[0m
+[2026-04-23 16:56:57] [32m[tracker][0m inet_pton ok [33mip=127.0.0.1[0m
+[2026-04-23 16:56:57] [32m[tracker][0m bind ok [33mip=127.0.0.1[0m [33mport=1234[0m
+[2026-04-23 16:56:57] [32m[tracker][0m listen ok [33mfd=4[0m backlog=32
+[2026-04-23 16:56:57] [32m[tracker][0m listening on[33m127.0.0.1:1234[0m with [33m10[0m threads
+[2026-04-23 16:56:57] [32m[thpool][0m created pool [33mn_threads=10[0m [33mpool=0x566df3392760[0m
+[2026-04-23 16:56:57] [32m[tracker][0m thread pool created [33mpool=0x566df3392760[0m [33mthread=10[0m
+[2026-04-23 16:57:08] [32m[tracker] accept success[0m [33mpeer=127.0.0.1:32916[0m [33mfd=5[0m
+[2026-04-23 16:57:08] [32m[tracker][0m request begin [33mpeer=127.0.0.1:32916[0m [33mreply_fd=6[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508] leech []'[0m
+[2026-04-23 16:57:08] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508] leech []'[0m
+[2026-04-23 16:57:08] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-23 16:57:08] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-23 16:57:08] [32m[tracker][0m request begin [33mpeer=127.0.0.1:32916[0m [33mreply_fd=6[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508] leech []'[0m
+[2026-04-23 16:57:08] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508] leech []'[0m
+[2026-04-23 16:57:08] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-23 16:57:08] [32m[peers][0m removePeer done
+[2026-04-23 16:57:08] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-23 16:57:08] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-23 16:58:48] [32m[tracker][0m request begin [33mpeer=127.0.0.1:32916[0m [33mreply_fd=6[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508] leech []'[0m
+[2026-04-23 16:58:48] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508] leech []'[0m
+[2026-04-23 16:58:48] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-23 16:58:48] [32m[peers][0m removePeer done
+[2026-04-23 16:58:48] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-23 16:58:48] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-23 16:59:11] [32m[tracker][0m request begin [33mpeer=127.0.0.1:32916[0m [33mreply_fd=6[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead] leech []'[0m
+[2026-04-23 16:59:11] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead] leech []'[0m
+[2026-04-23 16:59:11] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-23 16:59:11] [32m[peers][0m removePeer done
+[2026-04-23 16:59:11] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-23 16:59:11] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-23 16:59:22] [32m[tracker][0m request begin [33mpeer=127.0.0.1:32916[0m [33mreply_fd=6[0m [33mraw='look [filename=tes]'[0m
+[2026-04-23 16:59:22] [32m[tracker][0m dispatch [33mcommand='look [filename=tes]'[0m
+[2026-04-23 16:59:22] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-23 17:00:28] [32m[tracker][0m request begin [33mpeer=127.0.0.1:32916[0m [33mreply_fd=6[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead] leech []'[0m
+[2026-04-23 17:00:28] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead] leech []'[0m
+[2026-04-23 17:00:28] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-23 17:00:28] [32m[peers][0m removePeer done
+[2026-04-23 17:00:28] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-23 17:00:28] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-23 17:00:53] [32m[tracker][0m close_slot begin [33mslot=1[0m [33mpeer=127.0.0.1:32916[0m [33mfd=5[0m [33mn_fds=2[0m
+[2026-04-23 17:00:53] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-23 17:00:53] [32m[peers][0m removePeer done
+[2026-04-23 17:00:53] [32m[tracker][0m close_slot closed [33mfd=5[0m
+[2026-04-23 17:00:53] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=0[0m [33mdo_free=1[0m
+[2026-04-23 17:00:53] [32m[tracker][0m close_slot end [33mnew_n_fds=1[0m
+[2026-04-23 17:03:14] [32m[tracker] accept success[0m [33mpeer=127.0.0.1:51282[0m [33mfd=5[0m
+[2026-04-23 17:03:14] [32m[tracker][0m request begin [33mpeer=127.0.0.1:51282[0m [33mreply_fd=6[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead] leech []'[0m
+[2026-04-23 17:03:14] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead] leech []'[0m
+[2026-04-23 17:03:14] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-23 17:03:14] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-23 17:03:14] [32m[tracker][0m request begin [33mpeer=127.0.0.1:51282[0m [33mreply_fd=6[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead] leech []'[0m
+[2026-04-23 17:03:14] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead] leech []'[0m
+[2026-04-23 17:03:14] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-23 17:03:14] [32m[peers][0m removePeer done
+[2026-04-23 17:03:14] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-23 17:03:14] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-23 17:03:35] [32m[tracker][0m request begin [33mpeer=127.0.0.1:51282[0m [33mreply_fd=6[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-23 17:03:35] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-23 17:03:35] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-23 17:03:35] [32m[peers][0m removePeer done
+[2026-04-23 17:03:35] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-23 17:03:35] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-23 17:04:28] [32m[tracker][0m close_slot begin [33mslot=1[0m [33mpeer=127.0.0.1:51282[0m [33mfd=5[0m [33mn_fds=2[0m
+[2026-04-23 17:04:28] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-23 17:04:28] [32m[peers][0m removePeer done
+[2026-04-23 17:04:28] [32m[tracker][0m close_slot closed [33mfd=5[0m
+[2026-04-23 17:04:28] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=0[0m [33mdo_free=1[0m
+[2026-04-23 17:04:28] [32m[tracker][0m close_slot end [33mnew_n_fds=1[0m
+[2026-04-23 17:04:44] [32m[tracker][0m signal received [33msig=2[0m -> stopping main loop
+[2026-04-23 17:04:44] [tracker] main loop stopped g_stop=1 n_fds=1
+[2026-04-23 17:04:44] [32m[tracker][0m destroying thread pool [33mpool=0x566df3392760[0m
+[2026-04-23 17:04:44] [32m[thpool][0m thpool_destroy begin [33mpool=0x566df3392760[0m
+[2026-04-23 17:04:44] [32m[thpool][0m thpool_destroy complete
+[2026-04-23 17:04:44] [32m[tracker][0m closing listen [33mfd=4[0m
+[2026-04-23 17:04:44] [tracker] ===== shutdown complete =====
+[2026-04-23 22:29:59] [32m[tracker][0m ===== startup begin =====
+[2026-04-23 22:29:59] [32m[tracker][0m argv parsed verbose=[33m0[0m ip=[33m127.0.0.1[0m port=[33m1234[0m threads=[33m10[0m
+[2026-04-23 22:29:59] [32m[tracker][0m signals installed [33mSIGINT/SIGTERM[0m
+[2026-04-23 22:29:59] [32m[tracker][0m socket created [33mlisten_fd=4[0m
+[2026-04-23 22:29:59] [32m[tracker][0m setsockopt [33mSO_REUSEADDR[0m ok [33mlisten_fd=4[0m
+[2026-04-23 22:29:59] [32m[tracker][0m inet_pton ok [33mip=127.0.0.1[0m
+[2026-04-23 22:29:59] [32m[tracker][0m bind ok [33mip=127.0.0.1[0m [33mport=1234[0m
+[2026-04-23 22:29:59] [32m[tracker][0m listen ok [33mfd=4[0m backlog=32
+[2026-04-23 22:29:59] [32m[tracker][0m listening on[33m127.0.0.1:1234[0m with [33m10[0m threads
+[2026-04-23 22:29:59] [32m[thpool][0m created pool [33mn_threads=10[0m [33mpool=0x610a4483d760[0m
+[2026-04-23 22:29:59] [32m[tracker][0m thread pool created [33mpool=0x610a4483d760[0m [33mthread=10[0m
+[2026-04-23 22:30:16] [32m[tracker][0m signal received [33msig=2[0m -> stopping main loop
+[2026-04-23 22:30:16] [tracker] main loop stopped g_stop=1 n_fds=1
+[2026-04-23 22:30:16] [32m[tracker][0m destroying thread pool [33mpool=0x610a4483d760[0m
+[2026-04-23 22:30:16] [32m[thpool][0m thpool_destroy begin [33mpool=0x610a4483d760[0m
+[2026-04-23 22:30:16] [32m[thpool][0m thpool_destroy complete
+[2026-04-23 22:30:16] [32m[tracker][0m closing listen [33mfd=4[0m
+[2026-04-23 22:30:16] [tracker] ===== shutdown complete =====
+[2026-04-23 22:30:17] [32m[tracker][0m ===== startup begin =====
+[2026-04-23 22:30:17] [32m[tracker][0m argv parsed verbose=[33m0[0m ip=[33m127.0.0.1[0m port=[33m1234[0m threads=[33m10[0m
+[2026-04-23 22:30:17] [32m[tracker][0m signals installed [33mSIGINT/SIGTERM[0m
+[2026-04-23 22:30:17] [32m[tracker][0m socket created [33mlisten_fd=4[0m
+[2026-04-23 22:30:17] [32m[tracker][0m setsockopt [33mSO_REUSEADDR[0m ok [33mlisten_fd=4[0m
+[2026-04-23 22:30:17] [32m[tracker][0m inet_pton ok [33mip=127.0.0.1[0m
+[2026-04-23 22:30:17] [32m[tracker][0m bind ok [33mip=127.0.0.1[0m [33mport=1234[0m
+[2026-04-23 22:30:17] [32m[tracker][0m listen ok [33mfd=4[0m backlog=32
+[2026-04-23 22:30:17] [32m[tracker][0m listening on[33m127.0.0.1:1234[0m with [33m10[0m threads
+[2026-04-23 22:30:17] [32m[thpool][0m created pool [33mn_threads=10[0m [33mpool=0x5a215c8ad760[0m
+[2026-04-23 22:30:17] [32m[tracker][0m thread pool created [33mpool=0x5a215c8ad760[0m [33mthread=10[0m
+[2026-04-23 23:13:18] [32m[tracker][0m signal received [33msig=2[0m -> stopping main loop
+[2026-04-23 23:13:18] [tracker] main loop stopped g_stop=1 n_fds=1
+[2026-04-23 23:13:18] [32m[tracker][0m destroying thread pool [33mpool=0x5a215c8ad760[0m
+[2026-04-23 23:13:18] [32m[thpool][0m thpool_destroy begin [33mpool=0x5a215c8ad760[0m
+[2026-04-23 23:13:18] [32m[thpool][0m thpool_destroy complete
+[2026-04-23 23:13:18] [32m[tracker][0m closing listen [33mfd=4[0m
+[2026-04-23 23:13:18] [tracker] ===== shutdown complete =====
+[2026-04-26 20:53:39] [32m[tracker][0m ===== startup begin =====
+[2026-04-26 20:53:39] [32m[tracker][0m argv parsed verbose=[33m1[0m ip=[33m127.0.0.1[0m port=[33m1234[0m threads=[33m10[0m
+[2026-04-26 20:53:39] [32m[tracker][0m signals installed [33mSIGINT/SIGTERM[0m
+[2026-04-26 20:53:39] [32m[tracker][0m socket created [33mlisten_fd=4[0m
+[2026-04-26 20:53:39] [32m[tracker][0m setsockopt [33mSO_REUSEADDR[0m ok [33mlisten_fd=4[0m
+[2026-04-26 20:53:39] [32m[tracker][0m inet_pton ok [33mip=127.0.0.1[0m
+[2026-04-26 20:53:39] [32m[tracker][0m bind ok [33mip=127.0.0.1[0m [33mport=1234[0m
+[2026-04-26 20:53:39] [32m[tracker][0m listen ok [33mfd=4[0m backlog=32
+[2026-04-26 20:53:39] [32m[tracker][0m listening on[33m127.0.0.1:1234[0m with [33m10[0m threads
+[2026-04-26 20:53:39] [32m[thpool][0m created pool [33mn_threads=10[0m [33mpool=0x649bc79c5760[0m
+[2026-04-26 20:53:39] [32m[tracker][0m thread pool created [33mpool=0x649bc79c5760[0m [33mthread=10[0m
+[2026-04-26 20:54:16] [32m[tracker] accept success[0m [33mpeer=127.0.0.1:46284[0m [33mfd=5[0m
+[2026-04-26 20:54:17] [32m[tracker][0m request begin [33mpeer=127.0.0.1:46284[0m [33mreply_fd=6[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 20:54:17] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 20:54:17] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 20:54:17] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:54:17] [32m[tracker][0m request begin [33mpeer=127.0.0.1:46284[0m [33mreply_fd=6[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 20:54:17] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 20:54:17] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 20:54:17] [32m[peers][0m removePeer done
+[2026-04-26 20:54:17] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 20:54:17] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:54:48] [32m[tracker] accept success[0m [33mpeer=127.0.0.1:32918[0m [33mfd=6[0m
+[2026-04-26 20:54:48] [32m[tracker][0m request begin [33mpeer=127.0.0.1:32918[0m [33mreply_fd=7[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 20:54:48] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 20:54:48] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 20:54:48] [32m[peers][0m removePeer done
+[2026-04-26 20:54:48] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 20:54:48] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:54:48] [32m[tracker][0m request begin [33mpeer=127.0.0.1:32918[0m [33mreply_fd=7[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 20:54:48] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 20:54:48] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 20:54:48] [32m[peers][0m removePeer done
+[2026-04-26 20:54:48] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 20:54:48] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:55:07] [32m[tracker][0m close_slot begin [33mslot=2[0m [33mpeer=127.0.0.1:32918[0m [33mfd=6[0m [33mn_fds=3[0m
+[2026-04-26 20:55:07] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 20:55:07] [32m[peers][0m removePeer done
+[2026-04-26 20:55:07] [32m[tracker][0m close_slot closed [33mfd=6[0m
+[2026-04-26 20:55:07] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=0[0m [33mdo_free=1[0m
+[2026-04-26 20:55:07] [32m[tracker][0m close_slot end [33mnew_n_fds=2[0m
+[2026-04-26 20:55:43] [32m[tracker] accept success[0m [33mpeer=127.0.0.1:53924[0m [33mfd=6[0m
+[2026-04-26 20:55:43] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='announce listen 3333 seed [] leech []'[0m
+[2026-04-26 20:55:43] [32m[tracker][0m dispatch [33mcommand='announce listen 3333 seed [] leech []'[0m
+[2026-04-26 20:55:43] [32m[peers][0m addPeer [33mpeer=127.0.0.1:3333[0m
+[2026-04-26 20:55:43] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:55:43] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='announce listen 3333 seed [] leech []'[0m
+[2026-04-26 20:55:43] [32m[tracker][0m dispatch [33mcommand='announce listen 3333 seed [] leech []'[0m
+[2026-04-26 20:55:43] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:3333[0m
+[2026-04-26 20:55:43] [32m[peers][0m removePeer done
+[2026-04-26 20:55:43] [32m[peers][0m addPeer [33mpeer=127.0.0.1:3333[0m
+[2026-04-26 20:55:43] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:55:57] [32m[tracker][0m request begin [33mpeer=127.0.0.1:46284[0m [33mreply_fd=7[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 20:55:57] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 20:55:57] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 20:55:57] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:56:31] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='look [filename=test.txt]'[0m
+[2026-04-26 20:56:31] [32m[tracker][0m dispatch [33mcommand='look [filename=test.txt]'[0m
+[2026-04-26 20:56:31] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:56:37] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='look [filename=test.txt]'[0m
+[2026-04-26 20:56:37] [32m[tracker][0m dispatch [33mcommand='look [filename=test.txt]'[0m
+[2026-04-26 20:56:37] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:56:37] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:56:37] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:56:37] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:56:37] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:56:37] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:56:37] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:56:42] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:56:42] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:56:42] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:56:42] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:56:42] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:56:42] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:56:47] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:56:47] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:56:47] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:56:47] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:56:47] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:56:47] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:56:52] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:56:52] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:56:52] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:56:52] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:56:52] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:56:52] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:56:57] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:56:57] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:56:57] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:56:57] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:56:57] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:56:57] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:02] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:02] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:02] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:02] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:02] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:02] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:07] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:07] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:07] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:11] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='look [filename=test.txt]'[0m
+[2026-04-26 20:57:11] [32m[tracker][0m dispatch [33mcommand='look [filename=test.txt]'[0m
+[2026-04-26 20:57:11] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:11] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:11] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:11] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:11] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:11] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:11] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:16] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:16] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:16] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:16] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:16] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:16] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:21] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='look [filename=test.txt]'[0m
+[2026-04-26 20:57:21] [32m[tracker][0m dispatch [33mcommand='look [filename=test.txt]'[0m
+[2026-04-26 20:57:21] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:21] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:21] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:21] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:21] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:21] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:21] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:21] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:21] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:21] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:21] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:21] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:21] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:21] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='look [filename=test.txt]'[0m
+[2026-04-26 20:57:21] [32m[tracker][0m dispatch [33mcommand='look [filename=test.txt]'[0m
+[2026-04-26 20:57:21] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:21] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:21] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:21] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:21] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:21] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:21] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:26] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:26] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:26] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:26] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:26] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:26] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:26] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:26] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:26] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:26] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:26] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:26] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:26] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:26] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:26] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:26] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:26] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:26] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:27] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='look [filename=test.txt]'[0m
+[2026-04-26 20:57:27] [32m[tracker][0m dispatch [33mcommand='look [filename=test.txt]'[0m
+[2026-04-26 20:57:27] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:27] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:27] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:27] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:27] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:27] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:27] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:31] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:31] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:31] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:31] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:31] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:31] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:31] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:31] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:31] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:31] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:31] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:31] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:31] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:31] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:31] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:31] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:31] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:31] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:32] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:32] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:32] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:32] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:32] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:32] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:36] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:36] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:36] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:36] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:36] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:36] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:36] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:36] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:36] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:36] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:36] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:36] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:36] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:36] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:36] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:36] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:36] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:36] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:37] [32m[tracker][0m request begin [33mpeer=127.0.0.1:46284[0m [33mreply_fd=7[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 20:57:37] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 20:57:37] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 20:57:37] [32m[peers][0m removePeer done
+[2026-04-26 20:57:37] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 20:57:37] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:37] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:37] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:37] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:37] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:37] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:37] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:41] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:41] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:41] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:41] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:41] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:41] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:41] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:41] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:41] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:41] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:41] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:41] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:41] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:41] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:41] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:42] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:42] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:42] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:42] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:42] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:42] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:46] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:46] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:46] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:46] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:46] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:46] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:46] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:46] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:46] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:46] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:46] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:46] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:47] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:47] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:47] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:47] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:47] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:47] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:51] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:51] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:51] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:51] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:51] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:51] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:52] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:52] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:52] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:52] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:52] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:52] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:57:57] [32m[tracker][0m request begin [33mpeer=127.0.0.1:53924[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:57] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 20:57:57] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 20:59:17] [32m[tracker][0m request begin [33mpeer=127.0.0.1:46284[0m [33mreply_fd=7[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 20:59:17] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 20:59:17] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 20:59:17] [32m[peers][0m removePeer done
+[2026-04-26 20:59:17] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 20:59:17] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:00:57] [32m[tracker][0m request begin [33mpeer=127.0.0.1:46284[0m [33mreply_fd=7[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:00:57] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:00:57] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:00:57] [32m[peers][0m removePeer done
+[2026-04-26 21:00:57] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:00:57] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:02:37] [32m[tracker][0m request begin [33mpeer=127.0.0.1:46284[0m [33mreply_fd=7[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:02:37] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:02:37] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:02:37] [32m[peers][0m removePeer done
+[2026-04-26 21:02:37] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:02:37] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:04:17] [32m[tracker][0m request begin [33mpeer=127.0.0.1:46284[0m [33mreply_fd=7[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:04:17] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:04:17] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:04:17] [32m[peers][0m removePeer done
+[2026-04-26 21:04:17] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:04:17] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:05:57] [32m[tracker][0m request begin [33mpeer=127.0.0.1:46284[0m [33mreply_fd=7[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:05:57] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:05:57] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:05:57] [32m[peers][0m removePeer done
+[2026-04-26 21:05:57] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:05:57] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:07:18] [32m[tracker][0m close_slot begin [33mslot=1[0m [33mpeer=127.0.0.1:46284[0m [33mfd=5[0m [33mn_fds=3[0m
+[2026-04-26 21:07:18] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:07:18] [32m[peers][0m removePeer done
+[2026-04-26 21:07:18] [32m[tracker][0m close_slot closed [33mfd=5[0m
+[2026-04-26 21:07:18] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=0[0m [33mdo_free=1[0m
+[2026-04-26 21:07:18] [32m[tracker][0m close_slot move last [33mslot=2[0m into [33mslot=1[0m
+[2026-04-26 21:07:18] [32m[tracker][0m close_slot end [33mnew_n_fds=2[0m
+[2026-04-26 21:07:21] [32m[tracker][0m close_slot begin [33mslot=1[0m [33mpeer=127.0.0.1:53924[0m [33mfd=6[0m [33mn_fds=2[0m
+[2026-04-26 21:07:21] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:3333[0m
+[2026-04-26 21:07:21] [32m[peers][0m removePeer done
+[2026-04-26 21:07:21] [32m[tracker][0m close_slot closed [33mfd=6[0m
+[2026-04-26 21:07:21] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=0[0m [33mdo_free=1[0m
+[2026-04-26 21:07:21] [32m[tracker][0m close_slot end [33mnew_n_fds=1[0m
+[2026-04-26 21:07:49] [32m[tracker] accept success[0m [33mpeer=127.0.0.1:34764[0m [33mfd=5[0m
+[2026-04-26 21:07:49] [32m[tracker][0m request begin [33mpeer=127.0.0.1:34764[0m [33mreply_fd=6[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:07:49] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:07:49] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:07:49] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:07:49] [32m[tracker][0m request begin [33mpeer=127.0.0.1:34764[0m [33mreply_fd=6[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:07:49] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:07:49] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:07:49] [32m[peers][0m removePeer done
+[2026-04-26 21:07:49] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:07:49] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:07:58] [32m[tracker] accept success[0m [33mpeer=127.0.0.1:54802[0m [33mfd=6[0m
+[2026-04-26 21:07:58] [32m[tracker][0m request begin [33mpeer=127.0.0.1:54802[0m [33mreply_fd=7[0m [33mraw='announce listen 3333 seed [] leech [29cc3161deefcb03693d1821d8ae0508]'[0m
+[2026-04-26 21:07:58] [32m[tracker][0m dispatch [33mcommand='announce listen 3333 seed [] leech [29cc3161deefcb03693d1821d8ae0508]'[0m
+[2026-04-26 21:07:58] [32m[peers][0m addPeer [33mpeer=127.0.0.1:3333[0m
+[2026-04-26 21:07:58] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:07:58] [32m[tracker][0m request begin [33mpeer=127.0.0.1:54802[0m [33mreply_fd=7[0m [33mraw='announce listen 3333 seed [] leech [29cc3161deefcb03693d1821d8ae0508]'[0m
+[2026-04-26 21:07:58] [32m[tracker][0m dispatch [33mcommand='announce listen 3333 seed [] leech [29cc3161deefcb03693d1821d8ae0508]'[0m
+[2026-04-26 21:07:58] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:3333[0m
+[2026-04-26 21:07:58] [32m[peers][0m removePeer done
+[2026-04-26 21:07:58] [32m[peers][0m addPeer [33mpeer=127.0.0.1:3333[0m
+[2026-04-26 21:07:58] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:09:29] [32m[tracker][0m request begin [33mpeer=127.0.0.1:34764[0m [33mreply_fd=7[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:09:29] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:09:29] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:09:29] [32m[peers][0m removePeer done
+[2026-04-26 21:09:29] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:09:29] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:11:09] [32m[tracker][0m request begin [33mpeer=127.0.0.1:34764[0m [33mreply_fd=7[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:11:09] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:11:09] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:11:09] [32m[peers][0m removePeer done
+[2026-04-26 21:11:09] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:11:09] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:12:49] [32m[tracker][0m request begin [33mpeer=127.0.0.1:34764[0m [33mreply_fd=7[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:12:49] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:12:49] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:12:49] [32m[peers][0m removePeer done
+[2026-04-26 21:12:49] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:12:49] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:14:29] [32m[tracker][0m request begin [33mpeer=127.0.0.1:34764[0m [33mreply_fd=7[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:14:29] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:14:29] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:14:29] [32m[peers][0m removePeer done
+[2026-04-26 21:14:29] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:14:29] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:16:09] [32m[tracker][0m request begin [33mpeer=127.0.0.1:34764[0m [33mreply_fd=7[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:16:09] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:16:09] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:16:09] [32m[peers][0m removePeer done
+[2026-04-26 21:16:09] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:16:09] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:17:49] [32m[tracker][0m request begin [33mpeer=127.0.0.1:34764[0m [33mreply_fd=7[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:17:49] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:17:49] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:17:49] [32m[peers][0m removePeer done
+[2026-04-26 21:17:49] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:17:49] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:19:29] [32m[tracker][0m request begin [33mpeer=127.0.0.1:34764[0m [33mreply_fd=7[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:19:29] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:19:29] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:19:29] [32m[peers][0m removePeer done
+[2026-04-26 21:19:29] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:19:29] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:21:09] [32m[tracker][0m request begin [33mpeer=127.0.0.1:34764[0m [33mreply_fd=7[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:21:09] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:21:09] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:21:09] [32m[peers][0m removePeer done
+[2026-04-26 21:21:09] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:21:09] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:21:20] [32m[tracker][0m close_slot begin [33mslot=2[0m [33mpeer=127.0.0.1:54802[0m [33mfd=6[0m [33mn_fds=3[0m
+[2026-04-26 21:21:20] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:3333[0m
+[2026-04-26 21:21:20] [32m[peers][0m removePeer done
+[2026-04-26 21:21:20] [32m[tracker][0m close_slot closed [33mfd=6[0m
+[2026-04-26 21:21:20] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=0[0m [33mdo_free=1[0m
+[2026-04-26 21:21:20] [32m[tracker][0m close_slot end [33mnew_n_fds=2[0m
+[2026-04-26 21:21:21] [32m[tracker][0m close_slot begin [33mslot=1[0m [33mpeer=127.0.0.1:34764[0m [33mfd=5[0m [33mn_fds=2[0m
+[2026-04-26 21:21:21] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:21:21] [32m[peers][0m removePeer done
+[2026-04-26 21:21:21] [32m[tracker][0m close_slot closed [33mfd=5[0m
+[2026-04-26 21:21:21] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=0[0m [33mdo_free=1[0m
+[2026-04-26 21:21:21] [32m[tracker][0m close_slot end [33mnew_n_fds=1[0m
+[2026-04-26 21:22:28] [32m[tracker] accept success[0m [33mpeer=127.0.0.1:45028[0m [33mfd=5[0m
+[2026-04-26 21:22:28] [32m[tracker][0m request begin [33mpeer=127.0.0.1:45028[0m [33mreply_fd=6[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:22:28] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:22:28] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:22:28] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:22:28] [32m[tracker][0m request begin [33mpeer=127.0.0.1:45028[0m [33mreply_fd=6[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:22:28] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:22:28] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:22:28] [32m[peers][0m removePeer done
+[2026-04-26 21:22:28] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:22:28] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:22:38] [32m[tracker] accept success[0m [33mpeer=127.0.0.1:33100[0m [33mfd=6[0m
+[2026-04-26 21:22:38] [32m[tracker][0m request begin [33mpeer=127.0.0.1:33100[0m [33mreply_fd=7[0m [33mraw='announce listen 3333 seed [] leech [29cc3161deefcb03693d1821d8ae0508]'[0m
+[2026-04-26 21:22:38] [32m[tracker][0m dispatch [33mcommand='announce listen 3333 seed [] leech [29cc3161deefcb03693d1821d8ae0508]'[0m
+[2026-04-26 21:22:38] [32m[peers][0m addPeer [33mpeer=127.0.0.1:3333[0m
+[2026-04-26 21:22:38] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:22:38] [32m[tracker][0m request begin [33mpeer=127.0.0.1:33100[0m [33mreply_fd=7[0m [33mraw='announce listen 3333 seed [] leech [29cc3161deefcb03693d1821d8ae0508]'[0m
+[2026-04-26 21:22:38] [32m[tracker][0m dispatch [33mcommand='announce listen 3333 seed [] leech [29cc3161deefcb03693d1821d8ae0508]'[0m
+[2026-04-26 21:22:38] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:3333[0m
+[2026-04-26 21:22:38] [32m[peers][0m removePeer done
+[2026-04-26 21:22:38] [32m[peers][0m addPeer [33mpeer=127.0.0.1:3333[0m
+[2026-04-26 21:22:38] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:22:47] [32m[tracker][0m request begin [33mpeer=127.0.0.1:33100[0m [33mreply_fd=7[0m [33mraw='look [filename=tes]'[0m
+[2026-04-26 21:22:47] [32m[tracker][0m dispatch [33mcommand='look [filename=tes]'[0m
+[2026-04-26 21:22:47] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:22:55] [32m[tracker][0m request begin [33mpeer=127.0.0.1:33100[0m [33mreply_fd=7[0m [33mraw='look [filename=test.txt]'[0m
+[2026-04-26 21:22:55] [32m[tracker][0m dispatch [33mcommand='look [filename=test.txt]'[0m
+[2026-04-26 21:22:55] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:22:58] [32m[tracker][0m request begin [33mpeer=127.0.0.1:33100[0m [33mreply_fd=7[0m [33mraw='look [filename=test.txt]'[0m
+[2026-04-26 21:22:58] [32m[tracker][0m dispatch [33mcommand='look [filename=test.txt]'[0m
+[2026-04-26 21:22:58] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:22:58] [32m[tracker][0m request begin [33mpeer=127.0.0.1:33100[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 21:22:58] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 21:22:58] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:22:58] [32m[tracker][0m request begin [33mpeer=127.0.0.1:33100[0m [33mreply_fd=7[0m [33mraw='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 21:22:58] [32m[tracker][0m dispatch [33mcommand='getfile 29cc3161deefcb03693d1821d8ae0508'[0m
+[2026-04-26 21:22:58] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:24:08] [32m[tracker][0m request begin [33mpeer=127.0.0.1:45028[0m [33mreply_fd=7[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:24:08] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:24:08] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:24:08] [32m[peers][0m removePeer done
+[2026-04-26 21:24:08] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:24:08] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:25:48] [32m[tracker][0m request begin [33mpeer=127.0.0.1:45028[0m [33mreply_fd=7[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:25:48] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:25:48] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:25:48] [32m[peers][0m removePeer done
+[2026-04-26 21:25:48] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:25:48] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:27:28] [32m[tracker][0m request begin [33mpeer=127.0.0.1:45028[0m [33mreply_fd=7[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:27:28] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:27:28] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:27:28] [32m[peers][0m removePeer done
+[2026-04-26 21:27:28] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:27:28] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:29:08] [32m[tracker][0m request begin [33mpeer=127.0.0.1:45028[0m [33mreply_fd=7[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:29:08] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:29:08] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:29:08] [32m[peers][0m removePeer done
+[2026-04-26 21:29:08] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:29:08] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:30:48] [32m[tracker][0m request begin [33mpeer=127.0.0.1:45028[0m [33mreply_fd=7[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:30:48] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:30:48] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:30:48] [32m[peers][0m removePeer done
+[2026-04-26 21:30:48] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:30:48] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:32:28] [32m[tracker][0m request begin [33mpeer=127.0.0.1:45028[0m [33mreply_fd=7[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:32:28] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:32:28] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:32:28] [32m[peers][0m removePeer done
+[2026-04-26 21:32:28] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:32:28] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:34:08] [32m[tracker][0m request begin [33mpeer=127.0.0.1:45028[0m [33mreply_fd=7[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:34:08] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:34:08] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:34:08] [32m[peers][0m removePeer done
+[2026-04-26 21:34:08] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:34:08] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:35:27] [32m[tracker][0m close_slot begin [33mslot=2[0m [33mpeer=127.0.0.1:33100[0m [33mfd=6[0m [33mn_fds=3[0m
+[2026-04-26 21:35:27] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:3333[0m
+[2026-04-26 21:35:27] [32m[peers][0m removePeer done
+[2026-04-26 21:35:27] [32m[tracker][0m close_slot closed [33mfd=6[0m
+[2026-04-26 21:35:27] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=0[0m [33mdo_free=1[0m
+[2026-04-26 21:35:27] [32m[tracker][0m close_slot end [33mnew_n_fds=2[0m
+[2026-04-26 21:35:48] [32m[tracker][0m request begin [33mpeer=127.0.0.1:45028[0m [33mreply_fd=6[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:35:48] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 MANUAL.txt 284335 1024 86b75b2b442feea99e9eac1cafbfeead LICENSE.fr.md 23620 1024 40ab2b6e6f96ab2bab28fd727ed2cb41] leech []'[0m
+[2026-04-26 21:35:48] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:35:48] [32m[peers][0m removePeer done
+[2026-04-26 21:35:48] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:35:48] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:36:25] [32m[tracker][0m close_slot begin [33mslot=1[0m [33mpeer=127.0.0.1:45028[0m [33mfd=5[0m [33mn_fds=2[0m
+[2026-04-26 21:36:25] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:36:25] [32m[peers][0m removePeer done
+[2026-04-26 21:36:25] [32m[tracker][0m close_slot closed [33mfd=5[0m
+[2026-04-26 21:36:25] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=0[0m [33mdo_free=1[0m
+[2026-04-26 21:36:25] [32m[tracker][0m close_slot end [33mnew_n_fds=1[0m
+[2026-04-26 21:40:06] [32m[tracker] accept success[0m [33mpeer=127.0.0.1:41662[0m [33mfd=5[0m
+[2026-04-26 21:40:06] [32m[tracker][0m request begin [33mpeer=127.0.0.1:41662[0m [33mreply_fd=6[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 discord-0.0.134.deb 107234996 1024 804196d264ce5e409404ec5e96d3ef93 bigfile.bin 52428800 1024 9e057a6eb1c7f00dd9309056c4d8d0de] leech []'[0m
+[2026-04-26 21:40:06] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 discord-0.0.134.deb 107234996 1024 804196d264ce5e409404ec5e96d3ef93 bigfile.bin 52428800 1024 9e057a6eb1c7f00dd9309056c4d8d0de] leech []'[0m
+[2026-04-26 21:40:06] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:40:06] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:40:06] [32m[tracker][0m request begin [33mpeer=127.0.0.1:41662[0m [33mreply_fd=6[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 discord-0.0.134.deb 107234996 1024 804196d264ce5e409404ec5e96d3ef93 bigfile.bin 52428800 1024 9e057a6eb1c7f00dd9309056c4d8d0de] leech []'[0m
+[2026-04-26 21:40:06] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 discord-0.0.134.deb 107234996 1024 804196d264ce5e409404ec5e96d3ef93 bigfile.bin 52428800 1024 9e057a6eb1c7f00dd9309056c4d8d0de] leech []'[0m
+[2026-04-26 21:40:06] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:40:06] [32m[peers][0m removePeer done
+[2026-04-26 21:40:06] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:40:06] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:40:57] [32m[tracker] accept success[0m [33mpeer=127.0.0.1:39818[0m [33mfd=6[0m
+[2026-04-26 21:40:57] [32m[tracker][0m request begin [33mpeer=127.0.0.1:39818[0m [33mreply_fd=7[0m [33mraw='announce listen 3333 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508] leech []'[0m
+[2026-04-26 21:40:57] [32m[tracker][0m dispatch [33mcommand='announce listen 3333 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508] leech []'[0m
+[2026-04-26 21:40:57] [32m[peers][0m addPeer [33mpeer=127.0.0.1:3333[0m
+[2026-04-26 21:40:57] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:40:57] [32m[tracker][0m request begin [33mpeer=127.0.0.1:39818[0m [33mreply_fd=7[0m [33mraw='announce listen 3333 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508] leech []'[0m
+[2026-04-26 21:40:57] [32m[tracker][0m dispatch [33mcommand='announce listen 3333 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508] leech []'[0m
+[2026-04-26 21:40:57] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:3333[0m
+[2026-04-26 21:40:57] [32m[peers][0m removePeer done
+[2026-04-26 21:40:57] [32m[peers][0m addPeer [33mpeer=127.0.0.1:3333[0m
+[2026-04-26 21:40:57] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:41:32] [32m[tracker] accept success[0m [33mpeer=127.0.0.1:49774[0m [33mfd=7[0m
+[2026-04-26 21:41:32] [32m[tracker][0m request begin [33mpeer=127.0.0.1:49774[0m [33mreply_fd=8[0m [33mraw='announce listen 4444 seed [] leech []'[0m
+[2026-04-26 21:41:32] [32m[tracker][0m dispatch [33mcommand='announce listen 4444 seed [] leech []'[0m
+[2026-04-26 21:41:32] [32m[peers][0m addPeer [33mpeer=127.0.0.1:4444[0m
+[2026-04-26 21:41:32] [32m[tracker][0m peer_unref [33mfd=7[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:41:32] [32m[tracker][0m request begin [33mpeer=127.0.0.1:49774[0m [33mreply_fd=8[0m [33mraw='announce listen 4444 seed [] leech []'[0m
+[2026-04-26 21:41:32] [32m[tracker][0m dispatch [33mcommand='announce listen 4444 seed [] leech []'[0m
+[2026-04-26 21:41:32] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:4444[0m
+[2026-04-26 21:41:32] [32m[peers][0m removePeer done
+[2026-04-26 21:41:32] [32m[peers][0m addPeer [33mpeer=127.0.0.1:4444[0m
+[2026-04-26 21:41:32] [32m[tracker][0m peer_unref [33mfd=7[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:41:46] [32m[tracker][0m request begin [33mpeer=127.0.0.1:41662[0m [33mreply_fd=8[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 discord-0.0.134.deb 107234996 1024 804196d264ce5e409404ec5e96d3ef93 bigfile.bin 52428800 1024 9e057a6eb1c7f00dd9309056c4d8d0de] leech []'[0m
+[2026-04-26 21:41:46] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 discord-0.0.134.deb 107234996 1024 804196d264ce5e409404ec5e96d3ef93 bigfile.bin 52428800 1024 9e057a6eb1c7f00dd9309056c4d8d0de] leech []'[0m
+[2026-04-26 21:41:46] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:41:46] [32m[peers][0m removePeer done
+[2026-04-26 21:41:46] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:41:46] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:42:05] [32m[tracker][0m request begin [33mpeer=127.0.0.1:39818[0m [33mreply_fd=8[0m [33mraw='look [filename=bigfile.bin]'[0m
+[2026-04-26 21:42:05] [32m[tracker][0m dispatch [33mcommand='look [filename=bigfile.bin]'[0m
+[2026-04-26 21:42:05] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:42:15] [32m[tracker][0m request begin [33mpeer=127.0.0.1:49774[0m [33mreply_fd=8[0m [33mraw='look [filename=bigfile.bin]'[0m
+[2026-04-26 21:42:15] [32m[tracker][0m dispatch [33mcommand='look [filename=bigfile.bin]'[0m
+[2026-04-26 21:42:15] [32m[tracker][0m peer_unref [33mfd=7[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:42:53] [32m[tracker][0m request begin [33mpeer=127.0.0.1:39818[0m [33mreply_fd=8[0m [33mraw='look [filename=discord-0.0.134.deb]'[0m
+[2026-04-26 21:42:53] [32m[tracker][0m dispatch [33mcommand='look [filename=discord-0.0.134.deb]'[0m
+[2026-04-26 21:42:53] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:43:02] [32m[tracker][0m request begin [33mpeer=127.0.0.1:39818[0m [33mreply_fd=8[0m [33mraw='look [filename=bigfile.bin]'[0m
+[2026-04-26 21:43:02] [32m[tracker][0m dispatch [33mcommand='look [filename=bigfile.bin]'[0m
+[2026-04-26 21:43:02] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:43:11] [32m[tracker][0m request begin [33mpeer=127.0.0.1:39818[0m [33mreply_fd=8[0m [33mraw='look [filename=bigfile.bin]'[0m
+[2026-04-26 21:43:11] [32m[tracker][0m dispatch [33mcommand='look [filename=bigfile.bin]'[0m
+[2026-04-26 21:43:11] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:43:11] [32m[tracker][0m request begin [33mpeer=127.0.0.1:39818[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:11] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:11] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:43:11] [32m[tracker][0m request begin [33mpeer=127.0.0.1:39818[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:11] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:11] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:43:12] [32m[tracker][0m request begin [33mpeer=127.0.0.1:49774[0m [33mreply_fd=8[0m [33mraw='look [filename=bigfile.bin]'[0m
+[2026-04-26 21:43:12] [32m[tracker][0m dispatch [33mcommand='look [filename=bigfile.bin]'[0m
+[2026-04-26 21:43:12] [32m[tracker][0m peer_unref [33mfd=7[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:43:12] [32m[tracker][0m request begin [33mpeer=127.0.0.1:49774[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:12] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:12] [32m[tracker][0m peer_unref [33mfd=7[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:43:12] [32m[tracker][0m request begin [33mpeer=127.0.0.1:49774[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:12] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:12] [32m[tracker][0m peer_unref [33mfd=7[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:43:16] [32m[tracker][0m request begin [33mpeer=127.0.0.1:39818[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:16] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:16] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:43:17] [32m[tracker][0m request begin [33mpeer=127.0.0.1:49774[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:17] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:17] [32m[tracker][0m peer_unref [33mfd=7[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:43:21] [32m[tracker][0m request begin [33mpeer=127.0.0.1:39818[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:21] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:21] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:43:22] [32m[tracker][0m request begin [33mpeer=127.0.0.1:49774[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:22] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:22] [32m[tracker][0m peer_unref [33mfd=7[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:43:26] [32m[tracker][0m request begin [33mpeer=127.0.0.1:41662[0m [33mreply_fd=8[0m [33mraw='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 discord-0.0.134.deb 107234996 1024 804196d264ce5e409404ec5e96d3ef93 bigfile.bin 52428800 1024 9e057a6eb1c7f00dd9309056c4d8d0de] leech []'[0m
+[2026-04-26 21:43:26] [32m[tracker][0m dispatch [33mcommand='announce listen 2222 seed [test.txt 40 1024 29cc3161deefcb03693d1821d8ae0508 discord-0.0.134.deb 107234996 1024 804196d264ce5e409404ec5e96d3ef93 bigfile.bin 52428800 1024 9e057a6eb1c7f00dd9309056c4d8d0de] leech []'[0m
+[2026-04-26 21:43:26] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:43:26] [32m[peers][0m removePeer done
+[2026-04-26 21:43:26] [32m[peers][0m addPeer [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:43:26] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:43:26] [32m[tracker][0m request begin [33mpeer=127.0.0.1:39818[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:26] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:26] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:43:27] [32m[tracker][0m request begin [33mpeer=127.0.0.1:49774[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:27] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:27] [32m[tracker][0m peer_unref [33mfd=7[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:43:31] [32m[tracker][0m request begin [33mpeer=127.0.0.1:39818[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:31] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:31] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:43:32] [32m[tracker][0m request begin [33mpeer=127.0.0.1:49774[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:32] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:32] [32m[tracker][0m peer_unref [33mfd=7[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:43:36] [32m[tracker][0m request begin [33mpeer=127.0.0.1:39818[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:36] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:36] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:43:37] [32m[tracker][0m request begin [33mpeer=127.0.0.1:49774[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:37] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:37] [32m[tracker][0m peer_unref [33mfd=7[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:43:41] [32m[tracker][0m request begin [33mpeer=127.0.0.1:39818[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:41] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:41] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:43:42] [32m[tracker][0m request begin [33mpeer=127.0.0.1:49774[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:42] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:42] [32m[tracker][0m peer_unref [33mfd=7[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:43:46] [32m[tracker][0m request begin [33mpeer=127.0.0.1:39818[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:46] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:46] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:43:47] [32m[tracker][0m request begin [33mpeer=127.0.0.1:49774[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:47] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:47] [32m[tracker][0m peer_unref [33mfd=7[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:43:51] [32m[tracker][0m request begin [33mpeer=127.0.0.1:39818[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:51] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:51] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:43:52] [32m[tracker][0m request begin [33mpeer=127.0.0.1:49774[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:52] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:52] [32m[tracker][0m peer_unref [33mfd=7[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:43:56] [32m[tracker][0m request begin [33mpeer=127.0.0.1:39818[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:56] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:56] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:43:57] [32m[tracker][0m request begin [33mpeer=127.0.0.1:49774[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:57] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:43:57] [32m[tracker][0m peer_unref [33mfd=7[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:44:01] [32m[tracker][0m request begin [33mpeer=127.0.0.1:39818[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:01] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:01] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:44:02] [32m[tracker][0m request begin [33mpeer=127.0.0.1:49774[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:02] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:02] [32m[tracker][0m peer_unref [33mfd=7[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:44:06] [32m[tracker][0m request begin [33mpeer=127.0.0.1:39818[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:06] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:06] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:44:07] [32m[tracker][0m request begin [33mpeer=127.0.0.1:49774[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:07] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:07] [32m[tracker][0m peer_unref [33mfd=7[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:44:11] [32m[tracker][0m request begin [33mpeer=127.0.0.1:39818[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:11] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:11] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:44:12] [32m[tracker][0m request begin [33mpeer=127.0.0.1:49774[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:12] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:12] [32m[tracker][0m peer_unref [33mfd=7[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:44:16] [32m[tracker][0m request begin [33mpeer=127.0.0.1:39818[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:16] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:16] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:44:17] [32m[tracker][0m request begin [33mpeer=127.0.0.1:49774[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:17] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:17] [32m[tracker][0m peer_unref [33mfd=7[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:44:21] [32m[tracker][0m request begin [33mpeer=127.0.0.1:39818[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:21] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:21] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:44:22] [32m[tracker][0m request begin [33mpeer=127.0.0.1:49774[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:22] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:22] [32m[tracker][0m peer_unref [33mfd=7[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:44:26] [32m[tracker][0m request begin [33mpeer=127.0.0.1:39818[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:26] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:26] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:44:27] [32m[tracker][0m request begin [33mpeer=127.0.0.1:49774[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:27] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:27] [32m[tracker][0m peer_unref [33mfd=7[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:44:31] [32m[tracker][0m request begin [33mpeer=127.0.0.1:39818[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:31] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:31] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:44:32] [32m[tracker][0m request begin [33mpeer=127.0.0.1:49774[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:32] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:32] [32m[tracker][0m peer_unref [33mfd=7[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:44:36] [32m[tracker][0m request begin [33mpeer=127.0.0.1:39818[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:36] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:36] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:44:37] [32m[tracker][0m request begin [33mpeer=127.0.0.1:49774[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:37] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:37] [32m[tracker][0m peer_unref [33mfd=7[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:44:41] [32m[tracker][0m request begin [33mpeer=127.0.0.1:39818[0m [33mreply_fd=8[0m [33mraw='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:41] [32m[tracker][0m dispatch [33mcommand='getfile 9e057a6eb1c7f00dd9309056c4d8d0de'[0m
+[2026-04-26 21:44:41] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=1[0m [33mdo_free=0[0m
+[2026-04-26 21:45:04] [32m[tracker][0m close_slot begin [33mslot=3[0m [33mpeer=127.0.0.1:49774[0m [33mfd=7[0m [33mn_fds=4[0m
+[2026-04-26 21:45:04] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:4444[0m
+[2026-04-26 21:45:04] [32m[peers][0m removePeer done
+[2026-04-26 21:45:04] [32m[tracker][0m close_slot closed [33mfd=7[0m
+[2026-04-26 21:45:04] [32m[tracker][0m peer_unref [33mfd=7[0m [33mrefs=0[0m [33mdo_free=1[0m
+[2026-04-26 21:45:04] [32m[tracker][0m close_slot end [33mnew_n_fds=3[0m
+[2026-04-26 21:45:05] [32m[tracker][0m close_slot begin [33mslot=1[0m [33mpeer=127.0.0.1:41662[0m [33mfd=5[0m [33mn_fds=3[0m
+[2026-04-26 21:45:05] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:2222[0m
+[2026-04-26 21:45:05] [32m[peers][0m removePeer done
+[2026-04-26 21:45:05] [32m[tracker][0m close_slot closed [33mfd=5[0m
+[2026-04-26 21:45:05] [32m[tracker][0m peer_unref [33mfd=5[0m [33mrefs=0[0m [33mdo_free=1[0m
+[2026-04-26 21:45:05] [32m[tracker][0m close_slot move last [33mslot=2[0m into [33mslot=1[0m
+[2026-04-26 21:45:05] [32m[tracker][0m close_slot end [33mnew_n_fds=2[0m
+[2026-04-26 21:45:06] [32m[tracker][0m close_slot begin [33mslot=1[0m [33mpeer=127.0.0.1:39818[0m [33mfd=6[0m [33mn_fds=2[0m
+[2026-04-26 21:45:06] [32m[peers][0m removePeer begin [33mpeer=127.0.0.1:3333[0m
+[2026-04-26 21:45:06] [32m[peers][0m removePeer done
+[2026-04-26 21:45:06] [32m[tracker][0m close_slot closed [33mfd=6[0m
+[2026-04-26 21:45:06] [32m[tracker][0m peer_unref [33mfd=6[0m [33mrefs=0[0m [33mdo_free=1[0m
+[2026-04-26 21:45:06] [32m[tracker][0m close_slot end [33mnew_n_fds=1[0m
+[2026-04-26 21:45:09] [32m[tracker][0m signal received [33msig=2[0m -> stopping main loop
+[2026-04-26 21:45:09] [tracker] main loop stopped g_stop=1 n_fds=1
+[2026-04-26 21:45:09] [32m[tracker][0m destroying thread pool [33mpool=0x649bc79c5760[0m
+[2026-04-26 21:45:09] [32m[thpool][0m thpool_destroy begin [33mpool=0x649bc79c5760[0m
+[2026-04-26 21:45:09] [32m[thpool][0m thpool_destroy complete
+[2026-04-26 21:45:09] [32m[tracker][0m closing listen [33mfd=4[0m
+[2026-04-26 21:45:09] [tracker] ===== shutdown complete =====

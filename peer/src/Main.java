@@ -5,6 +5,7 @@ import tracker.TrackerClient;
 import peer.PeerManager;
 import handler.CommandHandler;
 import logger.Logger;
+import gui.PeerGUI;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -13,6 +14,7 @@ import java.util.List;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+import javax.swing.SwingUtilities;
 
 import java.nio.file.Path;
 
@@ -62,6 +64,16 @@ public class Main {
 
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         String line;
+
+        SwingUtilities.invokeLater(() -> {
+            PeerGUI gui = PeerGUI.launch(
+                tracker,
+                peers,
+                fileManager,
+                downloadManager,
+                handler
+            );
+        });
 
         while ((line = br.readLine()) != null) {
             line = line.trim();

@@ -557,4 +557,8 @@ public class PeerManager implements Runnable {
         } catch (IOException ignored) {}
         Logger.log("[PeerManager] Arrêté.");
     }
+
+    public int connectedCount() {
+    return peers.size();   
+    }
 }
