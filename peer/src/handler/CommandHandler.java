@@ -78,22 +78,9 @@ public class CommandHandler {
             catch (Exception e) { Logger.log("[Supervision] Erreur tracker : " + e.getMessage()); }
 
 
-            // ★★★ AJOUT : se connecter aux pairs avant d'envoyer interested ★★★
-            for (String addr : trackerPeers) {
-                String[] ap = addr.split(":");
-                if (ap.length == 2) {
-                    int peerPort = Integer.parseInt(ap[1]);
-                    // Ne pas se connecter à soi-même
-                    if (peerPort != peers.listenPort && !peers.isConnected(addr)) {
-                        try {
-                            peers.connectToPeer(ap[0], peerPort);
-                            Logger.log("[Supervision] Connexion vers " + addr);
-                        } catch (IOException e) {
-                            Logger.log("[Supervision] Échec connexion " + addr + " : " + e.getMessage());
-                        }
-                    }
-                }
-            }
+            List<String> candidates = trackerPeers.stream().filter(addr -> !exhaustedPeers.contains(addr)).collect(Collectors.toList());
+ 
+            peers.connectToMultiplePeers(candidates);
 
             // Maintenant on peut envoyer interested à tous les pairs connectés
             for (String addr : trackerPeers) {
@@ -192,6 +179,6 @@ public class CommandHandler {
     public void handleUpdate(String line) throws Exception {
         List<FileInfo> currentSeeds = fileManager.getSeedFiles();
         List<String> currentLeeches = fileManager.getLeechKeys();
-        tracker.announce(1234,currentSeeds, currentLeeches);
+        tracker.announce(peers.listenPort,currentSeeds, currentLeeches);
     }
 }
