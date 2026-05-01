@@ -20,7 +20,6 @@ class PeerSession {
     ConcurrentLinkedQueue<ByteBuffer> pendingWrites = new ConcurrentLinkedQueue<>();
 
     public int maxPipeline = 4;
-    public final AtomicInteger currentRequests = new AtomicInteger(0);
 
     public final Map<String, Set<Integer>> inFlightPieces = new ConcurrentHashMap<>();
 

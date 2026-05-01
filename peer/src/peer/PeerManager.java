@@ -277,10 +277,7 @@ public class PeerManager implements Runnable {
         downloadManager.updateRarity(hash, bitSet);
         session.peerBufferMaps.put(hash, bitSet);
 
-        int allowed = session.maxPipeline - session.currentRequests.get();
-        if (allowed <= 0) return;
-
-        List<Integer> pieces = downloadManager.choosePieces(hash, bitSet, allowed);
+        List<Integer> pieces = downloadManager.choosePieces(hash, bitSet, session.maxPipeline);
         if (pieces.isEmpty()){
             try{
                 handleDisconnect(key);
@@ -289,10 +286,8 @@ public class PeerManager implements Runnable {
             }
             return;
         }
-        pieces = pieces.subList(0, Math.min(pieces.size(), allowed));
 
         session.getInFlight(hash).addAll(pieces);
-        session.currentRequests.addAndGet(pieces.size());
 
         StringBuilder getpieces = new StringBuilder("getpieces " + hash + " [");
         for (int i : pieces) getpieces.append(i).append(" ");
@@ -357,7 +352,6 @@ public class PeerManager implements Runnable {
         }
 
         if (session != null) {
-            session.currentRequests.updateAndGet(v -> Math.max(0, v - receivedPieces.size()));
             session.getInFlight(hash).removeAll(receivedPieces);
         }
 
@@ -368,21 +362,16 @@ public class PeerManager implements Runnable {
         if (session != null) {
             BitSet peerMap = session.peerBufferMaps.get(hash);
             if (peerMap != null) {
-                int available = session.maxPipeline - session.currentRequests.get();
-                if (available > 0) {
-                    List<Integer> morePieces = downloadManager.choosePieces(hash, peerMap, available);
-                    if (!morePieces.isEmpty()) {
-                        morePieces = morePieces.subList(0, Math.min(morePieces.size(), available));
-                        session.getInFlight(hash).addAll(morePieces);
-                        session.currentRequests.addAndGet(morePieces.size());
-                        StringBuilder req = new StringBuilder("getpieces " + hash + " [");
-                        for (int p : morePieces) req.append(p).append(" ");
-                        req.append("]\n");
-                        scheduleWrite(key, req.toString().getBytes(StandardCharsets.UTF_8));
-                    }
-                    else{
-                        session.exhaustedHashes.add(hash);
-                    }
+                List<Integer> morePieces = downloadManager.choosePieces(hash, peerMap, session.maxPipeline);
+                if (!morePieces.isEmpty()) {
+                    session.getInFlight(hash).addAll(morePieces);
+                    StringBuilder req = new StringBuilder("getpieces " + hash + " [");
+                    for (int p : morePieces) req.append(p).append(" ");
+                    req.append("]\n");
+                    scheduleWrite(key, req.toString().getBytes(StandardCharsets.UTF_8));
+                }
+                else{
+                    session.exhaustedHashes.add(hash);
                 }
             }
         }

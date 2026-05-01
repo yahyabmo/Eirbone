@@ -64,26 +64,27 @@ public class CommandHandler {
         long lastProgressTime = System.currentTimeMillis();
         int  lastOwnedCount   = fileManager.getFile(hash).getOwnedPieceCount();
         Set<String> exhaustedPeers = new HashSet<>();
-
+        int round = 0;
+        List<String> trackerPeers = Collections.emptyList();
         while (!fileManager.getFile(hash).isComplete()) {
+            if (round % 10 == 0) {
+                Set<String> activeHashes = downloadManager.getActiveHashes();
+                Set<String> newlyEvicted = peers.disconnectExhaustedPeers(hash, activeHashes);
+                exhaustedPeers.addAll(newlyEvicted);
+                if (!newlyEvicted.isEmpty())
+                    Logger.log("[Supervision] " + newlyEvicted.size() + " peer(s) évincé(s) : " + newlyEvicted);
 
-            Set<String> activeHashes = downloadManager.getActiveHashes();
-            Set<String> newlyEvicted = peers.disconnectExhaustedPeers(hash, activeHashes);
-            exhaustedPeers.addAll(newlyEvicted);
-            if (!newlyEvicted.isEmpty())
-                Logger.log("[Supervision] " + newlyEvicted.size() + " peer(s) évincé(s) : " + newlyEvicted);
-
-            List<String> trackerPeers = Collections.emptyList();
-            try { trackerPeers = tracker.getFile(hash); }
-            catch (Exception e) { Logger.log("[Supervision] Erreur tracker : " + e.getMessage()); }
-
+                try { trackerPeers = tracker.getFile(hash); }
+                catch (Exception e) { Logger.log("[Supervision] Erreur tracker : " + e.getMessage()); }
+            }
+            round++;
 
             List<String> candidates = trackerPeers.stream().filter(addr -> !exhaustedPeers.contains(addr)).collect(Collectors.toList());
  
             peers.connectToMultiplePeers(candidates);
 
             // Maintenant on peut envoyer interested à tous les pairs connectés
-            for (String addr : trackerPeers) {
+            for (String addr : candidates) {
                 if (!peers.isConnected(addr)) continue; // peut échouer si connexion pas encore terminée
                 peers.sendInterested(hash, addr);
                 Logger.log("[Supervision] Envoi interested à " + addr);
