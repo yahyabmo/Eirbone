@@ -1,5 +1,5 @@
 #include "config.h"
-#include "peers.h"
+#include "common.h"
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>

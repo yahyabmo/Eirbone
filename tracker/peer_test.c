@@ -4,7 +4,7 @@
 #include <unistd.h>
 #include <arpa/inet.h>
 #include <netinet/in.h>
-#include "peers.h"
+#include "common.h"
 
 #define MAX_BUF 4096
 

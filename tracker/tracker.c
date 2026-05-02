@@ -1,6 +1,8 @@
 #include "thpool.h"
 #include "tracker.h"
 #include "protocole.h"
+#include "peer_table.h"
+#include "file_table.h"
 #include "config.h"
 
 #include <arpa/inet.h>
@@ -17,6 +19,10 @@
 #include <sys/socket.h>
 #include <unistd.h>
 
+#define PEER_TABLE_BUCKETS  256   /* hashtable peers : ≤ 90 peers, factor < 0.4 */
+#define FILE_TABLE_BUCKETS  1024  /* hashtable files : marge confortable */
+
+
 #define MAX_PEERS       90
 #define N_THREADS       10
 #define PEER_INBUF      8192
@@ -29,20 +35,23 @@ int verbose = 0;
 #define VLOG(...) LOG(__VA_ARGS__)
 
 typedef struct peer_state {
-  int fd;
-  struct sockaddr_in addr;
+    int fd;
+    struct sockaddr_in addr;
 
-  char inbuf[PEER_INBUF];
-  size_t in_len;
+    char inbuf[PEER_INBUF];
+    size_t in_len;
 
-  int bad_streak;
-  int closing;
-  // combien d endroit utilise cette peer_state_t, pour eviter free si refs>0
-  int refs;
+    int bad_streak;
+    int closing;
+    int refs;
 
-  // peers metier associe
-  struct peers *peer;
-  pthread_mutex_t lock;
+    /* Référence vers la peer_entry métier dans peer_table.
+     * - NULL avant le premier announce.
+     * - Assignée par le dispatcher après un announce réussi.
+     * - Permet la désindexation O(1) à la déconnexion. */
+    struct peer_entry *peer;
+
+    pthread_mutex_t lock;
 } peer_state_t;
 
 typedef struct {
@@ -103,60 +112,72 @@ static void log_peer_snapshot(const char *tag, peer_state_t *c) {
 
 
 // handle request
-static int tracker_handle_request_line(int peer_fd, struct sockaddr_in peer_addr, char *line) {
-  char *cmd = line;
+/* ===========================================================================
+ * Dispatcher : route une ligne de requête vers le bon handler
+ * ===========================================================================
+ * Codes de retour :
+ *   0 : succès (handler OK)
+ *   1 : malformé (parsing handler échoué) → caller incrémente bad_streak
+ *   2 : commande inconnue ou non implémentée → caller NE TOUCHE PAS au streak
+ *       (sujet : "ignorer silencieusement les commandes non implémentées")
+ *
+ * Cette distinction corrige le bug de la version précédente où les commandes
+ * inconnues incrémentaient le streak et fermaient la connexion à 3 erreurs.
+ * ========================================================================== */
+static int tracker_handle_request_line(int peer_fd,
+                                        struct sockaddr_in peer_addr,
+                                        char *line) {
+    char *cmd = line;
 
-  if (cmd == NULL) {
-    VLOG(RED "[tracker]" RESET " request handler received " YELLOW "NULL" RESET " line\n");
-    return 1;
-  }
+    if (cmd == NULL) {
+        VLOG(RED "[tracker]" RESET " request handler received "
+             YELLOW "NULL" RESET " line\n");
+        return 1;
+    }
 
-  char ip[INET_ADDRSTRLEN];
-  addr_to_str(&peer_addr, ip, sizeof(ip));
-  VLOG(GREEN "[tracker]" RESET " request begin " YELLOW "peer=%s:%d" RESET " " YELLOW "reply_fd=%d" RESET " " YELLOW "raw='%s'" RESET "\n", ip, ntohs(peer_addr.sin_port), peer_fd, line);
+    {
+        char ip[INET_ADDRSTRLEN];
+        addr_to_str(&peer_addr, ip, sizeof(ip));
+        VLOG(GREEN "[tracker]" RESET " request begin "
+             YELLOW "peer=%s:%d" RESET " "
+             YELLOW "reply_fd=%d" RESET " "
+             YELLOW "raw='%s'" RESET "\n",
+             ip, ntohs(peer_addr.sin_port), peer_fd, line);
+    }
 
-  // nettoyage espace au debut
-  while (*cmd && isspace((unsigned char)*cmd)) {
-    cmd++;
-  }
+    while (*cmd && isspace((unsigned char)*cmd)) cmd++;
+    if (*cmd == '\0') {
+        VLOG(RED "[tracker]" RESET " request rejected: empty after trim\n");
+        return 1;
+    }
 
-  if (*cmd == '\0') {
-    VLOG(RED "[tracker]" RESET " request rejected: empty command after trim\n");
-    return 1;
-  }
+    VLOG(GREEN "[tracker]" RESET " dispatch "
+         YELLOW "command='%s'" RESET "\n", cmd);
 
-  VLOG(GREEN "[tracker]" RESET " dispatch " YELLOW "command='%s'" RESET "\n", cmd);
+    if (strncmp(cmd, "announce", 8) == 0 &&
+        (cmd[8] == '\0' || isspace((unsigned char)cmd[8]))) {
+        return handleAnnounce(&g_tracker, peer_fd, peer_addr, cmd);
+    }
+    if (strncmp(cmd, "look", 4) == 0 &&
+        (cmd[4] == '\0' || isspace((unsigned char)cmd[4]) || cmd[4] == '[')) {
+        return handleLook(&g_tracker, peer_fd, peer_addr, cmd);
+    }
+    if (strncmp(cmd, "getfile", 7) == 0 &&
+        (cmd[7] == '\0' || isspace((unsigned char)cmd[7]))) {
+        return handleGetFile(&g_tracker, peer_fd, peer_addr, cmd);
+    }
+    if (strncmp(cmd, "update", 6) == 0 &&
+        (cmd[6] == '\0' || isspace((unsigned char)cmd[6]))) {
+        return handleUpdate(&g_tracker, peer_fd, peer_addr, cmd);
+    }
 
-  // Commandes Tracker définies dans le projet/
-  if (strncmp(cmd, "announce", 8) == 0 &&
-      (cmd[8] == '\0' || isspace((unsigned char)cmd[8]))) {
-    return handleAnnounce(&g_tracker, peer_fd, peer_addr, cmd);
-  }
-
-  if (strncmp(cmd, "look", 4) == 0 &&
-      (cmd[4] == '\0' || isspace((unsigned char)cmd[4]) || cmd[4] == '[')) {
-    return handleLook(&g_tracker, peer_fd, peer_addr, cmd);
-  }
-
-  if (strncmp(cmd, "getfile", 7) == 0 &&
-      (cmd[7] == '\0' || isspace((unsigned char)cmd[7]))) {
-    return handleGetFile(&g_tracker, peer_fd, peer_addr, cmd);
-  }
-
-  if (strncmp(cmd, "update", 6) == 0 &&
-      (cmd[6] == '\0' || isspace((unsigned char)cmd[6]))) {
-#ifdef DEBUG
-    VLOG(GREEN "[tracker]" RESET " known tracker command not implemented yet: " YELLOW "'%s'" RESET "\n", cmd);
-#endif
-    return 1;
-  }
-  
-  // command inconnue ignorie silencieusement
-#ifdef DEBUG
-  VLOG(GREEN "[tracker]" RESET " command ignored silently: " YELLOW "'%s'" RESET "\n", cmd);
-#endif
-  return 1;
+    /* Commande inconnue : code 2, NE COMPTE PAS comme erreur de format
+     * (sujet : "ignorer silencieusement les commandes non implémentées
+     *  sans altérer le fonctionnement de base"). */
+    VLOG(YELLOW "[tracker]" RESET " unknown command ignored: '%s'\n", cmd);
+    return 2;
 }
+
 
 static void on_signal(int sig) {
   VLOG(GREEN "[tracker]" RESET " signal received " YELLOW "sig=%d" RESET " -> stopping main loop\n", sig);
@@ -294,39 +315,34 @@ static void peer_on_malformed_message(peer_state_t *c) {
   VLOG(RED "[tracker]" RESET " malformed_message " YELLOW "fd=%d" RESET " " YELLOW "streak=%d" RESET " " YELLOW "closing=%d" RESET "\n", c->fd, streak, closing);
 }
 
-//
-static struct peers *find_registered_peer_by_conn_addr(struct peers *head,
-                                                       const struct sockaddr_in *addr) {
-  struct peers *p;
 
-  for (p = head; p != NULL; p = p->next) {
-    if (p->addr.sin_addr.s_addr == addr->sin_addr.s_addr &&
-        p->addr.sin_port == addr->sin_port) {
-      return p;
-    }
-  }
-
-  return NULL;
-}
-
+/* ===========================================================================
+ * Déconnexion d'un peer : désindexe ses fichiers puis retire la peer_entry
+ * ===========================================================================
+ * - Si c->peer == NULL : le peer n'a jamais fait announce, rien à désindexer.
+ * - Sinon : pour chaque fichier que possédait le peer, on appelle
+ *   ft_unindex_peer_from_key (qui libère l'entrée file_entry si dernier
+ *   holder), puis pt_remove qui libère la peer_entry et ses peer_file_ref.
+ * ========================================================================== */
 static void unregister_peer_for_state(peer_state_t *c) {
-  struct peers *registered = NULL;
+    struct peer_entry *p;
 
-  pthread_mutex_lock(&g_peers_mutex);
+    pthread_mutex_lock(&g_peers_mutex);
 
-  if (c->peer != NULL) {
-    registered = c->peer;
-  } else {
-    registered = find_registered_peer_by_conn_addr(g_tracker.peers, &c->addr);
-  }
+    p = c->peer;
+    if (p != NULL) {
+        /* Désindexe tous les fichiers du peer dans file_table. */
+        while (p->files != NULL) {
+            struct file_entry *f = p->files->file;
+            ft_unindex_peer_from_key(g_tracker.files, p, f->key);
+            pt_remove_file_ref(p, f);
+        }
+        /* Retire la peer_entry de peer_table (libère mémoire). */
+        pt_remove(g_tracker.peers, p);
+        c->peer = NULL;
+    }
 
-  if (registered != NULL) {
-    removePeer(&g_tracker.peers, registered);
-  }
-
-  pthread_mutex_unlock(&g_peers_mutex);
-
-  c->peer = NULL;
+    pthread_mutex_unlock(&g_peers_mutex);
 }
 
 static void close_slot(struct pollfd *fds, peer_state_t **peers, int *n_fds, int i) {
@@ -396,119 +412,58 @@ static int submit_owned_line_now(thpool_t *pool, peer_state_t *peer, char *owned
 }
 
 // void *arg pour thpool_submit
+/* ===========================================================================
+ * process_task : exécuté par un thread du pool pour une ligne de requête
+ * ===========================================================================
+ * Conventions de codes de retour : voir tracker_handle_request_line.
+ *
+ * Effet de bord : si la requête était un announce qui a réussi, on
+ * récupère le peer_entry correspondant et on l'attache au peer_state
+ * (c->peer). Cela permet la désindexation O(1) à la déconnexion sans
+ * recherche par IP.
+ * ========================================================================== */
 static void process_task(void *arg) {
-  tracker_task_t *t = (tracker_task_t *)arg;
-  int rc;
+    tracker_task_t *t = (tracker_task_t *)arg;
+    int rc;
+    int is_announce;
 
-#ifdef DEBUG
-  VLOG(GREEN "[tracker]" RESET " worker start " YELLOW "peer_fd=%d" RESET " " YELLOW "reply_fd=%d" RESET " " YELLOW "line='%s'" RESET "\n", t->peer->fd, t->reply_fd, t->line);
-#endif
-
-  rc = tracker_handle_request_line(t->reply_fd, t->peer->addr, t->line);
-
-#ifdef DEBUG
-  VLOG(GREEN "[tracker]" RESET " worker end " YELLOW "peer_fd=%d" RESET " " YELLOW "reply_fd=%d" RESET " " YELLOW "rc=%d" RESET " " YELLOW "line='%s'" RESET "\n", t->peer->fd, t->reply_fd, rc, t->line);
-#endif
-
-  if (rc == 0) {
-    peer_on_valid_message(t->peer);
-  } else if (rc == 1) {
-    peer_on_malformed_message(t->peer);
-  }
-
-  close(t->reply_fd);
-
-#ifdef DEBUG
-  VLOG(GREEN "[tracker]" RESET " worker closed " YELLOW "reply_fd=%d" RESET "\n", t->reply_fd);
-#endif
-
-  free(t->line);
-
-#ifdef DEBUG
-  VLOG(GREEN "[tracker]" RESET " worker freed line buffer\n");
-#endif
-
-  peer_unref(t->peer);
-  free(t);
-
-#ifdef DEBUG
-  VLOG(GREEN "[tracker]" RESET " worker task fully released\n");
-#endif
-}
-
-static int accept_new_peers(struct pollfd *fds, peer_state_t **peers, int *n_fds) {
-  for (;;) {
-    struct sockaddr_in addr;
-    socklen_t len = sizeof(addr);
-    int fd;
-    peer_state_t *c;
-
-#ifdef DEBUG
-    VLOG(GREEN "[tracker]" RESET " accept loop waiting on " YELLOW "listen_fd=%d" RESET " " YELLOW "current_n_fds=%d" RESET "\n", g_listen_fd, *n_fds);
-#endif
-
-    fd = accept(g_listen_fd, (struct sockaddr *)&addr, &len);
-    if (fd < 0) {
-      if (errno == EAGAIN || errno == EWOULDBLOCK) {
-#ifdef DEBUG
-        VLOG(GREEN "[tracker]" RESET " accept loop drained all pending connections\n");
-#endif
-        return 0;
-      }
-      if (errno == EINTR) {
-#ifdef DEBUG
-        VLOG(GREEN "[tracker]" RESET " accept interrupted by signal, retry\n");
-#endif
-        continue;
-      }
-
-      perror("accept");
-      VLOG(RED "[tracker]" RESET " accept fatal error " YELLOW "errno=%d" RESET "\n", errno);
-      return -1;
-    }
-
-    log_addr_prefix("[tracker] accept success", &addr, fd);
-
-    if (*n_fds >= MAX_PEERS + 1) {
-      VLOG(RED "[tracker]" RESET " max peers reached -> rejecting " YELLOW "fd=%d" RESET "\n", fd);
-      close(fd);
-      continue;
-    }
-
-    if (set_nonblocking(fd) < 0) {
-      perror("fcntl(peer_fd)");
-      VLOG(RED "[tracker]" RESET " set_nonblocking failed for accepted " YELLOW "fd=%d" RESET "\n", fd);
-      close(fd);
-      continue;
-    }
-
-    c = peer_create(fd, addr);
-    if (c == NULL) {
-      perror("peer_create");
-      VLOG(RED "[tracker]" RESET " peer_create failed for " YELLOW "fd=%d" RESET "\n", fd);
-      close(fd);
-      continue;
-    }
-
-    fds[*n_fds].fd = fd;
-    fds[*n_fds].events = POLLIN;
-    fds[*n_fds].revents = 0;
-    peers[*n_fds] = c;
-
-#ifdef DEBUG
+    /* On regarde si c'est un announce avant exécution (la ligne sera
+     * inchangée par le handler). */
     {
-      char ip[INET_ADDRSTRLEN];
-      addr_to_str(&addr, ip, sizeof(ip));
-      VLOG(GREEN "[tracker]" RESET " accept registered " YELLOW "peer=%s:%d" RESET " -> " YELLOW "slot=%d" RESET " " YELLOW "fd=%d" RESET "\n", ip, ntohs(addr.sin_port), *n_fds, fd);
+        char *p = t->line;
+        while (*p && isspace((unsigned char)*p)) p++;
+        is_announce = (strncmp(p, "announce", 8) == 0 &&
+                       (p[8] == '\0' || isspace((unsigned char)p[8])));
     }
-#endif
 
-    (*n_fds)++;
+    rc = tracker_handle_request_line(t->reply_fd, t->peer->addr, t->line);
 
-#ifdef DEBUG
-    VLOG(GREEN "[tracker]" RESET " accept complete " YELLOW "new_n_fds=%d" RESET "\n", *n_fds);
-#endif
-  }
+    /* Mise à jour du streak selon le code de retour. */
+    if (rc == 0) {
+        peer_on_valid_message(t->peer);
+
+        /* Si c'était un announce réussi et qu'on n'avait pas encore attaché
+         * la peer_entry métier, on le fait maintenant pour permettre la
+         * désindexation O(1) à la déconnexion. */
+        if (is_announce) {
+            pthread_mutex_lock(&g_peers_mutex);
+            pthread_mutex_lock(&t->peer->lock);
+            if (t->peer->peer == NULL) {
+                t->peer->peer = protocole_lookup_peer_by_addr(
+                    &g_tracker, t->peer->addr.sin_addr);
+            }
+            pthread_mutex_unlock(&t->peer->lock);
+            pthread_mutex_unlock(&g_peers_mutex);
+        }
+    } else if (rc == 1) {
+        peer_on_malformed_message(t->peer);
+    }
+    /* rc == 2 : commande inconnue, pas de modification du streak */
+
+    close(t->reply_fd);
+    free(t->line);
+    peer_unref(t->peer);
+    free(t);
 }
 
 static int handle_peer_read(thpool_t *pool, struct pollfd *fds, peer_state_t **peers, int *n_fds, int i) {
@@ -644,6 +599,100 @@ static int handle_peer_read(thpool_t *pool, struct pollfd *fds, peer_state_t **p
   }
 }
 
+/* ===========================================================================
+ * accept_new_peers : drain toutes les connexions en attente
+ * ===========================================================================
+ * Appelée quand POLLIN se déclenche sur le listen_fd. Comme le listen_fd
+ * est non-bloquant, on accepte en boucle jusqu'à EAGAIN.
+ *
+ * Pour chaque nouvelle connexion :
+ *   - vérifie qu'on n'a pas atteint MAX_PEERS (sinon close direct)
+ *   - met le fd en non-bloquant
+ *   - crée le peer_state_t correspondant
+ *   - l'ajoute aux structures fds[] et peers[] de la boucle poll
+ *
+ * Retourne 0 si OK (drain complet), -1 si erreur fatale.
+ * ========================================================================== */
+static int accept_new_peers(struct pollfd *fds, peer_state_t **peers, int *n_fds) {
+  for (;;) {
+    struct sockaddr_in addr;
+    socklen_t len = sizeof(addr);
+    int fd;
+    peer_state_t *c;
+
+#ifdef DEBUG
+    VLOG(GREEN "[tracker]" RESET " accept loop waiting on " YELLOW "listen_fd=%d" RESET " " YELLOW "current_n_fds=%d" RESET "\n", g_listen_fd, *n_fds);
+#endif
+
+    fd = accept(g_listen_fd, (struct sockaddr *)&addr, &len);
+    if (fd < 0) {
+      if (errno == EAGAIN || errno == EWOULDBLOCK) {
+        /* Drain complet : plus rien en attente */
+#ifdef DEBUG
+        VLOG(GREEN "[tracker]" RESET " accept loop drained all pending connections\n");
+#endif
+        return 0;
+      }
+      if (errno == EINTR) {
+#ifdef DEBUG
+        VLOG(GREEN "[tracker]" RESET " accept interrupted by signal, retry\n");
+#endif
+        continue;
+      }
+
+      perror("accept");
+      VLOG(RED "[tracker]" RESET " accept fatal error " YELLOW "errno=%d" RESET "\n", errno);
+      return -1;
+    }
+
+    log_addr_prefix("[tracker] accept success", &addr, fd);
+
+    /* Limite de sécurité : MAX_PEERS connexions simultanées maximum.
+     * Au-delà, on refuse la connexion proprement. */
+    if (*n_fds >= MAX_PEERS + 1) {
+      VLOG(RED "[tracker]" RESET " max peers reached -> rejecting " YELLOW "fd=%d" RESET "\n", fd);
+      close(fd);
+      continue;
+    }
+
+    if (set_nonblocking(fd) < 0) {
+      perror("fcntl(peer_fd)");
+      VLOG(RED "[tracker]" RESET " set_nonblocking failed for accepted " YELLOW "fd=%d" RESET "\n", fd);
+      close(fd);
+      continue;
+    }
+
+    c = peer_create(fd, addr);
+    if (c == NULL) {
+      perror("peer_create");
+      VLOG(RED "[tracker]" RESET " peer_create failed for " YELLOW "fd=%d" RESET "\n", fd);
+      close(fd);
+      continue;
+    }
+
+    /* Enregistre dans les tableaux parallèles fds[] et peers[]
+     * (slot identique dans les deux). */
+    fds[*n_fds].fd = fd;
+    fds[*n_fds].events = POLLIN;
+    fds[*n_fds].revents = 0;
+    peers[*n_fds] = c;
+
+#ifdef DEBUG
+    {
+      char ip[INET_ADDRSTRLEN];
+      addr_to_str(&addr, ip, sizeof(ip));
+      VLOG(GREEN "[tracker]" RESET " accept registered " YELLOW "peer=%s:%d" RESET " -> " YELLOW "slot=%d" RESET " " YELLOW "fd=%d" RESET "\n", ip, ntohs(addr.sin_port), *n_fds, fd);
+    }
+#endif
+
+    (*n_fds)++;
+
+#ifdef DEBUG
+    VLOG(GREEN "[tracker]" RESET " accept complete " YELLOW "new_n_fds=%d" RESET "\n", *n_fds);
+#endif
+  }
+}
+
 static void usage(const char *prog) {
   fprintf(stderr,
           "Usage: %s [-v] [-a ip] [-p port]\n"
@@ -759,10 +808,26 @@ int main(int argc, char **argv) {
     return 1;
   }
 
+  /* Ignore SIGPIPE : on gère les écritures sur socket fermée via send()+
+   * MSG_NOSIGNAL dans protocole.c. Sans ça, un peer qui ferme brutalement
+   * pendant qu'on écrit la réponse tuerait tout le tracker. */
+  signal(SIGPIPE, SIG_IGN);
+
   memset(&g_tracker, 0, sizeof(g_tracker));
   g_tracker.sockfd = g_listen_fd;
   g_tracker.addr = addr;
-  g_tracker.peers = NULL;
+
+  /* Initialisation des deux index. */
+  g_tracker.peers = pt_create(PEER_TABLE_BUCKETS);
+  g_tracker.files = ft_create(FILE_TABLE_BUCKETS);
+  if (g_tracker.peers == NULL || g_tracker.files == NULL) {
+    LOG("[tracker] failed to create hash tables\n");
+    if (g_tracker.peers) pt_destroy(g_tracker.peers);
+    if (g_tracker.files) ft_destroy(g_tracker.files);
+    close(g_listen_fd);
+    logClose();
+    return 1;
+  }
 
   LOG(GREEN "[tracker]" RESET " listening on" YELLOW "%s:%d" RESET " with " YELLOW "%d" RESET " threads\n", ip, port, N_THREADS);
 
@@ -847,6 +912,21 @@ int main(int argc, char **argv) {
     g_listen_fd = -1;
   }
 
+  /* Détruit les deux tables. peer_table libère les peer_entry restantes
+   * et leurs peer_file_ref. file_table libère les file_entry et holders.
+   * Note : on détruit après thpool_destroy pour qu'aucun worker ne touche
+   * encore aux tables. */
+  if (g_tracker.peers != NULL) {
+      VLOG(GREEN "[tracker]" RESET " destroying peer_table\n");
+      pt_destroy(g_tracker.peers);
+      g_tracker.peers = NULL;
+  }
+  if (g_tracker.files != NULL) {
+      VLOG(GREEN "[tracker]" RESET " destroying file_table\n");
+      ft_destroy(g_tracker.files);
+      g_tracker.files = NULL;
+  }
+  
   LOG("[tracker] ===== shutdown complete =====\n");
   logClose();
   return 0;

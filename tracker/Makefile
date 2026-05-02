@@ -8,7 +8,7 @@ EXECUTABLE = peer_test tracker
 
 all: tracker peer_test
 
-tracker: tracker.o peers.o protocole.o log.o config.o thpool.o 
+tracker: tracker.o peer_table.o file_table.o protocole.o log.o config.o thpool.o 
 	$(CC) $(CFLAGS) $^ -o $@
 
 peer_test: peer_test.o
