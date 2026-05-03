@@ -601,26 +601,40 @@ int handleUpdate(struct tracker *t, int client_fd,
     {
         /* On ne peut pas réutiliser replace_peer_files tel quel car les
          * seeds parsés ici n'ont pas de fileName/length. On fait inline. */
-        while (peer->files != NULL) {
-            struct file_entry *f = peer->files->file;
-            ft_unindex_peer_from_key(t->files, peer, f->key);
-            pt_remove_file_ref(peer, f);
-        }
+      for (int i = 0; i < pa.n_seeds; i++) {
+        struct parsed_seed *s = &pa.seeds[i];
+        /* Si on a déjà des métadonnées (format announce-like), on garde. */
+        if (s->fileName[0] != '\0') continue;
 
-        for (int i = 0; i < pa.n_seeds; i++) {
-            /* Cas update sans métadonnées : on passe les champs à 0/"" et
-             * on s'appuie sur ft_index_seed qui ne touchera pas meta_known
-             * si déjà connu. Si jamais announce n'a pas été fait pour cette
-             * clé, l'entrée sera créée avec meta_known=0 (cas dégénéré). */
-            struct file_entry *fe = ft_index_seed(t->files, peer,
-                                                   pa.seeds[i].key,
-                                                   "",  /* fileName vide */
-                                                   0, FIXED_PIECE_SIZE);
-            if (fe != NULL) {
-                pt_add_file_ref(peer, fe, 1);
-            }
+        /* Sinon on cherche les métadonnées dans la file_table actuelle. */
+        struct file_entry *existing = ft_find(t->files, s->key);
+        if (existing != NULL && existing->meta_known) {
+            snprintf(s->fileName, sizeof(s->fileName), "%s", existing->fileName);
+            s->length = existing->length;
+            s->pieceSize = existing->pieceSize;
         }
+    }
+      
+      while (peer->files != NULL) {
+        struct file_entry *f = peer->files->file;
+        ft_unindex_peer_from_key(t->files, peer, f->key);
+        pt_remove_file_ref(peer, f);
+      }
 
+      for (int i = 0; i < pa.n_seeds; i++) {
+        const struct parsed_seed *s = &pa.seeds[i];
+        /* On utilise les métadonnées qu'on a sauvegardées juste avant
+         * la désindexation. Si fileName est vide (cas dégénéré : update
+         * sans announce préalable), ft_index_seed laisse meta_known=0. */
+        unsigned ps = s->pieceSize ? s->pieceSize : FIXED_PIECE_SIZE;
+        struct file_entry *fe = ft_index_seed(t->files, peer,
+                                              s->key,
+                                              s->fileName,
+                                              s->length, ps);
+        if (fe != NULL) {
+          pt_add_file_ref(peer, fe, 1);
+        }
+      }
         for (int i = 0; i < pa.n_leeches; i++) {
             struct file_entry *fe = ft_index_leech(t->files, peer,
                                                     pa.leeches[i]);
