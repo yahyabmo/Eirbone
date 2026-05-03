@@ -26,20 +26,22 @@ struct peer_table *pt_create(size_t n_buckets) {
 
     pt = malloc(sizeof(*pt));
     if (pt == NULL) {
-        LOG(RED "[peer_table]" RESET " pt_create malloc failed\n");
+        LOG(RED "[tracker]" RESET " peer index unavailable: memory unavailable\n");
         return NULL;
     }
 
     pt->n_buckets = n_buckets;
     pt->buckets = calloc(n_buckets, sizeof(*pt->buckets));
     if (pt->buckets == NULL) {
-        LOG(RED "[peer_table]" RESET " pt_create calloc buckets failed\n");
+        LOG(RED "[tracker]" RESET " peer index unavailable: memory unavailable\n");
         free(pt);
         return NULL;
     }
 
-    LOG(GREEN "[peer_table]" RESET " created "
-        YELLOW "n_buckets=%zu" RESET "\n", n_buckets);
+#ifdef DEBUG
+    LOG(GREEN "[tracker]" RESET " peer index initialized "
+        YELLOW "buckets=%zu" RESET "\n", n_buckets);
+#endif
     return pt;
 }
 
@@ -73,7 +75,9 @@ void pt_destroy(struct peer_table *pt) {
     free(pt->buckets);
     free(pt);
 
-    LOG(GREEN "[peer_table]" RESET " destroyed\n");
+#ifdef DEBUG
+    LOG(GREEN "[tracker]" RESET " peer index destroyed\n");
+#endif
 }
 
 // pour Lookup
@@ -106,13 +110,13 @@ struct peer_entry *pt_insert(struct peer_table *pt, struct sockaddr_in addr, int
 
     // eviter double insertion
     if (pt_find(pt, addr.sin_addr, listen_port) != NULL) {
-        LOG(RED "[peer_table]" RESET " pt_insert duplicate refused " YELLOW "port=%d" RESET "\n", listen_port);
+        LOG(YELLOW "[tracker]" RESET " announce rejected: peer already registered " YELLOW "port=%d" RESET "\n", listen_port);
         return NULL;
     }
 
     p = calloc(1, sizeof(*p));
     if (p == NULL) {
-        LOG(RED "[peer_table]" RESET " pt_insert calloc failed\n");
+        LOG(RED "[tracker]" RESET " announce rejected: memory unavailable for peer registration\n");
         return NULL;
     }
 
@@ -125,7 +129,9 @@ struct peer_entry *pt_insert(struct peer_table *pt, struct sockaddr_in addr, int
 
     char ip[INET_ADDRSTRLEN];
     inet_ntop(AF_INET, &addr.sin_addr, ip, sizeof(ip));
-    LOG(GREEN "[peer_table]" RESET " pt_insert " YELLOW "peer=%s:%d" RESET " " YELLOW "bucket=%zu" RESET "\n", ip, listen_port, b);    
+#ifdef DEBUG
+    LOG(GREEN "[tracker]" RESET " peer indexed " YELLOW "peer=%s:%d" RESET " " YELLOW "bucket=%zu" RESET "\n", ip, listen_port, b);
+#endif
 
     return p;
 }
@@ -150,7 +156,7 @@ void pt_remove(struct peer_table *pt, struct peer_entry *peer) {
 
 
   if (curr == NULL) {
-    LOG(RED "[peer_table]" RESET " pt_remove: peer not found in bucket\n");
+    LOG(YELLOW "[tracker]" RESET " unindex skipped: peer not found\n");
     return;
   }
 
@@ -165,7 +171,9 @@ void pt_remove(struct peer_table *pt, struct peer_entry *peer) {
   char ip[INET_ADDRSTRLEN];
   inet_ntop(AF_INET, &peer->addr.sin_addr, ip, sizeof(ip));
 
-  LOG(GREEN "[peer_table]" RESET " pt_remove " YELLOW "peer=%s:%d" RESET "\n", ip, peer->listen_port);
+#ifdef DEBUG
+  LOG(GREEN "[tracker]" RESET " peer removed from index " YELLOW "peer=%s:%d" RESET "\n", ip, peer->listen_port);
+#endif
 
   free_peer_file_refs(peer);
   free(peer);
@@ -203,7 +211,7 @@ int pt_add_file_ref(struct peer_entry *peer, struct file_entry *file, int is_see
 
     struct peer_file_ref *r = malloc(sizeof(*r));
     if (r == NULL) {
-        LOG(RED "[peer_table]" RESET " pt_add_file_ref malloc failed\n");
+        LOG(RED "[tracker]" RESET " peer/file association failed: memory unavailable\n");
         return -1;
     }
     

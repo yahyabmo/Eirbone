@@ -36,18 +36,20 @@ struct file_table *ft_create(size_t n_buckets) {
 
     ft = malloc(sizeof(*ft));
     if (ft == NULL) {
-        LOG(RED "[file_table]" RESET " ft_create malloc failed\n");
+        LOG(RED "[tracker]" RESET " file index unavailable: memory unavailable\n");
         return NULL;
     }
 
     ft->n_buckets = n_buckets;
     ft->buckets = calloc(n_buckets, sizeof(*ft->buckets));
     if (ft->buckets == NULL) {
-        LOG(RED "[file_table]" RESET " ft_create calloc buckets failed\n");
+        LOG(RED "[tracker]" RESET " file index unavailable: memory unavailable\n");
         free(ft);
         return NULL;
     }
-    LOG(GREEN "[file_table]" RESET " created " YELLOW "n_buckets=%zu" RESET "\n", n_buckets);
+#ifdef DEBUG
+    LOG(GREEN "[tracker]" RESET " file index initialized " YELLOW "buckets=%zu" RESET "\n", n_buckets);
+#endif
     return ft;
 }
 
@@ -79,7 +81,9 @@ void ft_destroy(struct file_table *ft) {
     free(ft->buckets);
     free(ft);
 
-    LOG(GREEN "[file_table]" RESET " destroyed\n");
+#ifdef DEBUG
+    LOG(GREEN "[tracker]" RESET " file index destroyed\n");
+#endif
 }
 
 // pour Lookup
@@ -148,7 +152,7 @@ struct file_entry *ft_index_seed(struct file_table *ft, struct peer_entry *peer,
     if (e == NULL) {
         e = create_entry(ft, key);
         if (e == NULL) {
-            LOG(RED "[file_table]" RESET " ft_index_seed: alloc entry failed\n");
+            LOG(RED "[tracker]" RESET " file not indexed: memory unavailable " YELLOW "key=%.8s..." RESET "\n", key);
             return NULL;
         }
     }
@@ -171,7 +175,7 @@ struct file_entry *ft_index_seed(struct file_table *ft, struct peer_entry *peer,
     /* Sinon on l'ajoute en tête de liste. */
     h = malloc(sizeof(*h));
     if (h == NULL) {
-        LOG(RED "[file_table]" RESET " ft_index_seed: alloc holder failed\n");
+        LOG(RED "[tracker]" RESET " peer not associated with file: memory unavailable " YELLOW "key=%.8s..." RESET "\n", key);
         /* Si l'entrée vient d'être créée et est vide, on la nettoie. */
         if (e->holders == NULL && !e->meta_known) {
             /* cas impossible ici car meta_known vient d'être mis à 1,
@@ -205,7 +209,7 @@ struct file_entry *ft_index_leech(struct file_table *ft, struct peer_entry *peer
     if (e == NULL) {
         e = create_entry(ft, key);
         if (e == NULL) {
-            LOG(RED "[file_table]" RESET " ft_index_leech: alloc entry failed\n");
+            LOG(RED "[tracker]" RESET " download not indexed: memory unavailable " YELLOW "key=%.8s..." RESET "\n", key);
             return NULL;
         }
         /* meta_known reste 0 : on ne sait pas le nom/taille */
@@ -219,7 +223,7 @@ struct file_entry *ft_index_leech(struct file_table *ft, struct peer_entry *peer
 
     h = malloc(sizeof(*h));
     if (h == NULL) {
-        LOG(RED "[file_table]" RESET " ft_index_leech: alloc holder failed\n");
+        LOG(RED "[tracker]" RESET " peer not associated with download: memory unavailable " YELLOW "key=%.8s..." RESET "\n", key);
         return NULL;
     }
     h->peer = peer;

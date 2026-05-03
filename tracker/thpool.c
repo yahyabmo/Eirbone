@@ -137,7 +137,7 @@ thpool_t *thpool_create(int n_threads) {
 
   thpool_t *pool = malloc(sizeof(*pool));
   if (pool == NULL) {
-    LOG(RED "[thpool]" RESET " thpool_create malloc failed\n");
+    LOG(RED "[tracker]" RESET " workers unavailable: memory unavailable\n");
     return NULL;
   }
 
@@ -152,14 +152,14 @@ thpool_t *thpool_create(int n_threads) {
   if (pthread_mutex_init(&pool->mutex, NULL) != 0 ||
       pthread_cond_init(&pool->not_empty, NULL) != 0 ||
       pthread_cond_init(&pool->all_done, NULL) != 0) {
-    LOG(RED "[thpool]" RESET " thpool_create mutex/cond init failed\n");
+    LOG(RED "[tracker]" RESET " workers unavailable: synchronization failed\n");
     free(pool);
     return NULL;
   }
 
   pool->threads = malloc((size_t)n_threads * sizeof(pthread_t));
   if (pool->threads == NULL) {
-    LOG(RED "[thpool]" RESET " thpool_create threads malloc failed\n");
+    LOG(RED "[tracker]" RESET " workers unavailable: memory unavailable\n");
     pthread_mutex_destroy(&pool->mutex);
     pthread_cond_destroy(&pool->not_empty);
     pthread_cond_destroy(&pool->all_done);
@@ -171,7 +171,7 @@ thpool_t *thpool_create(int n_threads) {
   for (int i = 0; i < n_threads; i++) {
     if (pthread_create(&pool->threads[i], NULL, thread_loop, pool) != 0) {
       // cas erreur on free les autres
-      LOG(RED "[thpool]" RESET " thpool_create pthread_create failed " YELLOW "thread=%d" RESET "\n", i);
+      LOG(RED "[tracker]" RESET " worker creation failed " YELLOW "worker=%d" RESET "\n", i);
 
       pthread_mutex_lock(&pool->mutex);
       pool->stop = 1;
@@ -192,7 +192,7 @@ thpool_t *thpool_create(int n_threads) {
 
   }
 
-  LOG(GREEN "[thpool]" RESET " created pool " YELLOW "n_threads=%d" RESET " " YELLOW "pool=%p" RESET "\n", n_threads, (void *)pool);
+  LOG(GREEN "[tracker]" RESET " workers ready " YELLOW "threads=%d" RESET "\n", n_threads);
 
   return pool;
 }
@@ -206,7 +206,7 @@ int thpool_submit(thpool_t *pool, void (*func)(void *), void *arg) {
   
   thpool_task_t *task = malloc(sizeof(*task));
   if (task == NULL) {
-    LOG(RED "[thpool]" RESET " thpool_submit malloc task failed\n");
+    LOG(RED "[tracker]" RESET " request not scheduled: memory unavailable\n");
     return -1;
   }
 
@@ -217,7 +217,7 @@ int thpool_submit(thpool_t *pool, void (*func)(void *), void *arg) {
   pthread_mutex_lock(&pool->mutex);
 
   if (pool->stop) {
-    LOG(RED "[thpool]" RESET " thpool_submit rejected pool is stopping\n");
+    LOG(YELLOW "[tracker]" RESET " request rejected: shutdown in progress\n");
     pthread_mutex_unlock(&pool->mutex);
     free(task);
     return -1;
@@ -240,7 +240,9 @@ void thpool_destroy(thpool_t *pool) {
     return;
   }
 
-  LOG(GREEN "[thpool]" RESET " thpool_destroy begin " YELLOW "pool=%p" RESET "\n", (void *)pool);
+#ifdef DEBUG
+  LOG(GREEN "[tracker]" RESET " stopping workers\n");
+#endif
 
   pthread_mutex_lock(&pool->mutex);
   pool->stop = 1;
@@ -278,5 +280,5 @@ void thpool_destroy(thpool_t *pool) {
   pthread_cond_destroy(&pool->all_done);
   free(pool);
 
-  LOG(GREEN "[thpool]" RESET " thpool_destroy complete\n");
+  LOG(GREEN "[tracker]" RESET " workers stopped\n");
 }

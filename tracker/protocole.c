@@ -31,6 +31,86 @@ static int send_text(int fd, const char *msg) {
   return 0;
 }
 
+static void peer_ip_string(struct sockaddr_in addr, char *out, size_t out_size) {
+  if (inet_ntop(AF_INET, &addr.sin_addr, out, out_size) == NULL) {
+    snprintf(out, out_size, "%s", "<ip-invalide>");
+  }
+}
+
+
+static char *escape_protocol_message(const char *msg) {
+  size_t len;
+  size_t out_cap;
+  size_t j = 0;
+  char *out;
+
+  if (msg == NULL) {
+    msg = "";
+  }
+
+  len = strlen(msg);
+  out_cap = len * 4 + 1;
+  out = malloc(out_cap);
+  if (out == NULL) {
+    return NULL;
+  }
+
+  for (size_t i = 0; i < len; i++) {
+    unsigned char c = (unsigned char)msg[i];
+    if (c == '\n') {
+      out[j++] = '\\';
+      out[j++] = 'n';
+    } else if (c == '\r') {
+      out[j++] = '\\';
+      out[j++] = 'r';
+    } else if (c == '\t') {
+      out[j++] = '\\';
+      out[j++] = 't';
+    } else if (isprint(c)) {
+      out[j++] = (char)c;
+    } else {
+      snprintf(out + j, out_cap - j, "\\x%02X", c);
+      j += 4;
+    }
+  }
+  out[j] = '\0';
+  return out;
+}
+
+static int send_text_to_peer(int fd, struct sockaddr_in peer_addr, const char *msg) {
+  int rc = send_text(fd, msg);
+  char ip[INET_ADDRSTRLEN];
+  char *escaped = escape_protocol_message(msg);
+
+  peer_ip_string(peer_addr, ip, sizeof(ip));
+
+  if (escaped == NULL) {
+    LOG(RED "[tracker]" RESET " message not logged "
+        YELLOW "receiver=peer" RESET " "
+        YELLOW "peer=%s:%d" RESET " "
+        YELLOW "reason=memory_unavailable" RESET "\n",
+        ip, ntohs(peer_addr.sin_port));
+    return rc;
+  }
+
+  if (rc == 0) {
+    LOG(BLUE "[tracker]" RESET " message sent "
+        YELLOW "receiver=peer" RESET " "
+        YELLOW "peer=%s:%d" RESET " "
+        BLUE "message=\"%s\"" RESET "\n",
+        ip, ntohs(peer_addr.sin_port), escaped);
+  } else {
+    LOG(RED "[tracker]" RESET " message send failed "
+        YELLOW "receiver=peer" RESET " "
+        YELLOW "peer=%s:%d" RESET " "
+        BLUE "message=\"%s\"" RESET "\n",
+        ip, ntohs(peer_addr.sin_port), escaped);
+  }
+
+  free(escaped);
+  return rc;
+}
+
 
 // Helpers de parsing texte
 
@@ -273,7 +353,7 @@ int handleAnnounce(struct tracker *t, int client_fd,
     struct peer_entry *peer;
 
     if (t == NULL || buf == NULL) {
-        send_text(client_fd, "error bad_format\n");
+        send_text_to_peer(client_fd, client_addr, "error bad_format\n");
         return 1;
     }
 
@@ -282,7 +362,7 @@ int handleAnnounce(struct tracker *t, int client_fd,
     /* "announce" */
     p = skip_spaces(p);
     if (strncmp(p, "announce", 8) != 0 || !isspace((unsigned char)p[8])) {
-        send_text(client_fd, "error bad_format\n");
+        send_text_to_peer(client_fd, client_addr, "error bad_format\n");
         return 1;
     }
     p += 8;
@@ -290,7 +370,7 @@ int handleAnnounce(struct tracker *t, int client_fd,
     /* "listen <port>" */
     p = skip_spaces(p);
     if (strncmp(p, "listen", 6) != 0 || !isspace((unsigned char)p[6])) {
-        send_text(client_fd, "error bad_format\n");
+        send_text_to_peer(client_fd, client_addr, "error bad_format\n");
         return 1;
     }
     p += 6;
@@ -298,7 +378,7 @@ int handleAnnounce(struct tracker *t, int client_fd,
 
     port_long = strtol(p, &endptr, 10);
     if (endptr == p || port_long < 1 || port_long > 65535) {
-        send_text(client_fd, "error bad_format\n");
+        send_text_to_peer(client_fd, client_addr, "error bad_format\n");
         return 1;
     }
     p = endptr;
@@ -307,36 +387,36 @@ int handleAnnounce(struct tracker *t, int client_fd,
     /* "seed [ ... ]" */
     p = skip_spaces(p);
     if (strncmp(p, "seed", 4) != 0) {
-        send_text(client_fd, "error bad_format\n");
+        send_text_to_peer(client_fd, client_addr, "error bad_format\n");
         return 1;
     }
     p += 4;
     if (extract_bracket_section(&p, seed_section, sizeof(seed_section)) < 0) {
-        send_text(client_fd, "error bad_format\n");
+        send_text_to_peer(client_fd, client_addr, "error bad_format\n");
         return 1;
     }
 
     /* "leech [ ... ]" */
     p = skip_spaces(p);
     if (strncmp(p, "leech", 5) != 0) {
-        send_text(client_fd, "error bad_format\n");
+        send_text_to_peer(client_fd, client_addr, "error bad_format\n");
         return 1;
     }
     p += 5;
     if (extract_bracket_section(&p, leech_section, sizeof(leech_section)) < 0) {
-        send_text(client_fd, "error bad_format\n");
+        send_text_to_peer(client_fd, client_addr, "error bad_format\n");
         return 1;
     }
 
     if (!only_spaces(p)) {
-        send_text(client_fd, "error bad_format\n");
+        send_text_to_peer(client_fd, client_addr, "error bad_format\n");
         return 1;
     }
 
     /* Parse les contenus des sections */
     if (parse_seed_section(seed_section, &pa) < 0 ||
         parse_leech_section(leech_section, &pa) < 0) {
-        send_text(client_fd, "error bad_format\n");
+        send_text_to_peer(client_fd, client_addr, "error bad_format\n");
         return 1;
     }
 
@@ -359,7 +439,7 @@ int handleAnnounce(struct tracker *t, int client_fd,
     peer = pt_insert(t->peers, client_addr, pa.listen_port);
     if (peer == NULL) {
         pthread_mutex_unlock(&g_peers_mutex);
-        send_text(client_fd, "error internal\n");
+        send_text_to_peer(client_fd, client_addr, "error internal\n");
         return 1;
     }
 
@@ -368,12 +448,21 @@ int handleAnnounce(struct tracker *t, int client_fd,
     pthread_mutex_unlock(&g_peers_mutex);
     /* ----- Fin section critique ----- */
 
-    if (send_text(client_fd, "ok\n") < 0) {
+    if (send_text_to_peer(client_fd, client_addr, "ok\n") < 0) {
         return 1;
     }
-    LOG(GREEN "[protocole]" RESET " announce ok "
-        YELLOW "port=%d seeds=%d leeches=%d" RESET "\n",
-        pa.listen_port, pa.n_seeds, pa.n_leeches);
+    {
+        char ip[INET_ADDRSTRLEN];
+        peer_ip_string(client_addr, ip, sizeof(ip));
+        LOG(GREEN "[tracker]" RESET " announce processed "
+            YELLOW "peer=%s:%d" RESET " "
+            YELLOW "listen_port=%d" RESET " "
+            YELLOW "seed=%d" RESET " "
+            YELLOW "leech=%d" RESET " "
+            YELLOW "result=ok" RESET "\n",
+            ip, ntohs(client_addr.sin_port), pa.listen_port,
+            pa.n_seeds, pa.n_leeches);
+    }
     return 0;
 }
 
@@ -401,7 +490,7 @@ int handleUpdate(struct tracker *t, int client_fd,
     struct peer_entry *peer;
 
     if (t == NULL || buf == NULL) {
-        send_text(client_fd, "error bad_format\n");
+        send_text_to_peer(client_fd, client_addr, "error bad_format\n");
         return 1;
     }
 
@@ -409,7 +498,7 @@ int handleUpdate(struct tracker *t, int client_fd,
 
     p = skip_spaces(p);
     if (strncmp(p, "update", 6) != 0 || !isspace((unsigned char)p[6])) {
-        send_text(client_fd, "error bad_format\n");
+        send_text_to_peer(client_fd, client_addr, "error bad_format\n");
         return 1;
     }
     p += 6;
@@ -417,29 +506,29 @@ int handleUpdate(struct tracker *t, int client_fd,
     /* "seed [ ... ]" : juste des clés ici, pas le format complet d'announce */
     p = skip_spaces(p);
     if (strncmp(p, "seed", 4) != 0) {
-        send_text(client_fd, "error bad_format\n");
+        send_text_to_peer(client_fd, client_addr, "error bad_format\n");
         return 1;
     }
     p += 4;
     if (extract_bracket_section(&p, seed_section, sizeof(seed_section)) < 0) {
-        send_text(client_fd, "error bad_format\n");
+        send_text_to_peer(client_fd, client_addr, "error bad_format\n");
         return 1;
     }
 
     /* "leech [ ... ]" */
     p = skip_spaces(p);
     if (strncmp(p, "leech", 5) != 0) {
-        send_text(client_fd, "error bad_format\n");
+        send_text_to_peer(client_fd, client_addr, "error bad_format\n");
         return 1;
     }
     p += 5;
     if (extract_bracket_section(&p, leech_section, sizeof(leech_section)) < 0) {
-        send_text(client_fd, "error bad_format\n");
+        send_text_to_peer(client_fd, client_addr, "error bad_format\n");
         return 1;
     }
 
     if (!only_spaces(p)) {
-        send_text(client_fd, "error bad_format\n");
+        send_text_to_peer(client_fd, client_addr, "error bad_format\n");
         return 1;
     }
 
@@ -449,13 +538,13 @@ int handleUpdate(struct tracker *t, int client_fd,
     pos = skip_spaces(seed_section);
     while (*pos) {
         if (pa.n_seeds >= MAX_SEEDS_PER_MSG) {
-            send_text(client_fd, "error bad_format\n");
+            send_text_to_peer(client_fd, client_addr, "error bad_format\n");
             return 1;
         }
         consumed = 0;
         if (sscanf(pos, "%32s%n", key, &consumed) != 1 ||
             !is_valid_md5_32(key)) {
-            send_text(client_fd, "error bad_format\n");
+            send_text_to_peer(client_fd, client_addr, "error bad_format\n");
             return 1;
         }
         snprintf(pa.seeds[pa.n_seeds].key, MD5, "%s", key);
@@ -467,7 +556,7 @@ int handleUpdate(struct tracker *t, int client_fd,
 
     /* Parse leech_section : pareil */
     if (parse_leech_section(leech_section, &pa) < 0) {
-        send_text(client_fd, "error bad_format\n");
+        send_text_to_peer(client_fd, client_addr, "error bad_format\n");
         return 1;
     }
 
@@ -491,10 +580,15 @@ int handleUpdate(struct tracker *t, int client_fd,
     }
 
     if (peer == NULL) {
+        char ip[INET_ADDRSTRLEN];
         pthread_mutex_unlock(&g_peers_mutex);
+        peer_ip_string(client_addr, ip, sizeof(ip));
+        LOG(YELLOW "[tracker]" RESET " update rejected: peer not announced "
+            YELLOW "peer=%s:%d" RESET "\n",
+            ip, ntohs(client_addr.sin_port));
         /* Pas un format invalide, mais le peer n'a pas fait announce.
          * On considère ça comme une erreur protocolaire douce. */
-        send_text(client_fd, "error not_announced\n");
+        send_text_to_peer(client_fd, client_addr, "error not_announced\n");
         return 1;
     }
 
@@ -536,12 +630,19 @@ int handleUpdate(struct tracker *t, int client_fd,
     pthread_mutex_unlock(&g_peers_mutex);
     /* ----- Fin section critique ----- */
 
-    if (send_text(client_fd, "ok\n") < 0) {
+    if (send_text_to_peer(client_fd, client_addr, "ok\n") < 0) {
         return 1;
     }
-    LOG(GREEN "[protocole]" RESET " update ok "
-        YELLOW "seeds=%d leeches=%d" RESET "\n",
-        pa.n_seeds, pa.n_leeches);
+    {
+        char ip[INET_ADDRSTRLEN];
+        peer_ip_string(client_addr, ip, sizeof(ip));
+        LOG(GREEN "[tracker]" RESET " availability updated "
+            YELLOW "peer=%s:%d" RESET " "
+            YELLOW "seed=%d" RESET " "
+            YELLOW "leech=%d" RESET " "
+            YELLOW "result=ok" RESET "\n",
+            ip, ntohs(client_addr.sin_port), pa.n_seeds, pa.n_leeches);
+    }
     return 0;
 }
 
@@ -572,6 +673,7 @@ struct look_collect_ctx {
     size_t                   *off;
     int                      *first;
     const struct look_filter *flt;
+    int                      *results;
     int                       error;
 };
 
@@ -599,6 +701,9 @@ static void look_collect_cb(const struct file_entry *e, void *ctx_v) {
         return;
     }
     *ctx->first = 0;
+    if (ctx->results != NULL) {
+        (*ctx->results)++;
+    }
 }
 
 /* Parse un critère unique. Retourne 0 (OK, peut être ignoré silencieusement),
@@ -645,11 +750,10 @@ int handleLook(struct tracker *t, int client_fd,
     char *saveptr;
     size_t off = 0;
     int first = 1;
-
-    (void)client_addr;
+    int results = 0;
 
     if (t == NULL || buf == NULL) {
-        send_text(client_fd, "error bad_format\n");
+        send_text_to_peer(client_fd, client_addr, "error bad_format\n");
         return 1;
     }
 
@@ -657,17 +761,17 @@ int handleLook(struct tracker *t, int client_fd,
 
     p = skip_spaces(p);
     if (strncmp(p, "look", 4) != 0) {
-        send_text(client_fd, "error bad_format\n");
+        send_text_to_peer(client_fd, client_addr, "error bad_format\n");
         return 1;
     }
     p += 4;
 
     if (extract_bracket_section(&p, criteria, sizeof(criteria)) < 0) {
-        send_text(client_fd, "error bad_format\n");
+        send_text_to_peer(client_fd, client_addr, "error bad_format\n");
         return 1;
     }
     if (!only_spaces(p)) {
-        send_text(client_fd, "error bad_format\n");
+        send_text_to_peer(client_fd, client_addr, "error bad_format\n");
         return 1;
     }
 
@@ -677,7 +781,7 @@ int handleLook(struct tracker *t, int client_fd,
         tok = strtok_r(criteria, " \t", &saveptr);
         while (tok != NULL) {
             if (parse_one_criterion(tok, &flt) < 0) {
-                send_text(client_fd, "error bad_format\n");
+                send_text_to_peer(client_fd, client_addr, "error bad_format\n");
                 return 1;
             }
             tok = strtok_r(NULL, " \t", &saveptr);
@@ -685,7 +789,7 @@ int handleLook(struct tracker *t, int client_fd,
     }
 
     if (append_text(reply, sizeof(reply), &off, "list [") < 0) {
-        send_text(client_fd, "error internal\n");
+        send_text_to_peer(client_fd, client_addr, "error internal\n");
         return 1;
     }
 
@@ -693,24 +797,33 @@ int handleLook(struct tracker *t, int client_fd,
     {
         struct look_collect_ctx ctx = {
             .reply = reply, .cap = sizeof(reply), .off = &off,
-            .first = &first, .flt = &flt, .error = 0,
+            .first = &first, .flt = &flt, .results = &results, .error = 0,
         };
         pthread_mutex_lock(&g_peers_mutex);
         ft_for_each_file(t->files, NULL, look_collect_cb, &ctx);
         pthread_mutex_unlock(&g_peers_mutex);
         if (ctx.error) {
-            send_text(client_fd, "error internal\n");
+            send_text_to_peer(client_fd, client_addr, "error internal\n");
             return 1;
         }
     }
     /* ----- Fin section critique ----- */
 
     if (append_text(reply, sizeof(reply), &off, "]\n") < 0) {
-        send_text(client_fd, "error internal\n");
+        send_text_to_peer(client_fd, client_addr, "error internal\n");
         return 1;
     }
-    if (send_text(client_fd, reply) < 0) {
+    if (send_text_to_peer(client_fd, client_addr, reply) < 0) {
         return 1;
+    }
+    {
+        char ip[INET_ADDRSTRLEN];
+        peer_ip_string(client_addr, ip, sizeof(ip));
+        LOG(GREEN "[tracker]" RESET " lookup completed "
+            YELLOW "peer=%s:%d" RESET " "
+            YELLOW "results=%d" RESET " "
+            YELLOW "response=list" RESET "\n",
+            ip, ntohs(client_addr.sin_port), results);
     }
     return 0;
 }
@@ -726,6 +839,7 @@ struct getfile_ctx {
     size_t   cap;
     size_t  *off;
     int     *first;
+    int     *peers_count;
     int      error;
 };
 
@@ -745,6 +859,9 @@ static void getfile_collect_cb(const struct file_holder *h, void *ctx_v) {
         return;
     }
     *ctx->first = 0;
+    if (ctx->peers_count != NULL) {
+        (*ctx->peers_count)++;
+    }
 }
 
 int handleGetFile(struct tracker *t, int client_fd,
@@ -754,35 +871,34 @@ int handleGetFile(struct tracker *t, int client_fd,
     char  reply[REPLY_BUF_SIZE];
     size_t off = 0;
     int    first = 1;
-
-    (void)client_addr;
+    int    peers_count = 0;
 
     if (t == NULL || buf == NULL) {
-        send_text(client_fd, "error bad_format\n");
+        send_text_to_peer(client_fd, client_addr, "error bad_format\n");
         return 1;
     }
 
     p = skip_spaces(p);
     if (strncmp(p, "getfile", 7) != 0 || !isspace((unsigned char)p[7])) {
-        send_text(client_fd, "error bad_format\n");
+        send_text_to_peer(client_fd, client_addr, "error bad_format\n");
         return 1;
     }
     p += 7;
     p = skip_spaces(p);
 
     if (sscanf(p, "%32s", key) != 1 || !is_valid_md5_32(key)) {
-        send_text(client_fd, "error bad_format\n");
+        send_text_to_peer(client_fd, client_addr, "error bad_format\n");
         return 1;
     }
     if (!only_spaces(p + strlen(key))) {
-        send_text(client_fd, "error bad_format\n");
+        send_text_to_peer(client_fd, client_addr, "error bad_format\n");
         return 1;
     }
 
     if (append_text(reply, sizeof(reply), &off, "peers ") < 0 ||
         append_text(reply, sizeof(reply), &off, key) < 0 ||
         append_text(reply, sizeof(reply), &off, " [") < 0) {
-        send_text(client_fd, "error internal\n");
+        send_text_to_peer(client_fd, client_addr, "error internal\n");
         return 1;
     }
 
@@ -790,24 +906,33 @@ int handleGetFile(struct tracker *t, int client_fd,
     {
         struct getfile_ctx ctx = {
             .reply = reply, .cap = sizeof(reply), .off = &off,
-            .first = &first, .error = 0,
+            .first = &first, .peers_count = &peers_count, .error = 0,
         };
         pthread_mutex_lock(&g_peers_mutex);
         ft_for_each_holder(t->files, key, getfile_collect_cb, &ctx);
         pthread_mutex_unlock(&g_peers_mutex);
         if (ctx.error) {
-            send_text(client_fd, "error internal\n");
+            send_text_to_peer(client_fd, client_addr, "error internal\n");
             return 1;
         }
     }
     /* ----- Fin section critique ----- */
 
     if (append_text(reply, sizeof(reply), &off, "]\n") < 0) {
-        send_text(client_fd, "error internal\n");
+        send_text_to_peer(client_fd, client_addr, "error internal\n");
         return 1;
     }
-    if (send_text(client_fd, reply) < 0) {
+    if (send_text_to_peer(client_fd, client_addr, reply) < 0) {
         return 1;
+    }
+    {
+        char ip[INET_ADDRSTRLEN];
+        peer_ip_string(client_addr, ip, sizeof(ip));
+        LOG(GREEN "[tracker]" RESET " peers response built "
+            YELLOW "peer=%s:%d" RESET " "
+            YELLOW "key=%.8s..." RESET " "
+            YELLOW "pairs=%d" RESET "\n",
+            ip, ntohs(client_addr.sin_port), key, peers_count);
     }
     return 0;
 }
