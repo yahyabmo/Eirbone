@@ -26,6 +26,13 @@ public class Main {
 
         String configPath = args.length > 0 ? args[0] : "config.ini";
         Config.get().load(configPath);
+        String logLevel = Config.get().getLogLevel(); // ex: "DEBUG" ou "INFO"
+        if ("DEBUG".equalsIgnoreCase(logLevel)) {
+            Logger.setLevel(Logger.Level.DEBUG);
+        } else {
+            Logger.setLevel(Logger.Level.INFO);
+        }
+        Logger.setLogFile(Config.get().getLogFilePath());
 
         Path sharedDir = Config.get().getSharedDirPath();
         Path downloadsDir = Config.get().getDownloadsDirPath();
@@ -51,13 +58,13 @@ public class Main {
             try {
                 List<FileInfo> currentSeeds = fileManager.getSeedFiles();
                 List<String> currentLeeches = fileManager.getLeechKeys();
-                tracker.announce(Config.get().getListenPort(),currentSeeds, currentLeeches);
+                tracker.update(currentSeeds, currentLeeches);
             } catch (IOException e) {
-                Logger.log("[Scheduler] Erreur update tracker : " + e.getMessage());
+                Logger.error("[Scheduler] Erreur update tracker : " + e.getMessage());
             }
         }, 0, Config.get().getUpdateInterval(), TimeUnit.SECONDS);
 
-        Logger.log("Tapez 'quit' pour quitter.");
+        Logger.info("[Main]Tapez 'quit' pour quitter.");
         PeerManager peers = new PeerManager(Config.get().getListenPort(), Config.get().getThreadPoolSize(), downloadManager);
         peers.start();
         CommandHandler handler = new CommandHandler(tracker, peers, fileManager, downloadManager, downloadsDir);
@@ -91,15 +98,18 @@ public class Main {
             }else if (cmd.equals("update")){
                 handler.handleUpdate(line);
             } else if (cmd.equals("quit")) {
+                scheduler.shutdown();
                 tracker.close();
                 peers.stop();
+                Logger.close();
                 System.exit(0);
             } else {
-                Logger.log("[Main] Commande inconnue : " + cmd);
+                Logger.warn("[Main] Commande inconnue : " + cmd);
             }
         }
-        //scheduler.shutdown();
+        scheduler.shutdown();
         tracker.close();
         peers.stop();
+        Logger.close();
     }
 }

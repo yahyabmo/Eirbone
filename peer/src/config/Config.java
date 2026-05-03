@@ -33,6 +33,8 @@ public class Config {
     public int    getThreadPoolSize() { return parseInt("thread-pool-size", 10);}
     public Path   getSharedDirPath()  { return Paths.get(props.getProperty("shared-dir", "shared"));}
     public Path   getDownloadsDirPath() { return Paths.get(props.getProperty("downloads-dir", "downloads"));}
+    public String getLogLevel()    { return props.getProperty("log-level", "INFO"); }
+public String getLogFilePath() { return props.getProperty("log-file", "logs/peer.log"); }
 
     private int parseInt(String key, int def) {
         try { return Integer.parseInt(props.getProperty(key, String.valueOf(def)).trim()); }

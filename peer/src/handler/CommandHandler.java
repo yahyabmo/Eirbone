@@ -36,7 +36,7 @@ public class CommandHandler {
     public void handleDownload(String line) throws Exception {
         String filename = line.substring(8).trim();
         List<FileInfo> results = tracker.look("filename=" + filename, downloadsDir);
-        if (results.isEmpty()) { Logger.log("Fichier introuvable : " + filename); return; }
+        if (results.isEmpty()) { Logger.warn("Fichier introuvable : " + filename); return; }
 
         FileInfo found = results.get(0);
         String hash = found.getKey();
@@ -44,7 +44,7 @@ public class CommandHandler {
         fileManager.createDownload(hash, found.getFilename(), found.getLength());
         downloadManager.startDownload(hash);
 
-        Logger.log("[Download] Téléchargement de '" + filename + "' lancé en arrière-plan.");
+        Logger.info("[Download] Téléchargement de '" + filename + "' lancé en arrière-plan.");
 
         downloadPool.submit(() -> supervisionLoop(hash, found));
     }
@@ -72,10 +72,10 @@ public class CommandHandler {
                 Set<String> newlyEvicted = peers.disconnectExhaustedPeers(hash, activeHashes);
                 exhaustedPeers.addAll(newlyEvicted);
                 if (!newlyEvicted.isEmpty())
-                    Logger.log("[Supervision] " + newlyEvicted.size() + " peer(s) évincé(s) : " + newlyEvicted);
+                    Logger.info("[Supervision] " + newlyEvicted.size() + " peer(s) évincé(s) : " + newlyEvicted);
 
                 try { trackerPeers = tracker.getFile(hash); }
-                catch (Exception e) { Logger.log("[Supervision] Erreur tracker : " + e.getMessage()); }
+                catch (Exception e) { Logger.warn("[Supervision] Erreur tracker : " + e.getMessage()); }
             }
             round++;
 
@@ -87,7 +87,7 @@ public class CommandHandler {
             for (String addr : candidates) {
                 if (!peers.isConnected(addr)) continue; // peut échouer si connexion pas encore terminée
                 peers.sendInterested(hash, addr);
-                Logger.log("[Supervision] Envoi interested à " + addr);
+                Logger.debug("[Supervision] Envoi interested à " + addr);
             }
 
 
@@ -102,18 +102,18 @@ public class CommandHandler {
             if (owned > lastOwnedCount) {
                 lastProgressTime = now;
                 lastOwnedCount   = owned;
-                Logger.log("[Supervision] Progression : " + owned + "/" + total
+                Logger.info("[Supervision] Progression : " + owned + "/" + total
                     + " pièces (" + (owned * 100 / total) + "%)");
             } else if (reserved > 0) {
                 lastProgressTime = now;
-                Logger.log("[Supervision] Transit actif : " + reserved
+                Logger.info("[Supervision] Transit actif : " + reserved
                     + " pièces en vol, " + owned + "/" + total);
             } else {
-                Logger.log("[Supervision] Idle depuis " + idleMs/1000 + "s"
+                Logger.info("[Supervision] Idle depuis " + idleMs/1000 + "s"
                     + " / timeout=" + effectiveTimeout/1000 + "s"
                     + " owned=" + owned + "/" + total);
                 if (idleMs >= effectiveTimeout) {
-                    Logger.log("[Supervision] Timeout atteint, abandon");
+                    Logger.warn("[Supervision] Timeout atteint, abandon");
                     break;
                 }
             }
@@ -123,7 +123,7 @@ public class CommandHandler {
         }
 
         if (fileManager.getFile(hash).isComplete()) {
-            Logger.log("[Supervision] Terminé : " + fi.getFilename());
+            Logger.info("[Supervision] Terminé : " + fi.getFilename());
             downloadManager.checkCompletion(hash);
         }
     }
@@ -139,40 +139,40 @@ public class CommandHandler {
             for (FileInfo found : results) {
                 fileManager.createDownload(found.getKey(), found.getFilename(), found.getLength());
                 downloadManager.startDownload(found.getKey());
-                Logger.log("[CommandHendler] " + found.getFilename() + " clé=" + found.getKey());
+                Logger.info("[CommandHendler] " + found.getFilename() + " clé=" + found.getKey());
             }
         } catch (IOException e) {
-            Logger.log("[CommandHandler] Erreur look : " + e.getMessage());
+            Logger.error("[CommandHandler] Erreur look : " + e.getMessage());
         }
     }
 
     public void handleGetFile(String line) throws Exception {
         String[] parts = line.split(" ");
-        if (parts.length < 2) { Logger.log("[CommandHandler] Usage: getfile <hash>"); return; }
+        if (parts.length < 2) { Logger.warn("[CommandHandler] Usage: getfile <hash>"); return; }
         String key = parts[1];
         try {
             files.FileInfo fi = fileManager.getFile(key);
             if (fi == null) {
-                Logger.log("[CommandHandler] Clé inconnue — faites un look d'abord.");
+                Logger.warn("[CommandHandler] Clé inconnue — faites un look d'abord.");
                 return;
             }
 
             List<String> peerAddrs = tracker.getFile(key);
             peers.connectToMultiplePeers(peerAddrs);
         } catch (Exception e) {
-            Logger.log("[CommandHandler] Erreur getfile : " + e.getMessage());
+            Logger.error("[CommandHandler] Erreur getfile : " + e.getMessage());
         }
     }
 
     public void handleinterested(String line){
         String[] parts = line.split(" ");
-        if (parts.length < 2) { Logger.log("[CommandHandler] Usage: interested <hash>"); return; }
+        if (parts.length < 2) { Logger.warn("[CommandHandler] Usage: interested <hash>"); return; }
         peers.sendToAll(line);
     }
 
     public void handlegetpieces(String line){
         String[] parts = line.split(" ");
-        if (parts.length < 4) { Logger.log("[CommandHandler] Usage: interested <hash>"); return; }
+        if (parts.length < 4) { Logger.warn("[CommandHandler] Usage: interested <hash>"); return; }
         peers.sendToAll(line);
     }
 
@@ -180,6 +180,6 @@ public class CommandHandler {
     public void handleUpdate(String line) throws Exception {
         List<FileInfo> currentSeeds = fileManager.getSeedFiles();
         List<String> currentLeeches = fileManager.getLeechKeys();
-        tracker.announce(peers.listenPort,currentSeeds, currentLeeches);
+        tracker.update(currentSeeds, currentLeeches);
     }
 }

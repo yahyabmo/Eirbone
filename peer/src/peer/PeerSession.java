@@ -29,4 +29,14 @@ class PeerSession {
     }
     
     public final Set<String> exhaustedHashes = ConcurrentHashMap.newKeySet();
+
+    public final AtomicInteger consecutiveMalformed = new AtomicInteger(0);
+    public static final int MAX_MALFORMED = 3;
+ 
+    public void onGoodMessage() {
+        consecutiveMalformed.set(0);
+    }
+    public boolean onMalformedMessage() {
+        return consecutiveMalformed.incrementAndGet() >= MAX_MALFORMED;
+    }
 }
