@@ -69,7 +69,7 @@ public class TrackerClient {
         sb.append("update seed [");
         for (int i = 0; i < seedFiles.size(); i++) {
             if (i > 0) sb.append(" ");
-            sb.append(seedFiles.get(i).toToken());
+            sb.append(seedFiles.get(i).getKey());
         }
         sb.append("]");
         sb.append(" leech [");
