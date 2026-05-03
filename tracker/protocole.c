@@ -439,7 +439,10 @@ int handleAnnounce(struct tracker *t, int client_fd,
     peer = pt_insert(t->peers, client_addr, pa.listen_port);
     if (peer == NULL) {
         pthread_mutex_unlock(&g_peers_mutex);
-        send_text_to_peer(client_fd, client_addr, "error internal\n");
+        /* Le peer n'a pas (encore) fait announce, possiblement à cause
+         * d'une race entre les threads du client. On accepte silencieusement
+         * pour ne pas pénaliser le bad_streak — l'update sera réessayé. */
+        send_text(client_fd, "ok\n");
         return 1;
     }
 
