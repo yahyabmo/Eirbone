@@ -332,6 +332,17 @@ public class PeerManager implements Runnable {
             handleMalformed(key, message);
             return;
         }
+        BitSet owned = fi.getBufferMap();
+        BitSet newPieces = (BitSet) bitSet.clone();
+        newPieces.andNot(owned); // pièces que le pair a et qu'on n'a pas
+        if (!newPieces.isEmpty()) {
+            session.exhaustedHashes.remove(hash);
+            Logger.debug("[PeerManager] Peer réactivé pour " + hash + " (nouvelles pièces disponibles)");
+        }
+        if (session.exhaustedHashes.contains(hash)) {
+            Logger.debug("[PeerManager] Peer déjà épuisé pour " + hash + ", malgré le have reçu");
+            return;
+        }
         downloadManager.updateRarity(hash, bitSet);
         session.peerBufferMaps.put(hash, bitSet);
 

@@ -77,6 +77,10 @@ public class CommandHandler {
                 try { trackerPeers = tracker.getFile(hash); }
                 catch (Exception e) { Logger.warn("[Supervision] Erreur tracker : " + e.getMessage()); }
             }
+            if (round % 50 == 0 && !exhaustedPeers.isEmpty()) {
+                Logger.debug("[Supervision] Réinitialisation exhaustedPeers pour " + hash);
+                exhaustedPeers.clear();
+            }
             round++;
 
             List<String> candidates = trackerPeers.stream().filter(addr -> !exhaustedPeers.contains(addr)).collect(Collectors.toList());
@@ -92,7 +96,6 @@ public class CommandHandler {
 
 
             // 5. Progression
-            // --- reste de la boucle inchangé ---
             int  owned    = fileManager.getFile(hash).getOwnedPieceCount();
             int  reserved = downloadManager.getReservedPieces(hash).size();
             int  total    = fi.getTotalPieces();

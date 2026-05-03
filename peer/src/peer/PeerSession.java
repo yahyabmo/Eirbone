@@ -36,7 +36,4 @@ class PeerSession {
     public void onGoodMessage() {
         consecutiveMalformed.set(0);
     }
-    public boolean onMalformedMessage() {
-        return consecutiveMalformed.incrementAndGet() >= MAX_MALFORMED;
-    }
 }
