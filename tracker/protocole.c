@@ -592,7 +592,7 @@ int handleUpdate(struct tracker *t, int client_fd,
         /* Pas un format invalide, mais le peer n'a pas fait announce.
          * On considère ça comme une erreur protocolaire douce. */
         send_text_to_peer(client_fd, client_addr, "error not_announced\n");
-        return 1;
+        return 0;
     }
 
     /* Remplace : ft_index_seed sans fileName complet va juste créer
