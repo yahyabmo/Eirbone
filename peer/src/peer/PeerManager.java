@@ -24,9 +24,6 @@ public class PeerManager implements Runnable {
     private ServerSocketChannel serverChannel;
     private volatile boolean    running = false;
 
-    private ScheduledExecutorService scheduleBroadcast;
-    private static final int HAVE_INTERVAL_SEC = 10;
-
     public final int listenPort;
     private int threadPoolSize;
     private ExecutorService threadPool;
@@ -56,15 +53,6 @@ public class PeerManager implements Runnable {
         Thread t = new Thread(this, "PeerManager");
         t.setDaemon(true);
         t.start();
-        scheduleBroadcast = Executors.newSingleThreadScheduledExecutor(r -> {
-            Thread th = new Thread(r, "ScheduleBroadcast");
-            th.setDaemon(true);
-            return th;
-        });
-        scheduleBroadcast.scheduleAtFixedRate(
-            this::broadcastHave,
-            HAVE_INTERVAL_SEC, HAVE_INTERVAL_SEC, TimeUnit.SECONDS
-        );
 
         Logger.info("[PeerManager] En écoute sur le port " + listenPort);
     }
@@ -560,7 +548,7 @@ public class PeerManager implements Runnable {
         String cmd= "interested "+ hash;
         send(cmd, addr);
     }
-    private void broadcastHave() {
+    public void broadcastHave() {
         if (peers.isEmpty()) return;
 
         for (Map.Entry<SocketChannel, SelectionKey> entry : peers.entrySet()) {
@@ -578,7 +566,7 @@ public class PeerManager implements Runnable {
                     .getBytes(StandardCharsets.UTF_8));
             }
         }
-        Logger.debug("[PeerManager] Broadcast have envoyé à " + peers.size() + " pair(s)");
+        Logger.info("[PeerManager] Broadcast have envoyé à " + peers.size() + " pair(s)");
     }
 
 

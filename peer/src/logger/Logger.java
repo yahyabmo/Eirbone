@@ -24,7 +24,7 @@ public class Logger {
     private static final DateTimeFormatter FMT =
         DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
     
-    private static boolean consoleOutput = true;
+    private static boolean consoleOutput = false;
 
     // ── Configuration ────────────────────────────────────────────────────────
 

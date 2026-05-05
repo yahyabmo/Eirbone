@@ -34,7 +34,6 @@ public class TrackerClient {
     public synchronized void announce(int listenPort,
                          List<FileInfo> seedFiles,
                          List<String> leechHashes) throws IOException {
-        Logger.info("waiting in announce");
 
         StringBuilder sb = new StringBuilder();
         sb.append("announce listen ").append(listenPort);
@@ -64,7 +63,6 @@ public class TrackerClient {
 
     public synchronized void update(List<FileInfo> seedFiles, List<String> leechHashes)
             throws IOException {
-                Logger.info("waiting in update");
         StringBuilder sb = new StringBuilder();
         sb.append("update seed [");
         for (int i = 0; i < seedFiles.size(); i++) {
@@ -88,7 +86,6 @@ public class TrackerClient {
     // TrackerClient — retourner des listes parsées directement
 
 public synchronized List<FileInfo> look(String criteria, Path downloadsDir) throws IOException {
-    Logger.info("waiting in look");
     send("look [" + criteria + "]");
     String response = readLine();
     if (!response.startsWith("list"))
@@ -103,13 +100,11 @@ public synchronized List<FileInfo> look(String criteria, Path downloadsDir) thro
     for (int i = 0; i + 3 < tokens.length; i += 4) {
         results.add(FileInfo.forDownload(tokens[i], tokens[i+3], Long.parseLong(tokens[i+1]), downloadsDir));
     }
-    Logger.info("out of look");
     return results;
 
 }
 
 public synchronized List<String> getFile(String key) throws IOException {
-    Logger.info("waiting in getfile");
     send("getfile " + key);
     String response = readLine();
     if (!response.startsWith("peers"))
@@ -123,7 +118,6 @@ public synchronized List<String> getFile(String key) throws IOException {
     String content = response.substring(start + 1, end).trim();
     if (!content.isEmpty())
         peers.addAll(Arrays.asList(content.split("\\s+")));
-    Logger.info("out of getfile");
     return peers;
 }
 

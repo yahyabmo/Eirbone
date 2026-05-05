@@ -54,6 +54,12 @@ public class Main {
         tracker.announce(Config.get().getListenPort(), seedFiles, leechHashes);
 
         ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
+
+        Logger.info("[Main]Tapez 'quit' pour quitter.");
+        PeerManager peers = new PeerManager(Config.get().getListenPort(), Config.get().getThreadPoolSize(), downloadManager);
+        peers.start();
+        CommandHandler handler = new CommandHandler(tracker, peers, fileManager, downloadManager, downloadsDir);
+
         scheduler.scheduleAtFixedRate(() -> {
             try {
                 List<FileInfo> currentSeeds = fileManager.getSeedFiles();
@@ -62,12 +68,8 @@ public class Main {
             } catch (IOException e) {
                 Logger.error("[Scheduler] Erreur update tracker : " + e.getMessage());
             }
+            peers.broadcastHave();
         }, 0, Config.get().getUpdateInterval(), TimeUnit.SECONDS);
-
-        Logger.info("[Main]Tapez 'quit' pour quitter.");
-        PeerManager peers = new PeerManager(Config.get().getListenPort(), Config.get().getThreadPoolSize(), downloadManager);
-        peers.start();
-        CommandHandler handler = new CommandHandler(tracker, peers, fileManager, downloadManager, downloadsDir);
 
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         String line;
